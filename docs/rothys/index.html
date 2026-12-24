@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Point Knit Flat · Rothy's Editorial Edition</title>
+  <link rel="stylesheet" href="../css/flyknit-3d-widget.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Shared Top Bar -->
+  <header class="r-topbar">
+    <div class="r-topbar-inner">
+      <nav class="r-switch-nav" aria-label="Storefront switcher">
+        <a class="r-switch-link" href="../index.html">总览 Hub</a>
+        <a class="r-switch-link" href="../vivaia/index.html">VIVAIA</a>
+        <a class="r-switch-link is-active" href="../rothys/index.html">Rothy's</a>
+        <a class="r-switch-link" href="../allbirds/index.html">Allbirds</a>
+        <a class="r-switch-link" href="../3d-lab.html">3D 解剖实验室</a>
+      </nav>
+
+      <div class="r-topbar-tools">
+        <div class="r-currency-group" role="group" aria-label="Currency switcher">
+          <button type="button" class="r-curr-btn is-active" data-currency="AUD">AUD 75</button>
+          <button type="button" class="r-curr-btn" data-currency="AED">AED 184</button>
+          <button type="button" class="r-curr-btn" data-currency="GBP">GBP 39</button>
+          <button type="button" class="r-curr-btn" data-currency="USD">USD 50</button>
+        </div>
+
+        <button type="button" class="r-annot-toggle" id="r-annot-btn" aria-pressed="false">
+          <span class="r-annot-dot" aria-hidden="true"></span>
+          <span>设计师标注模式</span>
+        </button>
+
+        <button type="button" class="r-cart-btn" id="r-cart-open" aria-label="Open shopping bag">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M6 8h12l1 12H5L6 8Z" />
+            <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+          </svg>
+          <span>Bag</span>
+          <span class="r-cart-badge" id="r-cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Editorial Masthead -->
+  <div class="r-masthead">
+    <div class="r-masthead-inner">
+      <a class="r-wordmark" href="#top">ROTHY'S</a>
+      <div class="r-issue-meta">
+        <span>Issue 04 · Architectural Knit</span>
+        <span class="r-gold-rule" aria-hidden="true"></span>
+        <span>Machine Washable</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- Magazine Split Hero & Architectural Buy Box -->
+    <section class="r-hero-section">
+      <div class="r-container">
+        <div class="r-hero-grid">
+          <!-- Editorial Visual Column -->
+          <div class="r-editorial-stage">
+            <div class="r-hero-copy">
+              <span class="r-kicker">Editorial Collection · 3D Seamless Knit</span>
+              <h1 class="r-hero-title">The Point, Reimagined for Effortless Miles.</h1>
+              <p class="r-hero-sub">Tailored silhouette meets zero-break-in comfort. Knitted from recycled yarn, finished with a plush heel pillow, and ready for the cold gentle wash whenever your week demands it.</p>
+              <div class="designer-note">首屏采用建筑杂志分栏布局：左侧大画幅石材光影鞋图与通勤人物并置，强化“轻奢通勤”第一印象；右侧固定购买卡缩短选购路径。</div>
+            </div>
+
+            <div class="r-gallery-mosaic">
+              <div class="r-main-frame">
+                <span class="r-frame-caption" id="r-gallery-caption">Studio · Midnight Navy</span>
+                <img id="r-main-img" src="../assets/products/hero_rothys_navy.jpg" alt="The Point Knit Flat in Midnight Navy on travertine sandstone" />
+              </div>
+              <div class="r-portrait-frame">
+                <span class="r-frame-caption">On Foot</span>
+                <img src="../assets/lookbook/look_navy_satin.jpg" alt="Navy knit flats styled with satin midi skirt" />
+              </div>
+            </div>
+
+            <div class="r-thumb-strip" role="group" aria-label="Product gallery thumbnails">
+              <button type="button" class="r-thumb-btn is-active" data-img="../assets/products/r_navy.jpg" data-color="navy" data-caption="Studio · Midnight Navy" aria-label="View Midnight Navy">
+                <img src="../assets/products/r_navy.jpg" alt="Midnight Navy knit flat" />
+              </button>
+              <button type="button" class="r-thumb-btn" data-img="../assets/products/r_burgundy.jpg" data-color="burgundy" data-caption="Studio · Burgundy" aria-label="View Burgundy">
+                <img src="../assets/products/r_burgundy.jpg" alt="Burgundy knit flat" />
+              </button>
+              <button type="button" class="r-thumb-btn" data-img="../assets/products/r_forest.jpg" data-color="forest" data-caption="Studio · Forest" aria-label="View Forest">
+                <img src="../assets/products/r_forest.jpg" alt="Forest knit flat" />
+              </button>
+              <button type="button" class="r-thumb-btn" data-img="../assets/products/r_charcoal.jpg" data-color="charcoal" data-caption="Studio · Charcoal" aria-label="View Charcoal">
+                <img src="../assets/products/r_charcoal.jpg" alt="Charcoal knit flat" />
+              </button>
+              <button type="button" class="r-thumb-btn" data-img="../assets/products/r_knit_macro.jpg" data-color="" data-caption="Detail · 3D Knit Weave" aria-label="View 3D knit weave macro">
+                <img src="../assets/products/r_knit_macro.jpg" alt="Close-up of breathable 3D knit weave" />
+              </button>
+              <button type="button" class="r-thumb-btn" data-img="../assets/products/hero_rothys_navy.jpg" data-color="navy" data-caption="Editorial · Sandstone Study" aria-label="View editorial sandstone hero">
+                <img src="../assets/products/hero_rothys_navy.jpg" alt="Editorial sandstone hero photo" />
+              </button>
+            </div>
+          </div>
+
+          <!-- Architectural Buy Box -->
+          <aside class="r-buybox" id="buy-box" aria-label="Product purchase options">
+            <div class="r-buybox-head">
+              <div class="r-buybox-eyebrow">Signature Flat · Washable Knit</div>
+              <h2 class="r-product-title">The Point Knit Flat</h2>
+              <div class="r-price-row">
+                <span class="r-price" data-unit-price>AUD 75</span>
+                <span class="r-rating">
+                  <span class="r-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                  <span>4.9 (1,284 reviews)</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Colorway Swatches -->
+            <div class="r-control-block">
+              <div class="r-label-row">
+                <span>Colorway</span>
+                <span class="r-selected-val" id="r-color-label">Midnight Navy</span>
+              </div>
+              <div class="r-swatch-row" role="group" aria-label="Choose colorway">
+                <button type="button" class="r-swatch is-active" data-color="navy" title="Midnight Navy" aria-label="Midnight Navy" aria-pressed="true">
+                  <span style="background:#1c2a44;"></span>
+                </button>
+                <button type="button" class="r-swatch" data-color="burgundy" title="Burgundy" aria-label="Burgundy" aria-pressed="false">
+                  <span style="background:#5e1d2f;"></span>
+                </button>
+                <button type="button" class="r-swatch" data-color="forest" title="Forest" aria-label="Forest" aria-pressed="false">
+                  <span style="background:#1d3b2c;"></span>
+                </button>
+                <button type="button" class="r-swatch" data-color="charcoal" title="Charcoal" aria-label="Charcoal" aria-pressed="false">
+                  <span style="background:#23272f;"></span>
+                </button>
+              </div>
+              <div class="designer-note">色块与下方 3D 解剖结构双向同步，减少用户在图集与结构图之间来回确认的思考成本。</div>
+            </div>
+
+            <!-- Width Selector -->
+            <div class="r-control-block">
+              <div class="r-label-row">
+                <span>Width Fit</span>
+                <span class="r-selected-val" id="r-width-label">Medium</span>
+              </div>
+              <div class="r-width-row" role="group" aria-label="Choose width">
+                <button type="button" class="r-width-btn is-active" data-width="Medium" aria-pressed="true">Medium</button>
+                <button type="button" class="r-width-btn" data-width="Wide" aria-pressed="false">Wide</button>
+              </div>
+            </div>
+
+            <!-- Size Selector -->
+            <div class="r-control-block">
+              <div class="r-label-row">
+                <span>Size (EU / CM)</span>
+                <button type="button" class="r-size-guide-trigger" id="r-size-open">Size Guide</button>
+              </div>
+              <div class="r-size-grid" role="group" aria-label="Choose shoe size">
+                <button type="button" class="r-size-btn" data-eu="35" data-cm="22.5"><strong>EU 35</strong><small>22.5 cm</small></button>
+                <button type="button" class="r-size-btn" data-eu="36" data-cm="23.0"><strong>EU 36</strong><small>23.0 cm</small></button>
+                <button type="button" class="r-size-btn is-active" data-eu="37" data-cm="23.5"><strong>EU 37</strong><small>23.5 cm</small></button>
+                <button type="button" class="r-size-btn" data-eu="38" data-cm="24.0"><strong>EU 38</strong><small>24.0 cm</small></button>
+                <button type="button" class="r-size-btn" data-eu="39" data-cm="24.5"><strong>EU 39</strong><small>24.5 cm</small></button>
+                <button type="button" class="r-size-btn" data-eu="40" data-cm="25.5"><strong>EU 40</strong><small>25.5 cm</small></button>
+                <button type="button" class="r-size-btn" data-eu="41" data-cm="26.0"><strong>EU 41</strong><small>26.0 cm</small></button>
+                <button type="button" class="r-size-btn" data-eu="42" data-cm="26.5"><strong>EU 42</strong><small>26.5 cm</small></button>
+              </div>
+              <div class="designer-note">鞋码直接标注厘米脚长，配合宽/标准鞋楦切换，降低跨境网购退换顾虑。</div>
+            </div>
+
+            <!-- Add to Bag + Bundle -->
+            <div class="r-buy-actions">
+              <button type="button" class="r-add-btn" id="r-add-btn">Add to Bag — <span data-unit-price>AUD 75</span></button>
+
+              <div class="r-bundle-card">
+                <div class="r-bundle-copy">
+                  <strong>Buy 2 Pairs, Save 15%</strong>
+                  <span id="r-bundle-price-note">Pair Midnight Navy + Burgundy for AUD 128</span>
+                </div>
+                <button type="button" class="r-bundle-btn" id="r-bundle-add">Add 2-Pair Set</button>
+              </div>
+              <div class="designer-note">两双 85 折组合卡紧贴主按钮下方，直接给出两双配色的实际折后总价，提升客单购买意愿。</div>
+            </div>
+
+            <ul class="r-promise-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M5 12l5 5L20 7" />
+                </svg>
+                <span>Cold machine washable · Air dries overnight</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M12 3v18M3 12h18" />
+                </svg>
+                <span id="r-free-ship-note">Complimentary express shipping over AUD 120</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M4 12a8 8 0 1 1 2.34 5.66" />
+                  <path d="M4 17v-5h5" />
+                </svg>
+                <span>30-day wear-test returns &amp; exchanges</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Embedded Live TypeScript 3D Exploded Anatomy -->
+    <section class="r-section r-section--alt" id="anatomy">
+      <div class="r-container">
+        <div class="r-section-head">
+          <div>
+            <span class="r-kicker">Section 02 · Structural Engineering</span>
+            <h2>Inside the Four-Layer Knit Architecture</h2>
+          </div>
+          <a class="r-section-link" href="../3d-lab.html?color=navy&amp;theme=warm&amp;lang=en">Open Full 3D Lab</a>
+        </div>
+
+        <div class="r-3d-frame">
+          <div id="rothys-3d-mount" aria-label="Interactive 3D exploded anatomy of The Point Knit Flat"></div>
+        </div>
+        <div class="designer-note">紧凑模式 3D 组件保留拖拽旋转与分层拆解，关闭滚轮劫持，确保移动端与桌面端页面滚动顺畅无卡顿。</div>
+      </div>
+    </section>
+
+    <!-- 3-Step Cold Machine Wash Care Strip -->
+    <section class="r-section" id="care">
+      <div class="r-container">
+        <div class="r-section-head">
+          <div>
+            <span class="r-kicker">Section 03 · Effortless Care</span>
+            <h2>Three Steps to Fresh Pairs</h2>
+          </div>
+          <p>Engineered to rebound cleanly after commuting, travel, and sudden showers without harsh detergents or dryers.</p>
+        </div>
+
+        <div class="r-care-grid">
+          <article class="r-care-step">
+            <div class="r-care-top">
+              <span class="r-care-num">I.</span>
+              <svg class="r-care-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="4" y="5" width="16" height="14" />
+                <path d="M4 10h16M9 5v14M15 5v14" />
+              </svg>
+            </div>
+            <h3>Slip In Mesh Bag</h3>
+            <p>Remove the dual-layer insoles and tuck shoes into a breathable wash bag to protect the sculpted toe box.</p>
+          </article>
+
+          <article class="r-care-step">
+            <div class="r-care-top">
+              <span class="r-care-num">II.</span>
+              <svg class="r-care-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="4" y="3" width="16" height="18" />
+                <circle cx="12" cy="13" r="5" />
+                <path d="M9 13c1-1.2 2-1.2 3 0s2 1.2 3 0" />
+              </svg>
+            </div>
+            <h3>Cold Gentle Cycle</h3>
+            <p>Run on cold water (30°C max) with mild liquid detergent. Never use bleach, fabric softener, or hot cycles.</p>
+          </article>
+
+          <article class="r-care-step">
+            <div class="r-care-top">
+              <span class="r-care-num">III.</span>
+              <svg class="r-care-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M3 10h12a3 3 0 1 0-3-3" />
+                <path d="M3 14h15a2.5 2.5 0 1 1-2.5 2.5" />
+                <path d="M3 18h8" />
+              </svg>
+            </div>
+            <h3>Air Dry Overnight</h3>
+            <p>Reshape gently and rest flat at room temperature. Slide the dry insoles back in and walk out ready by morning.</p>
+          </article>
+        </div>
+        <div class="designer-note">洗护三步条用罗马数字与线框图标消除“针织鞋怕脏难洗”的顾虑，把卖点转化为可执行的日常画面。</div>
+      </div>
+    </section>
+
+    <!-- 2x2 Visual Proof Bento Grid -->
+    <section class="r-section r-section--alt" id="proof">
+      <div class="r-container">
+        <div class="r-section-head">
+          <div>
+            <span class="r-kicker">Section 04 · Visual Proof</span>
+            <h2>Tested Beyond the Sidewalk</h2>
+          </div>
+          <p>Four everyday stresses captured up close: morning spills, carry-on packing, gentle washing, and all-day heel cushioning.</p>
+        </div>
+
+        <div class="r-bento-grid">
+          <article class="r-bento-card">
+            <div class="r-bento-media">
+              <span class="r-bento-tag">Repellent Finish</span>
+              <img src="../assets/proof/proof_coffee_splash.jpg" alt="Coffee and water droplets beading off knit upper" />
+            </div>
+            <div class="r-bento-body">
+              <h3>Beads Off Coffee &amp; Rain</h3>
+              <p>A breathable surface treatment keeps light splashes and morning drips from soaking straight through the knit.</p>
+            </div>
+          </article>
+
+          <article class="r-bento-card">
+            <div class="r-bento-media">
+              <span class="r-bento-tag">Travel Ready</span>
+              <img src="../assets/proof/proof_fold_tote.jpg" alt="Flexible knit flat folded cleanly inside a tote bag" />
+            </div>
+            <div class="r-bento-body">
+              <h3>Folds Flat Into Any Tote</h3>
+              <p>Soft, resilient outsole geometry packs neatly into weekender bags and bounces back without toe creases.</p>
+            </div>
+          </article>
+
+          <article class="r-bento-card">
+            <div class="r-bento-media">
+              <span class="r-bento-tag">Washable Yarn</span>
+              <img src="../assets/proof/proof_machine_wash.jpg" alt="Knit flats refreshed in a cold gentle wash cycle" />
+            </div>
+            <div class="r-bento-body">
+              <h3>Built for Repeat Cold Washes</h3>
+              <p>Tightly linked filaments retain color richness and architectural shape cycle after cycle.</p>
+            </div>
+          </article>
+
+          <article class="r-bento-card">
+            <div class="r-bento-media">
+              <span class="r-bento-tag">Zero Blister</span>
+              <img src="../assets/proof/proof_heel_pillow.jpg" alt="Plush padded heel pillow detail inside knit flat" />
+            </div>
+            <div class="r-bento-body">
+              <h3>Cloud-Padded Heel Pillow</h3>
+              <p>Soft contoured collar prevents heel slip and friction right out of the box—no break-in bandage days.</p>
+            </div>
+          </article>
+        </div>
+        <div class="designer-note">2x2 实拍宫格以“防泼水、可折叠、可机洗、不磨脚”四组痛点证明替代冗长文字说明，提升浏览效率。</div>
+      </div>
+    </section>
+
+    <!-- 4-Column Editorial Lookbook -->
+    <section class="r-section" id="lookbook">
+      <div class="r-container">
+        <div class="r-section-head">
+          <div>
+            <span class="r-kicker">Section 05 · Editorial Lookbook</span>
+            <h2>Four Ways to Wear the Knit</h2>
+          </div>
+          <p>Tap any look to add the matching shade directly to your bag in your selected width and size.</p>
+        </div>
+
+        <div class="r-lookbook-grid">
+          <article class="r-look-card">
+            <div class="r-look-media">
+              <img src="../assets/lookbook/look_navy_satin.jpg" alt="Midnight Navy paired with silk satin skirt" />
+            </div>
+            <div class="r-look-meta">
+              <h3 class="r-look-title">Evening Satin</h3>
+              <p class="r-look-sub">Midnight Navy · Bias Midi</p>
+              <button type="button" class="r-quick-add" data-quick-color="navy">Quick Add — <span data-unit-price>AUD 75</span></button>
+            </div>
+          </article>
+
+          <article class="r-look-card">
+            <div class="r-look-media">
+              <img src="../assets/lookbook/look_cherry_denim.jpg" alt="Burgundy paired with tailored denim" />
+            </div>
+            <div class="r-look-meta">
+              <h3 class="r-look-title">Gallery Denim</h3>
+              <p class="r-look-sub">Burgundy · Cropped Indigo</p>
+              <button type="button" class="r-quick-add" data-quick-color="burgundy">Quick Add — <span data-unit-price>AUD 75</span></button>
+            </div>
+          </article>
+
+          <article class="r-look-card">
+            <div class="r-look-media">
+              <img src="../assets/lookbook/look_sage_travel.jpg" alt="Forest paired with transit travel layers" />
+            </div>
+            <div class="r-look-meta">
+              <h3 class="r-look-title">Transit Layers</h3>
+              <p class="r-look-sub">Forest · Wide Trouser</p>
+              <button type="button" class="r-quick-add" data-quick-color="forest">Quick Add — <span data-unit-price>AUD 75</span></button>
+            </div>
+          </article>
+
+          <article class="r-look-card">
+            <div class="r-look-media">
+              <img src="../assets/lookbook/look_oat_linen.jpg" alt="Charcoal contrast paired with neutral linen" />
+            </div>
+            <div class="r-look-meta">
+              <h3 class="r-look-title">Minimal Linen</h3>
+              <p class="r-look-sub">Charcoal · Relaxed Tailoring</p>
+              <button type="button" class="r-quick-add" data-quick-color="charcoal">Quick Add — <span data-unit-price>AUD 75</span></button>
+            </div>
+          </article>
+        </div>
+        <div class="designer-note">四列穿搭图集在每张卡片底部嵌入快捷加购按钮，把灵感浏览直接衔接至购物袋结算。</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="r-footer">
+    <div class="r-container r-footer-inner">
+      <div class="r-footer-brand">ROTHY'S · EDITION</div>
+      <div class="r-footer-links">
+        <a href="../index.html">Hub Overview</a>
+        <a href="../vivaia/index.html">VIVAIA</a>
+        <a href="../allbirds/index.html">Allbirds</a>
+        <a href="../3d-lab.html?color=navy&amp;theme=warm&amp;lang=en">3D Anatomy Lab</a>
+      </div>
+      <div class="r-footer-note">Fly-Knit Editorial Showcase · All prices displayed in AUD / AED / GBP / USD. Interactive 3D widget powered locally with zero external dependencies.</div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Buy Bar -->
+  <div class="r-mobile-bar" aria-label="Quick purchase bar">
+    <div class="r-mobile-info">
+      <strong id="r-mobile-color">Midnight Navy · EU 37</strong>
+      <span id="r-mobile-price">AUD 75 · Medium Fit</span>
+    </div>
+    <button type="button" class="r-mobile-add" id="r-mobile-add">Add to Bag</button>
+  </div>
+
+  <!-- Slide-Out Cart Drawer -->
+  <div class="r-overlay" id="r-cart-overlay"></div>
+  <aside class="r-drawer" id="r-cart-drawer" role="dialog" aria-modal="true" aria-labelledby="r-cart-title">
+    <div class="r-drawer-head">
+      <h2 id="r-cart-title">Shopping Bag</h2>
+      <button type="button" class="r-close-btn" id="r-cart-close" aria-label="Close bag">&times;</button>
+    </div>
+
+    <div class="r-shipping-box">
+      <p class="r-shipping-text" id="r-ship-text">Add AUD 120 more for complimentary express shipping.</p>
+      <div class="r-progress-track">
+        <div class="r-progress-fill" id="r-ship-fill"></div>
+      </div>
+    </div>
+
+    <div class="r-drawer-items" id="r-cart-items"></div>
+
+    <div class="r-drawer-foot">
+      <div class="r-bundle-upsell" id="r-upsell-bar">Buy 2 Pairs, Save 15% automatically at checkout.</div>
+      <div class="r-summary-line">
+        <span>Subtotal</span>
+        <span id="r-subtotal">AUD 0</span>
+      </div>
+      <div class="r-summary-line is-discount" id="r-discount-row" hidden>
+        <span>Bundle Savings (15%)</span>
+        <span id="r-discount-val">-AUD 0</span>
+      </div>
+      <div class="r-summary-line">
+        <span>Express Shipping</span>
+        <span id="r-ship-cost">Calculated next</span>
+      </div>
+      <div class="r-summary-line is-total">
+        <span>Estimated Total</span>
+        <span id="r-total">AUD 0</span>
+      </div>
+      <button type="button" class="r-checkout-btn" id="r-checkout-btn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- CM Size Guide Modal -->
+  <div class="r-modal" id="r-size-modal" role="dialog" aria-modal="true" aria-labelledby="r-size-title">
+    <div class="r-modal-dialog">
+      <div class="r-modal-head">
+        <h2 id="r-size-title">Size Guide (22.5 cm – 26.5 cm)</h2>
+        <button type="button" class="r-close-btn" id="r-size-close" aria-label="Close size guide">&times;</button>
+      </div>
+      <table class="r-size-table">
+        <thead>
+          <tr>
+            <th>EU Size</th>
+            <th>Foot Length (CM)</th>
+            <th>US Women</th>
+            <th>UK</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>EU 35</td><td>22.5 cm</td><td>5</td><td>2.5</td></tr>
+          <tr><td>EU 36</td><td>23.0 cm</td><td>6</td><td>3.5</td></tr>
+          <tr><td>EU 37</td><td>23.5 cm</td><td>6.5</td><td>4</td></tr>
+          <tr><td>EU 38</td><td>24.0 cm</td><td>7.5</td><td>5</td></tr>
+          <tr><td>EU 39</td><td>24.5 cm</td><td>8</td><td>5.5</td></tr>
+          <tr><td>EU 40</td><td>25.5 cm</td><td>9</td><td>6.5</td></tr>
+          <tr><td>EU 41</td><td>26.0 cm</td><td>9.5</td><td>7</td></tr>
+          <tr><td>EU 42</td><td>26.5 cm</td><td>10.5</td><td>8</td></tr>
+        </tbody>
+      </table>
+      <p class="r-modal-tip">Between sizes or prefer a relaxed toe box? Choose Wide fit or size up half a size. Our knit upper adapts gently without stretching out.</p>
+    </div>
+  </div>
+
+  <div class="r-toast" id="r-toast" role="status" aria-live="polite"></div>
+
+  <script src="../js/flyknit-3d-widget.js"></script>
+  <script>
+    (function () {
+      var CURRENCIES = {
+        AUD: { code: 'AUD', price: 75, shipThreshold: 120, shipFee: 12 },
+        AED: { code: 'AED', price: 184, shipThreshold: 299, shipFee: 25 },
+        GBP: { code: 'GBP', price: 39, shipThreshold: 65, shipFee: 6 },
+        USD: { code: 'USD', price: 50, shipThreshold: 80, shipFee: 8 }
+      };
+
+      var COLORS = {
+        navy: { id: 'navy', label: 'Midnight Navy', img: '../assets/products/r_navy.jpg', widgetId: 'navy' },
+        burgundy: { id: 'burgundy', label: 'Burgundy', img: '../assets/products/r_burgundy.jpg', widgetId: 'cherry' },
+        forest: { id: 'forest', label: 'Forest', img: '../assets/products/r_forest.jpg', widgetId: 'sage' },
+        charcoal: { id: 'charcoal', label: 'Charcoal', img: '../assets/products/r_charcoal.jpg', widgetId: 'oat' }
+      };
+
+      var WIDGET_TO_COLOR = {
+        navy: 'navy',
+        cherry: 'burgundy',
+        sage: 'forest',
+        oat: 'charcoal'
+      };
+
+      var state = {
+        currency: 'AUD',
+        color: 'navy',
+        width: 'Medium',
+        sizeEu: '37',
+        sizeCm: '23.5',
+        cart: []
+      };
+
+      var controller3D = null;
+      var toastTimer = null;
+
+      function fmt(amount) {
+        return CURRENCIES[state.currency].code + ' ' + Math.round(amount);
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById('r-toast');
+        el.textContent = msg;
+        el.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('is-show');
+        }, 2200);
+      }
+
+      function updatePrices() {
+        var unit = CURRENCIES[state.currency].price;
+        var priceText = fmt(unit);
+        var nodes = document.querySelectorAll('[data-unit-price]');
+        for (var i = 0; i < nodes.length; i++) {
+          nodes[i].textContent = priceText;
+        }
+        var bundleTotal = Math.round(unit * 2 * 0.85);
+        document.getElementById('r-bundle-price-note').textContent =
+          'Pair Midnight Navy + Burgundy for ' + fmt(bundleTotal);
+        document.getElementById('r-free-ship-note').textContent =
+          'Complimentary express shipping over ' + fmt(CURRENCIES[state.currency].shipThreshold);
+        document.getElementById('r-mobile-price').textContent =
+          priceText + ' · ' + state.width + ' Fit';
+        renderCart();
+      }
+
+      function selectColor(colorKey, opts) {
+        if (!COLORS[colorKey]) return;
+        opts = opts || {};
+        state.color = colorKey;
+        var info = COLORS[colorKey];
+
+        document.getElementById('r-color-label').textContent = info.label;
+        document.getElementById('r-mobile-color').textContent = info.label + ' · EU ' + state.sizeEu;
+
+        var swatches = document.querySelectorAll('.r-swatch');
+        for (var i = 0; i < swatches.length; i++) {
+          var active = swatches[i].getAttribute('data-color') === colorKey;
+          swatches[i].classList.toggle('is-active', active);
+          swatches[i].setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+
+        if (!opts.keepImage) {
+          var mainImg = document.getElementById('r-main-img');
+          mainImg.src = info.img;
+          mainImg.alt = 'The Point Knit Flat in ' + info.label;
+          document.getElementById('r-gallery-caption').textContent = 'Studio · ' + info.label;
+
+          var thumbs = document.querySelectorAll('.r-thumb-btn');
+          for (var j = 0; j < thumbs.length; j++) {
+            var isMatch = thumbs[j].getAttribute('data-img') === info.img;
+            thumbs[j].classList.toggle('is-active', isMatch);
+          }
+        }
+
+        if (!opts.fromWidget && controller3D && typeof controller3D.setColorway === 'function') {
+          controller3D.setColorway(info.widgetId);
+        }
+      }
+
+      function addToCart(colorKey, width, eu, cm, silent) {
+        var c = COLORS[colorKey] || COLORS[state.color];
+        var key = c.id + '|' + width + '|' + eu;
+        var existing = null;
+        for (var i = 0; i < state.cart.length; i++) {
+          if (state.cart[i].key === key) {
+            existing = state.cart[i];
+            break;
+          }
+        }
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          state.cart.push({
+            key: key,
+            colorId: c.id,
+            colorLabel: c.label,
+            img: c.img,
+            width: width,
+            eu: eu,
+            cm: cm,
+            qty: 1
+          });
+        }
+        renderCart();
+        if (!silent) {
+          showToast('Added ' + c.label + ' (EU ' + eu + ', ' + width + ') to bag');
+        }
+      }
+
+      function renderCart() {
+        var container = document.getElementById('r-cart-items');
+        var totalQty = 0;
+        var unit = CURRENCIES[state.currency].price;
+        var shipThreshold = CURRENCIES[state.currency].shipThreshold;
+        var shipFee = CURRENCIES[state.currency].shipFee;
+
+        for (var i = 0; i < state.cart.length; i++) {
+          totalQty += state.cart[i].qty;
+        }
+
+        document.getElementById('r-cart-count').textContent = String(totalQty);
+
+        if (state.cart.length === 0) {
+          container.innerHTML = '<div class="r-cart-empty">Your bag is currently empty. Select a colorway to begin.</div>';
+        } else {
+          var html = '';
+          for (var j = 0; j < state.cart.length; j++) {
+            var item = state.cart[j];
+            html +=
+              '<div class="r-cart-item">' +
+              '<img src="' + item.img + '" alt="' + item.colorLabel + '" />' +
+              '<div>' +
+              '<h3 class="r-cart-item-title">The Point Knit Flat</h3>' +
+              '<div class="r-cart-item-meta">' + item.colorLabel + ' · ' + item.width + ' · EU ' + item.eu + ' (' + item.cm + ' cm)</div>' +
+              '<div class="r-cart-item-row">' +
+              '<div class="r-qty-control">' +
+              '<button type="button" class="r-qty-btn" data-qty-idx="' + j + '" data-delta="-1" aria-label="Decrease quantity">&minus;</button>' +
+              '<span class="r-qty-val">' + item.qty + '</span>' +
+              '<button type="button" class="r-qty-btn" data-qty-idx="' + j + '" data-delta="1" aria-label="Increase quantity">+</button>' +
+              '</div>' +
+              '<span class="r-item-price">' + fmt(unit * item.qty) + '</span>' +
+              '</div>' +
+              '</div>' +
+              '</div>';
+          }
+          container.innerHTML = html;
+        }
+
+        var subtotal = unit * totalQty;
+        var discount = totalQty >= 2 ? Math.round(subtotal * 0.15) : 0;
+        var afterDiscount = subtotal - discount;
+        var qualifiesFreeShip = afterDiscount >= shipThreshold && totalQty > 0;
+        var finalShip = totalQty === 0 ? 0 : (qualifiesFreeShip ? 0 : shipFee);
+        var grandTotal = afterDiscount + finalShip;
+
+        document.getElementById('r-subtotal').textContent = fmt(subtotal);
+        var discountRow = document.getElementById('r-discount-row');
+        if (discount > 0) {
+          discountRow.hidden = false;
+          document.getElementById('r-discount-val').textContent = '-' + fmt(discount);
+          document.getElementById('r-upsell-bar').textContent = 'Bundle unlocked: 15% off applied to your bag.';
+        } else {
+          discountRow.hidden = true;
+          document.getElementById('r-upsell-bar').textContent =
+            totalQty === 1
+              ? 'Add 1 more pair to unlock Buy 2 Pairs, Save 15%.'
+              : 'Buy 2 Pairs, Save 15% automatically at checkout.';
+        }
+
+        document.getElementById('r-ship-cost').textContent =
+          totalQty === 0 ? 'Calculated next' : (qualifiesFreeShip ? 'Complimentary' : fmt(finalShip));
+        document.getElementById('r-total').textContent = fmt(grandTotal);
+
+        var remaining = Math.max(0, shipThreshold - afterDiscount);
+        var pct = Math.min(100, Math.round((afterDiscount / shipThreshold) * 100));
+        document.getElementById('r-ship-fill').style.width = pct + '%';
+        document.getElementById('r-ship-text').textContent =
+          qualifiesFreeShip
+            ? 'You have unlocked complimentary express shipping.'
+            : 'Add ' + fmt(remaining) + ' more for complimentary express shipping.';
+      }
+
+      function openCart() {
+        document.getElementById('r-cart-overlay').classList.add('is-open');
+        document.getElementById('r-cart-drawer').classList.add('is-open');
+      }
+
+      function closeCart() {
+        document.getElementById('r-cart-overlay').classList.remove('is-open');
+        document.getElementById('r-cart-drawer').classList.remove('is-open');
+      }
+
+      // Bind currency buttons
+      var currBtns = document.querySelectorAll('.r-curr-btn');
+      for (var i = 0; i < currBtns.length; i++) {
+        currBtns[i].addEventListener('click', function () {
+          var next = this.getAttribute('data-currency');
+          if (!CURRENCIES[next]) return;
+          state.currency = next;
+          for (var k = 0; k < currBtns.length; k++) {
+            currBtns[k].classList.toggle('is-active', currBtns[k].getAttribute('data-currency') === next);
+          }
+          updatePrices();
+        });
+      }
+
+      // Bind designer annotation mode
+      var annotBtn = document.getElementById('r-annot-btn');
+      annotBtn.addEventListener('click', function () {
+        var next = annotBtn.getAttribute('aria-pressed') !== 'true';
+        annotBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
+        document.body.classList.toggle('is-annotated', next);
+      });
+
+      // Bind swatches
+      var swatchBtns = document.querySelectorAll('.r-swatch');
+      for (var s = 0; s < swatchBtns.length; s++) {
+        swatchBtns[s].addEventListener('click', function () {
+          selectColor(this.getAttribute('data-color'));
+        });
+      }
+
+      // Bind gallery thumbs
+      var thumbBtns = document.querySelectorAll('.r-thumb-btn');
+      for (var t = 0; t < thumbBtns.length; t++) {
+        thumbBtns[t].addEventListener('click', function () {
+          var img = this.getAttribute('data-img');
+          var color = this.getAttribute('data-color');
+          var caption = this.getAttribute('data-caption');
+          for (var k = 0; k < thumbBtns.length; k++) {
+            thumbBtns[k].classList.remove('is-active');
+          }
+          this.classList.add('is-active');
+          document.getElementById('r-main-img').src = img;
+          document.getElementById('r-gallery-caption').textContent = caption;
+          if (color && COLORS[color]) {
+            selectColor(color, { keepImage: true });
+          }
+        });
+      }
+
+      // Bind width selector
+      var widthBtns = document.querySelectorAll('.r-width-btn');
+      for (var w = 0; w < widthBtns.length; w++) {
+        widthBtns[w].addEventListener('click', function () {
+          state.width = this.getAttribute('data-width');
+          document.getElementById('r-width-label').textContent = state.width;
+          for (var k = 0; k < widthBtns.length; k++) {
+            var active = widthBtns[k].getAttribute('data-width') === state.width;
+            widthBtns[k].classList.toggle('is-active', active);
+            widthBtns[k].setAttribute('aria-pressed', active ? 'true' : 'false');
+          }
+          document.getElementById('r-mobile-price').textContent =
+            fmt(CURRENCIES[state.currency].price) + ' · ' + state.width + ' Fit';
+        });
+      }
+
+      // Bind size buttons
+      var sizeBtns = document.querySelectorAll('.r-size-btn');
+      for (var z = 0; z < sizeBtns.length; z++) {
+        sizeBtns[z].addEventListener('click', function () {
+          state.sizeEu = this.getAttribute('data-eu');
+          state.sizeCm = this.getAttribute('data-cm');
+          for (var k = 0; k < sizeBtns.length; k++) {
+            sizeBtns[k].classList.toggle('is-active', sizeBtns[k].getAttribute('data-eu') === state.sizeEu);
+          }
+          document.getElementById('r-mobile-color').textContent = COLORS[state.color].label + ' · EU ' + state.sizeEu;
+        });
+      }
+
+      // Add to bag buttons
+      document.getElementById('r-add-btn').addEventListener('click', function () {
+        addToCart(state.color, state.width, state.sizeEu, state.sizeCm);
+        openCart();
+      });
+
+      document.getElementById('r-mobile-add').addEventListener('click', function () {
+        addToCart(state.color, state.width, state.sizeEu, state.sizeCm);
+        openCart();
+      });
+
+      document.getElementById('r-bundle-add').addEventListener('click', function () {
+        addToCart('navy', state.width, state.sizeEu, state.sizeCm, true);
+        addToCart('burgundy', state.width, state.sizeEu, state.sizeCm, true);
+        showToast('Added 2-Pair Set (15% bundle discount applied)');
+        openCart();
+      });
+
+      var quickBtns = document.querySelectorAll('.r-quick-add');
+      for (var q = 0; q < quickBtns.length; q++) {
+        quickBtns[q].addEventListener('click', function () {
+          var colorKey = this.getAttribute('data-quick-color');
+          selectColor(colorKey);
+          addToCart(colorKey, state.width, state.sizeEu, state.sizeCm);
+          openCart();
+        });
+      }
+
+      // Cart controls
+      document.getElementById('r-cart-open').addEventListener('click', openCart);
+      document.getElementById('r-cart-close').addEventListener('click', closeCart);
+      document.getElementById('r-cart-overlay').addEventListener('click', closeCart);
+
+      document.getElementById('r-cart-items').addEventListener('click', function (ev) {
+        var btn = ev.target.closest('.r-qty-btn');
+        if (!btn) return;
+        var idx = Number(btn.getAttribute('data-qty-idx'));
+        var delta = Number(btn.getAttribute('data-delta'));
+        if (!state.cart[idx]) return;
+        state.cart[idx].qty += delta;
+        if (state.cart[idx].qty <= 0) {
+          state.cart.splice(idx, 1);
+        }
+        renderCart();
+      });
+
+      document.getElementById('r-checkout-btn').addEventListener('click', function () {
+        if (state.cart.length === 0) {
+          showToast('Add a pair to your bag before checkout');
+          return;
+        }
+        showToast('Demo storefront — checkout ready in Shopify 2.0 theme');
+      });
+
+      // Size Guide Modal
+      var sizeModal = document.getElementById('r-size-modal');
+      document.getElementById('r-size-open').addEventListener('click', function () {
+        sizeModal.classList.add('is-open');
+      });
+      document.getElementById('r-size-close').addEventListener('click', function () {
+        sizeModal.classList.remove('is-open');
+      });
+      sizeModal.addEventListener('click', function (ev) {
+        if (ev.target === sizeModal) sizeModal.classList.remove('is-open');
+      });
+
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') {
+          closeCart();
+          sizeModal.classList.remove('is-open');
+        }
+      });
+
+      // Mount embedded TypeScript 3D exploded anatomy widget
+      var mountEl = document.getElementById('rothys-3d-mount');
+      if (mountEl && typeof window.mountFlyKnit3D === 'function') {
+        controller3D = window.mountFlyKnit3D(mountEl, {
+          assetBaseUrl: '../assets/3d/',
+          theme: 'warm',
+          compact: true,
+          initialColor: 'navy',
+          initialExplode: 0.85,
+          locale: 'en',
+          onColorChange: function (widgetColorId) {
+            var mapped = WIDGET_TO_COLOR[widgetColorId];
+            if (mapped && COLORS[mapped]) {
+              selectColor(mapped, { fromWidget: true });
+            }
+          }
+        });
+      }
+
+      updatePrices();
+    })();
+  </script>
+</body>
+</html>

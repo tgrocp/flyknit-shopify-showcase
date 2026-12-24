@@ -1,0 +1,50 @@
+{
+  "current": "VIVAIA Warm Street",
+  "presets": {
+    "VIVAIA Warm Street": {
+      "color_bg": "#FAF7F2",
+      "color_surface": "#F1EBE1",
+      "color_text": "#1C1917",
+      "color_accent": "#B62432",
+      "color_primary": "#2D5A3D",
+      "color_border": "#E0D7C9",
+      "widget_3d_theme": "warm",
+      "page_max_width": 1280,
+      "card_radius": 18,
+      "heading_font_style": "serif",
+      "brand_name": "SOFTKNIT ATELIER",
+      "announcement_text": "Wide-feet friendly · Splash-resistant knit · Buy 2 save 15%",
+      "currency_note": "AUD 75 · AED 184 · GBP 39 · USD 50"
+    },
+    "Rothy's Editorial Navy": {
+      "color_bg": "#F6F4EF",
+      "color_surface": "#FFFFFF",
+      "color_text": "#0F1E36",
+      "color_accent": "#C59B47",
+      "color_primary": "#0F1E36",
+      "color_border": "#DFE2E6",
+      "widget_3d_theme": "warm",
+      "page_max_width": 1280,
+      "card_radius": 8,
+      "heading_font_style": "serif",
+      "brand_name": "HARBOR KNIT EDIT",
+      "announcement_text": "Machine-washable comfort · Arch-support footbed · Free size exchange",
+      "currency_note": "AUD 75 · AED 184 · GBP 39 · USD 50"
+    },
+    "Allbirds Tech White": {
+      "color_bg": "#FFFFFF",
+      "color_surface": "#F3F5F4",
+      "color_text": "#212A2F",
+      "color_accent": "#3D6B52",
+      "color_primary": "#212A2F",
+      "color_border": "#DCE2DF",
+      "widget_3d_theme": "light",
+      "page_max_width": 1280,
+      "card_radius": 14,
+      "heading_font_style": "sans",
+      "brand_name": "CLOUDLOOM LAB",
+      "announcement_text": "Featherlight fly-knit · 4mm heel pillow · Breathable all-day wear",
+      "currency_note": "AUD 75 · AED 184 · GBP 39 · USD 50"
+    }
+  }
+}

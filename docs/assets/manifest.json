@@ -1,0 +1,397 @@
+{
+  "total_files": 41,
+  "total_bytes": 4654590,
+  "categories": {
+    "3d": {
+      "count": 7,
+      "bytes": 1315640
+    },
+    "concepts": {
+      "count": 6,
+      "bytes": 844507
+    },
+    "lookbook": {
+      "count": 4,
+      "bytes": 209538
+    },
+    "products": {
+      "count": 20,
+      "bytes": 2094857
+    },
+    "proof": {
+      "count": 4,
+      "bytes": 190048
+    }
+  },
+  "assets": [
+    {
+      "path": "3d/layer1_upper_cherry.png",
+      "category": "3d",
+      "width": 747,
+      "height": 471,
+      "bytes": 245870,
+      "format": "PNG",
+      "has_alpha": true
+    },
+    {
+      "path": "3d/layer1_upper_navy.png",
+      "category": "3d",
+      "width": 747,
+      "height": 471,
+      "bytes": 212528,
+      "format": "PNG",
+      "has_alpha": true
+    },
+    {
+      "path": "3d/layer1_upper_oat.png",
+      "category": "3d",
+      "width": 747,
+      "height": 471,
+      "bytes": 293052,
+      "format": "PNG",
+      "has_alpha": true
+    },
+    {
+      "path": "3d/layer1_upper_sage.png",
+      "category": "3d",
+      "width": 747,
+      "height": 471,
+      "bytes": 288317,
+      "format": "PNG",
+      "has_alpha": true
+    },
+    {
+      "path": "3d/layer2_heel_pillow.png",
+      "category": "3d",
+      "width": 234,
+      "height": 171,
+      "bytes": 41878,
+      "format": "PNG",
+      "has_alpha": true
+    },
+    {
+      "path": "3d/layer3_insole.png",
+      "category": "3d",
+      "width": 744,
+      "height": 255,
+      "bytes": 98029,
+      "format": "PNG",
+      "has_alpha": true
+    },
+    {
+      "path": "3d/layer4_outsole.png",
+      "category": "3d",
+      "width": 789,
+      "height": 315,
+      "bytes": 135966,
+      "format": "PNG",
+      "has_alpha": true
+    },
+    {
+      "path": "concepts/concept_01_vivaia_street.jpg",
+      "category": "concepts",
+      "width": 1344,
+      "height": 756,
+      "bytes": 117616,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "concepts/concept_02_rothys_pdp.jpg",
+      "category": "concepts",
+      "width": 1344,
+      "height": 756,
+      "bytes": 90955,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "concepts/concept_03_allbirds_3d.jpg",
+      "category": "concepts",
+      "width": 1344,
+      "height": 756,
+      "bytes": 82608,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "concepts/concept_04_mobile_3screen.jpg",
+      "category": "concepts",
+      "width": 1344,
+      "height": 756,
+      "bytes": 168170,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "concepts/concept_05_proof_moodboard.jpg",
+      "category": "concepts",
+      "width": 1344,
+      "height": 756,
+      "bytes": 181875,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "concepts/concept_06_lookbook_4col.jpg",
+      "category": "concepts",
+      "width": 1344,
+      "height": 756,
+      "bytes": 203283,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "lookbook/look_cherry_denim.jpg",
+      "category": "lookbook",
+      "width": 324,
+      "height": 756,
+      "bytes": 65722,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "lookbook/look_navy_satin.jpg",
+      "category": "lookbook",
+      "width": 324,
+      "height": 756,
+      "bytes": 53020,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "lookbook/look_oat_linen.jpg",
+      "category": "lookbook",
+      "width": 324,
+      "height": 756,
+      "bytes": 41465,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "lookbook/look_sage_travel.jpg",
+      "category": "lookbook",
+      "width": 324,
+      "height": 756,
+      "bytes": 49331,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "products/a_droplet_macro.jpg",
+      "category": "products",
+      "width": 960,
+      "height": 720,
+      "bytes": 108527,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "products/a_insole_macro.jpg",
+      "category": "products",
+      "width": 960,
+      "height": 720,
+      "bytes": 69779,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "products/a_oat.jpg",
+      "category": "products",
+      "width": 960,
+      "height": 720,
+      "bytes": 70323,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "products/a_obsidian.jpg",
+      "category": "products",
+      "width": 960,
+      "height": 720,
+      "bytes": 76457,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "products/a_sage.jpg",
+      "category": "products",
+      "width": 960,
+      "height": 720,
+      "bytes": 70031,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "products/a_slate_blue.jpg",
+      "category": "products",
+      "width": 960,
+      "height": 720,
+      "bytes": 74868,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "products/hero_allbirds_sage.jpg",
+      "category": "products",
+      "width": 1152,
+      "height": 864,
+      "bytes": 100441,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "products/hero_rothys_navy.jpg",
+      "category": "products",
+      "width": 1152,
+      "height": 864,
+      "bytes": 162063,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "products/hero_vivaia_oatmeal.jpg",
+      "category": "products",
+      "width": 1152,
+      "height": 864,
+      "bytes": 154871,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "products/r_burgundy.jpg",
+      "category": "products",
+      "width": 960,
+      "height": 720,
+      "bytes": 111892,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "products/r_charcoal.jpg",
+      "category": "products",
+      "width": 960,
+      "height": 720,
+      "bytes": 106236,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "products/r_forest.jpg",
+      "category": "products",
+      "width": 960,
+      "height": 720,
+      "bytes": 111044,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "products/r_knit_macro.jpg",
+      "category": "products",
+      "width": 960,
+      "height": 720,
+      "bytes": 120711,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "products/r_navy.jpg",
+      "category": "products",
+      "width": 960,
+      "height": 720,
+      "bytes": 116014,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "products/v_burgundy_pair.jpg",
+      "category": "products",
+      "width": 960,
+      "height": 720,
+      "bytes": 111892,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "products/v_forest_pair.jpg",
+      "category": "products",
+      "width": 960,
+      "height": 720,
+      "bytes": 111044,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "products/v_heel_macro.jpg",
+      "category": "products",
+      "width": 960,
+      "height": 720,
+      "bytes": 108339,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "products/v_insole.jpg",
+      "category": "products",
+      "width": 960,
+      "height": 720,
+      "bytes": 90736,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "products/v_oat.jpg",
+      "category": "products",
+      "width": 960,
+      "height": 720,
+      "bytes": 113353,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "products/v_slate_pair.jpg",
+      "category": "products",
+      "width": 960,
+      "height": 720,
+      "bytes": 106236,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "proof/proof_coffee_splash.jpg",
+      "category": "proof",
+      "width": 666,
+      "height": 372,
+      "bytes": 50278,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "proof/proof_fold_tote.jpg",
+      "category": "proof",
+      "width": 666,
+      "height": 372,
+      "bytes": 41719,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "proof/proof_heel_pillow.jpg",
+      "category": "proof",
+      "width": 666,
+      "height": 372,
+      "bytes": 50554,
+      "format": "JPEG",
+      "has_alpha": false
+    },
+    {
+      "path": "proof/proof_machine_wash.jpg",
+      "category": "proof",
+      "width": 666,
+      "height": 372,
+      "bytes": 47497,
+      "format": "JPEG",
+      "has_alpha": false
+    }
+  ]
+}

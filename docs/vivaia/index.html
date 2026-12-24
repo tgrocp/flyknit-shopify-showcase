@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cherry Knit Mary Jane — Walk 10,000 Steps. Zero Blisters.</title>
+  <link rel="stylesheet" href="../css/flyknit-3d-widget.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="promo-strip">
+    Free Express Shipping on 2+ pairs · <strong>Buy 2 Pairs, Save 15%</strong> · 30-Day Blister-Free Wear Test
+  </div>
+
+  <!-- Sticky Top Switcher Bar -->
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <nav class="switcher-links" aria-label="Brand showcase switcher">
+        <a class="sw-link" href="../index.html">总览 Hub</a>
+        <a class="sw-link is-active" href="./index.html">VIVAIA</a>
+        <a class="sw-link" href="../rothys/index.html">Rothy's</a>
+        <a class="sw-link" href="../allbirds/index.html">Allbirds</a>
+        <a class="sw-link" href="../3d-lab.html">3D 解剖实验室</a>
+      </nav>
+
+      <div class="nav-controls">
+        <select id="currency-select" class="currency-select" aria-label="Select currency">
+          <option value="AUD">AUD 75</option>
+          <option value="AED">AED 184</option>
+          <option value="GBP">GBP 39</option>
+          <option value="USD">USD 50</option>
+        </select>
+        <button type="button" id="anno-toggle" class="anno-btn" aria-pressed="false">设计师标注模式</button>
+        <button type="button" id="cart-open-btn" class="cart-btn" aria-label="Open shopping bag">
+          <span>Bag</span>
+          <span id="cart-count" class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Full-Bleed Asymmetric Editorial Hero -->
+    <section class="hero-section" data-annotated="true">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="note-row">
+            <span class="designer-note">首屏视觉钩子：用樱桃红街拍制造暖色调注意力停留，搭配直给的“万步不磨脚”利益点，比空泛品牌口号更容易转化。</span>
+          </div>
+          <span class="drop-pill">
+            <span class="drop-pill-dot" aria-hidden="true"></span>
+            <span>New · Cherry Red Drop</span>
+          </span>
+          <h1 class="hero-headline">Walk 10,000 Steps.<br /><em>Zero Blisters.</em></h1>
+          <p class="hero-desc">
+            Featherweight square-toe Mary Janes woven from soft stretch knit. Spill-resistant, machine washable, and cushioned with an adaptive heel pillow built for cobblestones, airports, and sunny afternoons.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-hero-primary" href="#buy-box">Shop the Drop · <span data-price-single>AUD 75</span></a>
+            <a class="btn-hero-secondary" href="#anatomy-3d">Explore 3D Anatomy ↓</a>
+          </div>
+          <div class="hero-trust-row">
+            <span>92% True to Size</span>
+            <span>Bunion-Friendly Knit</span>
+            <span>Washable &amp; Foldable</span>
+          </div>
+        </div>
+
+        <div class="hero-visuals">
+          <div class="hero-street-frame">
+            <img src="../assets/lookbook/look_cherry_denim.jpg" alt="Cherry Red knit Mary Jane flats styled with relaxed straight denim on a sunlit cobblestone street" />
+          </div>
+          <div class="hero-product-col">
+            <div class="hero-studio-frame">
+              <img src="../assets/products/hero_vivaia_oatmeal.jpg" alt="Oatmeal Cream square-toe Mary Jane flats on warm travertine stone" />
+              <div class="hero-float-cap">
+                <span>Sunlit Knit Edition · 4 Colorways</span>
+                <span style="color:#B62432;">US 5.5 – 9.5</span>
+              </div>
+            </div>
+            <div class="hero-mini-bar">
+              <div>
+                <div class="mini-bar-label">Best-Selling Silhouette</div>
+                <div class="mini-bar-val">Margot-Style Knit Mary Jane</div>
+              </div>
+              <div class="mini-bar-price" data-price-single>AUD 75</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Product Buy Box -->
+    <section class="section" id="buy-box" data-annotated="true">
+      <div class="wrap">
+        <div class="note-row">
+          <span class="designer-note">购买区设计：左侧多角度实拍加微距建立材质信任，右侧色板与下方 3D 引擎实时双向联动；用“两双省 15%”自然拉升整单件数。</span>
+        </div>
+
+        <div class="buy-grid">
+          <div>
+            <div class="gallery-main">
+              <img id="main-product-img" src="../assets/products/v_burgundy_pair.jpg" alt="Cherry Red knit flat pair on travertine stone" />
+              <span class="gallery-badge" id="gallery-badge">Cherry Red · Studio View</span>
+            </div>
+            <div class="thumb-strip" id="thumb-strip" aria-label="Product photo thumbnails">
+              <button type="button" class="thumb-btn is-active" data-img="../assets/products/v_burgundy_pair.jpg" data-label="Cherry Red · Studio View" aria-label="View Cherry Red pair">
+                <img src="../assets/products/v_burgundy_pair.jpg" alt="Cherry Red pair thumbnail" />
+              </button>
+              <button type="button" class="thumb-btn" data-img="../assets/products/v_oat.jpg" data-label="Oatmeal Cream · Mary Jane" aria-label="View Oatmeal Cream pair">
+                <img src="../assets/products/v_oat.jpg" alt="Oatmeal Cream thumbnail" />
+              </button>
+              <button type="button" class="thumb-btn" data-img="../assets/products/v_forest_pair.jpg" data-label="Forest Green · Studio View" aria-label="View Forest Green pair">
+                <img src="../assets/products/v_forest_pair.jpg" alt="Forest Green pair thumbnail" />
+              </button>
+              <button type="button" class="thumb-btn" data-img="../assets/products/v_slate_pair.jpg" data-label="Midnight Slate · Studio View" aria-label="View Midnight Slate pair">
+                <img src="../assets/products/v_slate_pair.jpg" alt="Midnight Slate pair thumbnail" />
+              </button>
+              <button type="button" class="thumb-btn" data-img="../assets/products/v_heel_macro.jpg" data-label="Macro · Adaptive Heel Pillow" aria-label="View heel pillow macro">
+                <img src="../assets/products/v_heel_macro.jpg" alt="Heel pillow macro thumbnail" />
+              </button>
+              <button type="button" class="thumb-btn" data-img="../assets/products/v_insole.jpg" data-label="Macro · Breathable Arch Insole" aria-label="View arch insole macro">
+                <img src="../assets/products/v_insole.jpg" alt="Arch insole macro thumbnail" />
+              </button>
+            </div>
+          </div>
+
+          <div class="buy-panel">
+            <div class="p-rating-row">
+              <div class="stars" aria-label="Rated 4.9 out of 5 stars">★★★★★ <span>4.9 (1,284 reviews)</span></div>
+              <span class="stock-pill">In Stock · Ships in 24h</span>
+            </div>
+
+            <h2 class="product-title">Aria Knit Flat · Street Comfort</h2>
+
+            <div class="price-row">
+              <span class="price-now" id="buy-price" data-price-single>AUD 75</span>
+              <span class="price-bundle-note">Buy 2 Pairs, Save 15%</span>
+            </div>
+
+            <div>
+              <div class="opt-label">
+                <span>Colorway</span>
+                <span class="opt-value" id="selected-color-label">Cherry Red</span>
+              </div>
+              <div class="swatch-grid" id="swatch-grid">
+                <button type="button" class="swatch-btn is-active" data-color-key="cherry" data-3d="cherry" data-name="Cherry Red" data-img="../assets/products/v_burgundy_pair.jpg">
+                  <span class="sw-circle" style="background:#B62432;"></span>
+                  <span>Cherry Red</span>
+                </button>
+                <button type="button" class="swatch-btn" data-color-key="oat" data-3d="oat" data-name="Oatmeal Cream" data-img="../assets/products/v_oat.jpg">
+                  <span class="sw-circle" style="background:#E6DCC9;"></span>
+                  <span>Oatmeal Cream</span>
+                </button>
+                <button type="button" class="swatch-btn" data-color-key="forest" data-3d="sage" data-name="Forest Green" data-img="../assets/products/v_forest_pair.jpg">
+                  <span class="sw-circle" style="background:#2D5A3D;"></span>
+                  <span>Forest Green</span>
+                </button>
+                <button type="button" class="swatch-btn" data-color-key="slate" data-3d="navy" data-name="Midnight Slate" data-img="../assets/products/v_slate_pair.jpg">
+                  <span class="sw-circle" style="background:#243547;"></span>
+                  <span>Midnight Slate</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="fit-box">
+              <div class="fit-text">
+                <span>92% True to Size · Bunion-Friendly Stretch Knit</span>
+                <span>Verified Fit</span>
+              </div>
+              <div class="fit-track" aria-hidden="true">
+                <div class="fit-fill"></div>
+              </div>
+              <div class="fit-scale">
+                <span>Runs Small</span>
+                <span>True to Size</span>
+                <span>Wide-Friendly</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="opt-label">
+                <span>Select Size · <span class="opt-value" id="selected-size-label">US 7 / EU 37.5 / 24.0cm</span></span>
+                <button type="button" class="size-guide-link" id="open-size-guide">Size Guide</button>
+              </div>
+              <div class="size-grid" id="size-grid">
+                <button type="button" class="size-btn" data-size="US 5.5" data-detail="US 5.5 / EU 35.5 / 22.5cm">
+                  <span class="sz-main">US 5.5</span>
+                  <span class="sz-sub">EU 35.5 · 22.5cm</span>
+                </button>
+                <button type="button" class="size-btn" data-size="US 6" data-detail="US 6 / EU 36 / 23.0cm">
+                  <span class="sz-main">US 6</span>
+                  <span class="sz-sub">EU 36 · 23.0cm</span>
+                </button>
+                <button type="button" class="size-btn is-active" data-size="US 7" data-detail="US 7 / EU 37.5 / 24.0cm">
+                  <span class="sz-main">US 7</span>
+                  <span class="sz-sub">EU 37.5 · 24.0cm</span>
+                </button>
+                <button type="button" class="size-btn" data-size="US 8" data-detail="US 8 / EU 38.5 / 25.0cm">
+                  <span class="sz-main">US 8</span>
+                  <span class="sz-sub">EU 38.5 · 25.0cm</span>
+                </button>
+                <button type="button" class="size-btn" data-size="US 9" data-detail="US 9 / EU 40 / 26.0cm">
+                  <span class="sz-main">US 9</span>
+                  <span class="sz-sub">EU 40 · 26.0cm</span>
+                </button>
+                <button type="button" class="size-btn" data-size="US 9.5" data-detail="US 9.5 / EU 41 / 26.5cm">
+                  <span class="sz-main">US 9.5</span>
+                  <span class="sz-sub">EU 41 · 26.5cm</span>
+                </button>
+              </div>
+            </div>
+
+            <button type="button" class="add-bag-btn" id="main-add-btn">
+              Add to Bag — <span data-price-single>AUD 75</span>
+            </button>
+
+            <div class="bundle-card">
+              <div>
+                <div class="bundle-title">Buy 2 Pairs, Save 15%</div>
+                <div class="bundle-desc" id="bundle-desc">Add Cherry Red + Oatmeal Cream · <strong id="bundle-price">AUD 128</strong></div>
+              </div>
+              <button type="button" class="bundle-btn" id="bundle-add-btn">Add 2-Pair Set</button>
+            </div>
+
+            <div class="micro-perks">
+              <span>✓ Cold machine washable</span>
+              <span>✓ Water-repellent yarn finish</span>
+              <span>✓ 30-day easy exchanges</span>
+              <span>✓ Carbon-light knit upper</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Embedded Live TypeScript 3D Exploded Anatomy -->
+    <section class="section section-linen" id="anatomy-3d" data-annotated="true">
+      <div class="wrap">
+        <div class="note-row">
+          <span class="designer-note">3D 拆解区：与上方色板双向同步，不用 Blender 建模也能让海外买家亲手拖动查看防磨后跟枕、足弓垫和软弹外底，大幅消除“平底鞋累脚”顾虑。</span>
+        </div>
+
+        <div class="sec-header">
+          <div>
+            <div class="sec-eyebrow">Live 3D Engineering View</div>
+            <h2 class="sec-title">Inside the 4-Layer Comfort Stack</h2>
+            <p class="sec-sub">Drag to tilt, slide to explode all four comfort layers, or toggle water-splash droplets. Color swatches sync directly with the Buy Box above.</p>
+          </div>
+          <div class="sync-note">
+            <span class="sync-dot" aria-hidden="true"></span>
+            <span>Live Sync: <strong id="sync-status-label">Cherry Red</strong></span>
+          </div>
+        </div>
+
+        <div class="anatomy-shell">
+          <div id="vivaia-3d-mount"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2x2 Visual Proof Bento Grid -->
+    <section class="section" id="proof" data-annotated="true">
+      <div class="wrap">
+        <div class="note-row">
+          <span class="designer-note">2x2 实证格：直接用咖啡泼溅、折叠塞包、机洗、后跟枕四张高质感场景图取代长段文字，手机端也能三秒看懂核心优势。</span>
+        </div>
+
+        <div class="sec-header">
+          <div>
+            <div class="sec-eyebrow">Built for Real Days</div>
+            <h2 class="sec-title">Proof Over Promises</h2>
+            <p class="sec-sub">Tested on rushed mornings, spilled lattes, carry-on weekender bags, and full city itineraries.</p>
+          </div>
+        </div>
+
+        <div class="proof-grid">
+          <article class="proof-card">
+            <img src="../assets/proof/proof_coffee_splash.jpg" alt="Coffee droplets beading cleanly off the water-repellent knit upper" loading="lazy" />
+            <div class="proof-overlay">
+              <span class="proof-tag">Splash Shield</span>
+              <h3 class="proof-title">Spilled Coffee? Wipe &amp; Go.</h3>
+              <p class="proof-desc">Hydrophobic outer yarn repels light rain and accidental latte splashes before they soak in.</p>
+            </div>
+          </article>
+
+          <article class="proof-card">
+            <img src="../assets/proof/proof_fold_tote.jpg" alt="Soft knit flats folded effortlessly inside a minimalist canvas tote bag" loading="lazy" />
+            <div class="proof-overlay">
+              <span class="proof-tag">Travel Light</span>
+              <h3 class="proof-title">Folds Flat Into Any Tote</h3>
+              <p class="proof-desc">Flexible outsoles bend cleanly without creasing, making them the easiest backup pair on flights.</p>
+            </div>
+          </article>
+
+          <article class="proof-card">
+            <img src="../assets/proof/proof_machine_wash.jpg" alt="Freshly washed knit flats ready for a cold gentle machine cycle" loading="lazy" />
+            <div class="proof-overlay">
+              <span class="proof-tag">Easy Care</span>
+              <h3 class="proof-title">Toss in the Wash. Look Brand New.</h3>
+              <p class="proof-desc">Pop out the insoles and run a cold delicate cycle—air dry overnight without losing toe shape.</p>
+            </div>
+          </article>
+
+          <article class="proof-card">
+            <img src="../assets/proof/proof_heel_pillow.jpg" alt="Close-up view of the plush padded heel pillow collar" loading="lazy" />
+            <div class="proof-overlay">
+              <span class="proof-tag">Zero Break-In</span>
+              <h3 class="proof-title">Cloud-Soft Heel Pillow</h3>
+              <p class="proof-desc">Cushioned back collar hugs your ankle smoothly so you skip band-aids on day one.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Column Shoppable Lookbook -->
+    <section class="section section-linen" id="lookbook" data-annotated="true">
+      <div class="wrap">
+        <div class="note-row">
+          <span class="designer-note">四列穿搭图册：用真实街拍示范不同衣柜搭配，每张图下方直接提供快捷加购按钮，把灵感浏览直接变成购物袋动作。</span>
+        </div>
+
+        <div class="sec-header">
+          <div>
+            <div class="sec-eyebrow">Street Lookbook</div>
+            <h2 class="sec-title">Four Ways to Wear Them</h2>
+            <p class="sec-sub">Quick-add any look directly in your selected size (<span id="lookbook-size-note">US 7</span>).</p>
+          </div>
+        </div>
+
+        <div class="lookbook-grid">
+          <article class="look-card">
+            <div class="look-media">
+              <img src="../assets/lookbook/look_cherry_denim.jpg" alt="Cherry Red flats paired with relaxed straight-leg denim" loading="lazy" />
+            </div>
+            <div class="look-body">
+              <h3 class="look-title">Parisian Denim</h3>
+              <div class="look-meta">Cherry Red + Straight Vintage Jeans</div>
+              <button type="button" class="look-quick-btn" data-quick-color="cherry">
+                <span class="look-dot" style="background:#B62432;"></span>
+                <span>Quick Add · Cherry Red</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="look-card">
+            <div class="look-media">
+              <img src="../assets/lookbook/look_oat_linen.jpg" alt="Oatmeal Cream flats styled with breezy wide-leg linen trousers" loading="lazy" />
+            </div>
+            <div class="look-body">
+              <h3 class="look-title">Sunday Linen</h3>
+              <div class="look-meta">Oatmeal Cream + Ivory Linen Suit</div>
+              <button type="button" class="look-quick-btn" data-quick-color="oat">
+                <span class="look-dot" style="background:#E6DCC9;"></span>
+                <span>Quick Add · Oatmeal</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="look-card">
+            <div class="look-media">
+              <img src="../assets/lookbook/look_navy_satin.jpg" alt="Midnight Slate navy flats paired with a champagne satin midi skirt" loading="lazy" />
+            </div>
+            <div class="look-body">
+              <h3 class="look-title">Evening Satin</h3>
+              <div class="look-meta">Midnight Slate + Midi Satin Skirt</div>
+              <button type="button" class="look-quick-btn" data-quick-color="slate">
+                <span class="look-dot" style="background:#243547;"></span>
+                <span>Quick Add · Slate</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="look-card">
+            <div class="look-media">
+              <img src="../assets/lookbook/look_sage_travel.jpg" alt="Forest Sage knit flats worn at the airport with ribbed knit loungewear" loading="lazy" />
+            </div>
+            <div class="look-body">
+              <h3 class="look-title">Airport Knit</h3>
+              <div class="look-meta">Forest Green + Carry-On Set</div>
+              <button type="button" class="look-quick-btn" data-quick-color="forest">
+                <span class="look-dot" style="background:#2D5A3D;"></span>
+                <span>Quick Add · Forest</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filterable Customer Reviews -->
+    <section class="section" id="reviews" data-annotated="true">
+      <div class="wrap">
+        <div class="note-row">
+          <span class="designer-note">场景筛选评价：按“宽脚”、“旅行”、“可机洗”分类筛选，让有相同顾虑的买家一眼看到真实脚感反馈。</span>
+        </div>
+
+        <div class="sec-header">
+          <div>
+            <div class="sec-eyebrow">Verified Comfort Notes</div>
+            <h2 class="sec-title">Walked, Washed, Loved</h2>
+          </div>
+          <div class="filter-bar" id="review-filters" role="tablist" aria-label="Filter customer reviews">
+            <button type="button" class="filter-pill is-active" data-filter="all">All</button>
+            <button type="button" class="filter-pill" data-filter="wide">Wide Feet</button>
+            <button type="button" class="filter-pill" data-filter="travel">Travel</button>
+            <button type="button" class="filter-pill" data-filter="wash">Machine Wash</button>
+          </div>
+        </div>
+
+        <div class="reviews-grid" id="reviews-grid">
+          <article class="review-card" data-category="wide">
+            <div class="rev-top">
+              <span class="rev-stars">★★★★★</span>
+              <span class="rev-verified">Verified Buyer</span>
+            </div>
+            <h3 class="rev-headline">Finally a flat that loves bunions</h3>
+            <p class="rev-body">I normally dread square-toe flats because the seam rubs by noon. The stretch knit upper gave gently around my right foot from the very first wear with zero blisters.</p>
+            <div class="rev-meta">
+              <span>Claire M. · Melbourne · Wears US 8</span>
+              <span class="rev-tag">Wide Feet</span>
+            </div>
+          </article>
+
+          <article class="review-card" data-category="travel">
+            <div class="rev-top">
+              <span class="rev-stars">★★★★★</span>
+              <span class="rev-verified">Verified Buyer</span>
+            </div>
+            <h3 class="rev-headline">14,000 steps in Rome without band-aids</h3>
+            <p class="rev-body">Wore Cherry Red straight off the plane for three days on uneven cobblestones. Folded them in my tote during dinner trains and my heels stayed completely happy.</p>
+            <div class="rev-meta">
+              <span>Hannah R. · London · Wears US 7</span>
+              <span class="rev-tag">Travel</span>
+            </div>
+          </article>
+
+          <article class="review-card" data-category="wash">
+            <div class="rev-top">
+              <span class="rev-stars">★★★★★</span>
+              <span class="rev-verified">Verified Buyer</span>
+            </div>
+            <h3 class="rev-headline">Three washes in and still crisp</h3>
+            <p class="rev-body">Oatmeal Cream worried me at first, yet iced coffee wiped right off. After a cold gentle wash inside a mesh bag they dried overnight in their original shape.</p>
+            <div class="rev-meta">
+              <span>Nadia A. · Dubai · Wears US 6</span>
+              <span class="rev-tag">Machine Wash</span>
+            </div>
+          </article>
+
+          <article class="review-card" data-category="wide">
+            <div class="rev-top">
+              <span class="rev-stars">★★★★★</span>
+              <span class="rev-verified">Verified Buyer</span>
+            </div>
+            <h3 class="rev-headline">Roomy toe box without looking clunky</h3>
+            <p class="rev-body">I have slightly wider forefeet and hate narrow almond flats. These keep a sleek, French-style silhouette while letting my toes actually relax.</p>
+            <div class="rev-meta">
+              <span>Sofia L. · Sydney · Wears US 9</span>
+              <span class="rev-tag">Wide Feet</span>
+            </div>
+          </article>
+
+          <article class="review-card" data-category="travel">
+            <div class="rev-top">
+              <span class="rev-stars">★★★★★</span>
+              <span class="rev-verified">Verified Buyer</span>
+            </div>
+            <h3 class="rev-headline">My go-to airport security shoe</h3>
+            <p class="rev-body">Slips off in two seconds, stays cool on long-haul flights when feet swell, and the heel pillow stops any pinching once I start rushing through terminals.</p>
+            <div class="rev-meta">
+              <span>Grace T. · Singapore · Wears US 7</span>
+              <span class="rev-tag">Travel</span>
+            </div>
+          </article>
+
+          <article class="review-card" data-category="wash">
+            <div class="rev-top">
+              <span class="rev-stars">★★★★★</span>
+              <span class="rev-verified">Verified Buyer</span>
+            </div>
+            <h3 class="rev-headline">Ordered a second pair after washing</h3>
+            <p class="rev-body">Took the insole out, washed my Forest Green pair on cold, and the color stayed rich. Grabbed the 2-pair bundle for work and weekends immediately.</p>
+            <div class="rev-meta">
+              <span>Rachel K. · Auckland · Wears US 8</span>
+              <span class="rev-tag">Machine Wash</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div>VIVAIA Warm Street Direction · Phase-1 Interactive Storefront Showcase</div>
+      <div class="footer-nav">
+        <a href="../index.html">总览 Hub</a>
+        <a href="../rothys/index.html">Rothy's 摩登杂志</a>
+        <a href="../allbirds/index.html">Allbirds 轻量化科技</a>
+        <a href="../3d-lab.html">3D 解剖实验室</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Buy Bar -->
+  <div class="mobile-buy-bar" aria-label="Quick mobile purchase bar">
+    <div class="mb-info">
+      <div class="mb-price" data-price-single>AUD 75</div>
+      <div class="mb-sub" id="mobile-variant-label">Cherry Red · US 7</div>
+    </div>
+    <button type="button" class="mb-btn" id="mobile-add-btn">Add to Bag</button>
+  </div>
+
+  <!-- Slide-Out Cart Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-heading" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 class="drawer-title" id="drawer-heading">Your Bag (<span id="drawer-item-count">0</span>)</h2>
+      <button type="button" class="close-icon-btn" id="cart-close-btn" aria-label="Close bag">×</button>
+    </div>
+
+    <div class="shipping-box">
+      <div id="shipping-msg">Add 2 pairs to unlock Free Express Shipping &amp; 15% off.</div>
+      <div class="ship-track"><div class="ship-fill" id="ship-fill"></div></div>
+    </div>
+
+    <div class="drawer-items" id="drawer-items">
+      <div class="empty-bag">Your bag is empty. Pick a sunlit colorway to get started.</div>
+    </div>
+
+    <div class="drawer-foot">
+      <div class="sum-line">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">AUD 0</span>
+      </div>
+      <div class="sum-line is-discount" id="cart-discount-row" style="display:none;">
+        <span>2+ Pairs Bundle (15% off)</span>
+        <span id="cart-discount">-AUD 0</span>
+      </div>
+      <div class="sum-line is-total">
+        <span>Estimated Total</span>
+        <span id="cart-total">AUD 0</span>
+      </div>
+      <button type="button" class="checkout-btn" id="checkout-btn">Proceed to Checkout</button>
+      <div class="checkout-note">Interactive demo cart · zero payment processed</div>
+    </div>
+  </aside>
+
+  <!-- Size Guide Modal -->
+  <div class="modal-backdrop" id="size-modal" role="dialog" aria-modal="true" aria-labelledby="size-modal-title" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="size-modal-title">Size &amp; Fit Guide</h3>
+        <button type="button" class="close-icon-btn" id="close-size-guide" aria-label="Close size guide">×</button>
+      </div>
+      <p style="margin:0;font-size:13.5px;color:#575049;">Our stretch knit upper gently molds to regular and slightly wide feet. Between sizes? We suggest sizing up by half a size for relaxed all-day travel comfort.</p>
+      <table class="size-table">
+        <thead>
+          <tr>
+            <th>US</th>
+            <th>EU</th>
+            <th>Foot Length (cm)</th>
+            <th>Fit Advice</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>5.5</td><td>35.5</td><td>22.5 cm</td><td>True to size</td></tr>
+          <tr><td>6</td><td>36</td><td>23.0 cm</td><td>True to size</td></tr>
+          <tr><td>7</td><td>37.5</td><td>24.0 cm</td><td>Best-selling fit</td></tr>
+          <tr><td>8</td><td>38.5</td><td>25.0 cm</td><td>True to size</td></tr>
+          <tr><td>9</td><td>40</td><td>26.0 cm</td><td>Wide-friendly</td></tr>
+          <tr><td>9.5</td><td>41</td><td>26.5 cm</td><td>Relaxed toe box</td></tr>
+        </tbody>
+      </table>
+      <div class="size-tip">
+        <strong>Bunion &amp; Wide-Foot Note:</strong> The seamless knit collar expands softly without hard leather stitching across the widest point of the foot.
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../js/flyknit-3d-widget.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var CURRENCIES = {
+        AUD: { code: 'AUD', price: 75, shipGoal: 120 },
+        AED: { code: 'AED', price: 184, shipGoal: 295 },
+        GBP: { code: 'GBP', price: 39, shipGoal: 65 },
+        USD: { code: 'USD', price: 50, shipGoal: 80 }
+      };
+
+      var COLORS = {
+        cherry: {
+          key: 'cherry',
+          name: 'Cherry Red',
+          widgetId: 'cherry',
+          img: '../assets/products/v_burgundy_pair.jpg',
+          label: 'Cherry Red · Studio View'
+        },
+        oat: {
+          key: 'oat',
+          name: 'Oatmeal Cream',
+          widgetId: 'oat',
+          img: '../assets/products/v_oat.jpg',
+          label: 'Oatmeal Cream · Mary Jane'
+        },
+        forest: {
+          key: 'forest',
+          name: 'Forest Green',
+          widgetId: 'sage',
+          img: '../assets/products/v_forest_pair.jpg',
+          label: 'Forest Green · Studio View'
+        },
+        slate: {
+          key: 'slate',
+          name: 'Midnight Slate',
+          widgetId: 'navy',
+          img: '../assets/products/v_slate_pair.jpg',
+          label: 'Midnight Slate · Studio View'
+        }
+      };
+
+      var WIDGET_TO_COLOR = {
+        cherry: 'cherry',
+        oat: 'oat',
+        sage: 'forest',
+        navy: 'slate'
+      };
+
+      var state = {
+        currency: 'AUD',
+        colorKey: 'cherry',
+        size: 'US 7',
+        sizeDetail: 'US 7 / EU 37.5 / 24.0cm',
+        cart: []
+      };
+
+      var widgetController = null;
+      var syncingFrom3D = false;
+
+      function formatMoney(amount) {
+        return state.currency + ' ' + Math.round(amount);
+      }
+
+      function showToast(msg) {
+        var toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('is-show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(function () {
+          toast.classList.remove('is-show');
+        }, 2100);
+      }
+
+      function updatePrices() {
+        var cfg = CURRENCIES[state.currency];
+        var singleText = formatMoney(cfg.price);
+        var priceEls = document.querySelectorAll('[data-price-single]');
+        for (var i = 0; i < priceEls.length; i++) {
+          priceEls[i].textContent = singleText;
+        }
+        var bundleTotal = Math.round(cfg.price * 2 * 0.85);
+        var bundlePriceEl = document.getElementById('bundle-price');
+        if (bundlePriceEl) {
+          bundlePriceEl.textContent = formatMoney(bundleTotal);
+        }
+        renderCart();
+      }
+
+      function selectColor(colorKey, from3D) {
+        var info = COLORS[colorKey];
+        if (!info) return;
+        state.colorKey = colorKey;
+
+        document.getElementById('selected-color-label').textContent = info.name;
+        document.getElementById('sync-status-label').textContent = info.name;
+        document.getElementById('mobile-variant-label').textContent = info.name + ' · ' + state.size;
+
+        // Swap main image & badge
+        var mainImg = document.getElementById('main-product-img');
+        mainImg.src = info.img;
+        mainImg.alt = info.name + ' knit flat pair';
+        document.getElementById('gallery-badge').textContent = info.label;
+
+        // Active swatch
+        var swatches = document.querySelectorAll('.swatch-btn');
+        for (var i = 0; i < swatches.length; i++) {
+          swatches[i].classList.toggle('is-active', swatches[i].getAttribute('data-color-key') === colorKey);
+        }
+
+        // Active matching thumbnail
+        var thumbs = document.querySelectorAll('.thumb-btn');
+        for (var t = 0; t < thumbs.length; t++) {
+          thumbs[t].classList.toggle('is-active', thumbs[t].getAttribute('data-img') === info.img);
+        }
+
+        // Sync to 3D widget without echoing back
+        if (!from3D && widgetController && typeof widgetController.setColorway === 'function') {
+          widgetController.setColorway(info.widgetId);
+        }
+      }
+
+      // Mount embedded live 3D widget
+      var mountEl = document.getElementById('vivaia-3d-mount');
+      if (mountEl && typeof window.mountFlyKnit3D === 'function') {
+        widgetController = window.mountFlyKnit3D(mountEl, {
+          assetBaseUrl: '../assets/3d/',
+          theme: 'warm',
+          compact: true,
+          initialColor: 'cherry',
+          initialExplode: 0.85,
+          locale: 'en',
+          onColorChange: function (widgetColorId) {
+            if (syncingFrom3D) return;
+            var mappedKey = WIDGET_TO_COLOR[widgetColorId];
+            if (mappedKey && mappedKey !== state.colorKey) {
+              syncingFrom3D = true;
+              selectColor(mappedKey, true);
+              syncingFrom3D = false;
+            }
+          }
+        });
+      }
+
+      // Swatch click events
+      var swatchBtns = document.querySelectorAll('.swatch-btn');
+      for (var s = 0; s < swatchBtns.length; s++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            selectColor(btn.getAttribute('data-color-key'), false);
+          });
+        })(swatchBtns[s]);
+      }
+
+      // Thumbnail clicks
+      var thumbBtns = document.querySelectorAll('.thumb-btn');
+      for (var th = 0; th < thumbBtns.length; th++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            var imgPath = btn.getAttribute('data-img');
+            var label = btn.getAttribute('data-label');
+            document.getElementById('main-product-img').src = imgPath;
+            document.getElementById('gallery-badge').textContent = label;
+            for (var k = 0; k < thumbBtns.length; k++) {
+              thumbBtns[k].classList.remove('is-active');
+            }
+            btn.classList.add('is-active');
+          });
+        })(thumbBtns[th]);
+      }
+
+      // Size picker
+      var sizeBtns = document.querySelectorAll('.size-btn');
+      for (var sz = 0; sz < sizeBtns.length; sz++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            state.size = btn.getAttribute('data-size');
+            state.sizeDetail = btn.getAttribute('data-detail');
+            document.getElementById('selected-size-label').textContent = state.sizeDetail;
+            document.getElementById('lookbook-size-note').textContent = state.size;
+            document.getElementById('mobile-variant-label').textContent = COLORS[state.colorKey].name + ' · ' + state.size;
+            for (var j = 0; j < sizeBtns.length; j++) {
+              sizeBtns[j].classList.remove('is-active');
+            }
+            btn.classList.add('is-active');
+          });
+        })(sizeBtns[sz]);
+      }
+
+      // Currency switcher
+      document.getElementById('currency-select').addEventListener('change', function (ev) {
+        state.currency = ev.target.value;
+        updatePrices();
+      });
+
+      // Designer Annotation Mode toggle
+      var annoBtn = document.getElementById('anno-toggle');
+      annoBtn.addEventListener('click', function () {
+        var on = document.body.classList.toggle('annotation-mode');
+        annoBtn.classList.toggle('is-on', on);
+        annoBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        showToast(on ? '已开启设计师标注模式' : '已隐藏设计师标注');
+      });
+
+      // Cart logic
+      function addToCart(colorKey, sizeLabel, silent) {
+        var info = COLORS[colorKey] || COLORS.cherry;
+        var found = null;
+        for (var i = 0; i < state.cart.length; i++) {
+          if (state.cart[i].colorKey === info.key && state.cart[i].size === sizeLabel) {
+            found = state.cart[i];
+            break;
+          }
+        }
+        if (found) {
+          found.qty += 1;
+        } else {
+          state.cart.push({
+            colorKey: info.key,
+            name: info.name,
+            img: info.img,
+            size: sizeLabel,
+            qty: 1
+          });
+        }
+        renderCart();
+        if (!silent) {
+          openCart();
+          showToast('Added ' + info.name + ' (' + sizeLabel + ') to bag');
+        }
+      }
+
+      function changeQty(idx, delta) {
+        if (!state.cart[idx]) return;
+        state.cart[idx].qty += delta;
+        if (state.cart[idx].qty <= 0) {
+          state.cart.splice(idx, 1);
+        }
+        renderCart();
+      }
+
+      function removeItem(idx) {
+        state.cart.splice(idx, 1);
+        renderCart();
+      }
+
+      function renderCart() {
+        var cfg = CURRENCIES[state.currency];
+        var unitPrice = cfg.price;
+        var totalQty = 0;
+        for (var i = 0; i < state.cart.length; i++) {
+          totalQty += state.cart[i].qty;
+        }
+
+        document.getElementById('cart-count').textContent = String(totalQty);
+        document.getElementById('drawer-item-count').textContent = String(totalQty);
+
+        var itemsEl = document.getElementById('drawer-items');
+        itemsEl.innerHTML = '';
+
+        if (state.cart.length === 0) {
+          var emptyDiv = document.createElement('div');
+          emptyDiv.className = 'empty-bag';
+          emptyDiv.textContent = 'Your bag is empty. Pick a sunlit colorway to get started.';
+          itemsEl.appendChild(emptyDiv);
+        } else {
+          for (var j = 0; j < state.cart.length; j++) {
+            (function (idx, item) {
+              var row = document.createElement('div');
+              row.className = 'bag-item';
+
+              var thumb = document.createElement('div');
+              thumb.className = 'bag-thumb';
+              var im = document.createElement('img');
+              im.src = item.img;
+              im.alt = item.name;
+              thumb.appendChild(im);
+
+              var info = document.createElement('div');
+              var nm = document.createElement('div');
+              nm.className = 'bag-name';
+              nm.textContent = 'Aria Knit Flat · ' + item.name;
+              var vr = document.createElement('div');
+              vr.className = 'bag-variant';
+              vr.textContent = 'Size ' + item.size;
+
+              var bottom = document.createElement('div');
+              bottom.className = 'bag-bottom';
+
+              var ctrl = document.createElement('div');
+              ctrl.className = 'qty-ctrl';
+              var minus = document.createElement('button');
+              minus.type = 'button';
+              minus.setAttribute('aria-label', 'Decrease quantity');
+              minus.textContent = '−';
+              minus.addEventListener('click', function () { changeQty(idx, -1); });
+              var qSpan = document.createElement('span');
+              qSpan.textContent = String(item.qty);
+              var plus = document.createElement('button');
+              plus.type = 'button';
+              plus.setAttribute('aria-label', 'Increase quantity');
+              plus.textContent = '+';
+              plus.addEventListener('click', function () { changeQty(idx, 1); });
+              ctrl.appendChild(minus);
+              ctrl.appendChild(qSpan);
+              ctrl.appendChild(plus);
+
+              var pr = document.createElement('div');
+              pr.className = 'bag-price';
+              pr.textContent = formatMoney(item.qty * unitPrice);
+
+              bottom.appendChild(ctrl);
+              bottom.appendChild(pr);
+
+              var rm = document.createElement('button');
+              rm.type = 'button';
+              rm.className = 'bag-remove';
+              rm.textContent = 'Remove';
+              rm.addEventListener('click', function () { removeItem(idx); });
+
+              info.appendChild(nm);
+              info.appendChild(vr);
+              info.appendChild(bottom);
+              info.appendChild(rm);
+
+              row.appendChild(thumb);
+              row.appendChild(info);
+              itemsEl.appendChild(row);
+            })(j, state.cart[j]);
+          }
+        }
+
+        var subtotal = totalQty * unitPrice;
+        var discount = totalQty >= 2 ? Math.round(subtotal * 0.15) : 0;
+        var total = subtotal - discount;
+
+        document.getElementById('cart-subtotal').textContent = formatMoney(subtotal);
+        var discRow = document.getElementById('cart-discount-row');
+        if (discount > 0) {
+          discRow.style.display = 'flex';
+          document.getElementById('cart-discount').textContent = '-' + formatMoney(discount);
+        } else {
+          discRow.style.display = 'none';
+        }
+        document.getElementById('cart-total').textContent = formatMoney(total);
+
+        // Free shipping progress bar
+        var shipPct = Math.min(100, Math.round((subtotal / cfg.shipGoal) * 100));
+        document.getElementById('ship-fill').style.width = shipPct + '%';
+        var shipMsg = document.getElementById('shipping-msg');
+        if (subtotal >= cfg.shipGoal) {
+          shipMsg.textContent = 'Free Express Shipping & 15% Bundle Discount unlocked!';
+        } else if (subtotal === 0) {
+          shipMsg.textContent = 'Free Express Shipping at ' + formatMoney(cfg.shipGoal) + ' (2+ pairs save 15%).';
+        } else {
+          shipMsg.textContent = 'Add ' + formatMoney(cfg.shipGoal - subtotal) + ' more for Free Express Shipping & 15% off.';
+        }
+      }
+
+      var drawer = document.getElementById('cart-drawer');
+      var backdrop = document.getElementById('drawer-backdrop');
+
+      function openCart() {
+        drawer.classList.add('is-open');
+        backdrop.classList.add('is-open');
+        drawer.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeCart() {
+        drawer.classList.remove('is-open');
+        backdrop.classList.remove('is-open');
+        drawer.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      document.getElementById('cart-open-btn').addEventListener('click', openCart);
+      document.getElementById('cart-close-btn').addEventListener('click', closeCart);
+      backdrop.addEventListener('click', closeCart);
+
+      document.getElementById('main-add-btn').addEventListener('click', function () {
+        addToCart(state.colorKey, state.size, false);
+      });
+      document.getElementById('mobile-add-btn').addEventListener('click', function () {
+        addToCart(state.colorKey, state.size, false);
+      });
+      document.getElementById('bundle-add-btn').addEventListener('click', function () {
+        addToCart('cherry', state.size, true);
+        addToCart('oat', state.size, true);
+        openCart();
+        showToast('Added 2-Pair Set — 15% off applied');
+      });
+
+      document.getElementById('checkout-btn').addEventListener('click', function () {
+        if (state.cart.length === 0) {
+          showToast('Add a pair first to preview checkout');
+          return;
+        }
+        showToast('Demo storefront — checkout connects to Shopify in Phase 2');
+      });
+
+      // Quick-add from Lookbook
+      var lookBtns = document.querySelectorAll('.look-quick-btn');
+      for (var lb = 0; lb < lookBtns.length; lb++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            var ck = btn.getAttribute('data-quick-color');
+            selectColor(ck, false);
+            addToCart(ck, state.size, false);
+          });
+        })(lookBtns[lb]);
+      }
+
+      // Size guide modal
+      var sizeModal = document.getElementById('size-modal');
+      function openSizeModal() {
+        sizeModal.classList.add('is-open');
+        sizeModal.setAttribute('aria-hidden', 'false');
+      }
+      function closeSizeModal() {
+        sizeModal.classList.remove('is-open');
+        sizeModal.setAttribute('aria-hidden', 'true');
+      }
+      document.getElementById('open-size-guide').addEventListener('click', openSizeModal);
+      document.getElementById('close-size-guide').addEventListener('click', closeSizeModal);
+      sizeModal.addEventListener('click', function (ev) {
+        if (ev.target === sizeModal) closeSizeModal();
+      });
+
+      // Review filters
+      var filterPills = document.querySelectorAll('.filter-pill');
+      var reviewCards = document.querySelectorAll('.review-card');
+      for (var fp = 0; fp < filterPills.length; fp++) {
+        (function (pill) {
+          pill.addEventListener('click', function () {
+            var filter = pill.getAttribute('data-filter');
+            for (var x = 0; x < filterPills.length; x++) {
+              filterPills[x].classList.remove('is-active');
+            }
+            pill.classList.add('is-active');
+            for (var r = 0; r < reviewCards.length; r++) {
+              var cat = reviewCards[r].getAttribute('data-category');
+              reviewCards[r].classList.toggle('is-hidden', filter !== 'all' && cat !== filter);
+            }
+          });
+        })(filterPills[fp]);
+      }
+
+      window.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') {
+          closeCart();
+          closeSizeModal();
+        }
+      });
+
+      updatePrices();
+    })();
+  </script>
+</body>
+</html>

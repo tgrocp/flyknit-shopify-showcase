@@ -1,0 +1,134 @@
+<section
+  class="fk-hero"
+  id="fk-hero-{{ section.id }}"
+  style="--hero-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }};"
+>
+  <div class="fk-hero-media">
+    {% if section.settings.hero_image != blank %}
+      <img
+        src="{{ section.settings.hero_image | image_url: width: 2000 }}"
+        alt="{{ section.settings.hero_image.alt | default: section.settings.headline | escape }}"
+        width="2000"
+        height="1125"
+        loading="eager"
+        class="fk-hero-img"
+      >
+    {% else %}
+      <div class="fk-hero-placeholder" aria-hidden="true">
+        <div class="fk-hero-orb fk-hero-orb-1"></div>
+        <div class="fk-hero-orb fk-hero-orb-2"></div>
+        <div class="fk-hero-grid-lines"></div>
+      </div>
+    {% endif %}
+    <div class="fk-hero-scrim" aria-hidden="true"></div>
+  </div>
+
+  <div class="fk-container fk-hero-content">
+    {% if section.settings.badge_text != blank %}
+      <span class="fk-hero-badge">{{ section.settings.badge_text | escape }}</span>
+    {% endif %}
+
+    <h1 class="fk-hero-title">{{ section.settings.headline | escape }}</h1>
+
+    {% if section.settings.subhead != blank %}
+      <p class="fk-hero-subhead">{{ section.settings.subhead | escape }}</p>
+    {% endif %}
+
+    <div class="fk-hero-actions">
+      <a
+        class="fk-btn fk-btn-primary"
+        href="{{ section.settings.button_link | default: '#flyknit-buybox' }}"
+      >
+        {{ section.settings.button_label | escape }}
+      </a>
+      {% if section.settings.secondary_label != blank %}
+        <a
+          class="fk-btn fk-btn-ghost"
+          href="{{ section.settings.secondary_link | default: '#flyknit-3d' }}"
+        >
+          {{ section.settings.secondary_label | escape }}
+        </a>
+      {% endif %}
+    </div>
+
+    {% if section.settings.highlight_row != blank %}
+      <p class="fk-hero-meta">{{ section.settings.highlight_row | escape }}</p>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FlyKnit Hero",
+  "tag": "section",
+  "class": "fk-section-hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero lifestyle image"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Dark overlay opacity",
+      "min": 0,
+      "max": 85,
+      "step": 5,
+      "unit": "%",
+      "default": 40
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Cherry Red pop badge",
+      "default": "NEW · WIDE-FEET APPROVED"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Editorial headline",
+      "default": "Weightless knit. Zero heel rub."
+    },
+    {
+      "type": "textarea",
+      "id": "subhead",
+      "label": "Subhead copy",
+      "default": "Splash-resistant fly-knit flats engineered with a 4mm memory heel pillow and flexible 180-degree rubber sole for all-day walking."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Primary button label",
+      "default": "Shop the collection"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Secondary link label",
+      "default": "Inspect 3D anatomy"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Secondary link"
+    },
+    {
+      "type": "text",
+      "id": "highlight_row",
+      "label": "Bottom trust line",
+      "default": "92% True to Size · Machine Washable · AUD 75 Reference Price"
+    }
+  ],
+  "presets": [
+    {
+      "name": "FlyKnit Hero"
+    }
+  ]
+}
+{% endschema %}

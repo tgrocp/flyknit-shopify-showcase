@@ -1,0 +1,14 @@
+{
+  "name": "flyknit-shopify-showcase",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reusable TypeScript 3D exploded anatomy widget & Shopify Online Store 2.0 showcase for fly-knit footwear.",
+  "type": "module",
+  "scripts": {
+    "build:3d": "node scripts/build-3d.mjs",
+    "package:theme": "node scripts/package-theme.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

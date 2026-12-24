@@ -1,0 +1,142 @@
+<section class="fk-section fk-proof-section" id="flyknit-proof">
+  <div class="fk-container">
+    <div class="fk-section-header">
+      {% if section.settings.eyebrow != blank %}
+        <p class="fk-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {% endif %}
+      <h2 class="fk-section-title">{{ section.settings.heading | escape }}</h2>
+    </div>
+
+    <div class="fk-bento-grid">
+      {% for block in section.blocks %}
+        <article class="fk-bento-card" {{ block.shopify_attributes }}>
+          <div class="fk-bento-media">
+            {% if block.settings.image != blank %}
+              <img
+                src="{{ block.settings.image | image_url: width: 960 }}"
+                alt="{{ block.settings.image.alt | default: block.settings.title | escape }}"
+                width="960"
+                height="640"
+                loading="lazy"
+              >
+            {% else %}
+              <div class="fk-bento-visual fk-bento-tone-{{ forloop.index }}">
+                <span class="fk-bento-metric">{{ block.settings.metric | escape }}</span>
+              </div>
+            {% endif %}
+            {% if block.settings.badge != blank %}
+              <span class="fk-bento-badge">{{ block.settings.badge | escape }}</span>
+            {% endif %}
+          </div>
+          <div class="fk-bento-body">
+            <h3>{{ block.settings.title | escape }}</h3>
+            <p>{{ block.settings.description | escape }}</p>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FlyKnit Proof Bento",
+  "tag": "section",
+  "class": "fk-section-proof",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow label",
+      "default": "DAILY WEAR PROOF"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section heading",
+      "default": "Built for commutes, coffee runs, and rain"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "proof_card",
+      "name": "Proof Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Proof photo"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Corner badge",
+          "default": "LAB TEST"
+        },
+        {
+          "type": "text",
+          "id": "metric",
+          "label": "Fallback big stat",
+          "default": "180°"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card title",
+          "default": "Coffee Splash Shield"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Short proof description",
+          "default": "Water-repellent knit yarns bead coffee and light rain droplets so a quick wipe leaves the upper spotless."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FlyKnit Proof Bento",
+      "blocks": [
+        {
+          "type": "proof_card",
+          "settings": {
+            "badge": "SPLASH RESIST",
+            "metric": "H2O",
+            "title": "Coffee Splash Proof",
+            "description": "Tightly woven water-repellent knit yarns bead coffee and drizzle before they soak through."
+          }
+        },
+        {
+          "type": "proof_card",
+          "settings": {
+            "badge": "FLEX TEST",
+            "metric": "180°",
+            "title": "180° Fold Outsole",
+            "description": "Soft natural rubber bends effortlessly in half and springs straight back flat inside your weekender bag."
+          }
+        },
+        {
+          "type": "proof_card",
+          "settings": {
+            "badge": "EASY CARE",
+            "metric": "30°C",
+            "title": "Machine Washable",
+            "description": "Slip out the insoles, wash on a cold gentle cycle, and air dry overnight without losing toe shape."
+          }
+        },
+        {
+          "type": "proof_card",
+          "settings": {
+            "badge": "ZERO BLISTERS",
+            "metric": "4mm",
+            "title": "4mm Heel Pillow",
+            "description": "Sculpted memory-foam heel collar wraps the Achilles gently so day one feels already broken in."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

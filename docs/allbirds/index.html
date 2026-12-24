@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AeroKnit Slip-On · Allbirds Ultralight Edition</title>
+  <link rel="stylesheet" href="../css/flyknit-3d-widget.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Shared Top Bar -->
+  <header class="a-topbar">
+    <div class="a-topbar-inner">
+      <nav class="a-switch-nav" aria-label="Storefront switcher">
+        <a class="a-switch-link" href="../index.html">总览 Hub</a>
+        <a class="a-switch-link" href="../vivaia/index.html">VIVAIA</a>
+        <a class="a-switch-link" href="../rothys/index.html">Rothy's</a>
+        <a class="a-switch-link is-active" href="../allbirds/index.html">Allbirds</a>
+        <a class="a-switch-link" href="../3d-lab.html">3D 解剖实验室</a>
+      </nav>
+
+      <div class="a-topbar-tools">
+        <div class="a-currency-group" role="group" aria-label="Currency switcher">
+          <button type="button" class="a-curr-btn is-active" data-currency="AUD">AUD 75</button>
+          <button type="button" class="a-curr-btn" data-currency="AED">AED 184</button>
+          <button type="button" class="a-curr-btn" data-currency="GBP">GBP 39</button>
+          <button type="button" class="a-curr-btn" data-currency="USD">USD 50</button>
+        </div>
+
+        <button type="button" class="a-annot-toggle" id="a-annot-btn" aria-pressed="false">
+          <span class="a-annot-dot" aria-hidden="true"></span>
+          <span>设计师标注模式</span>
+        </button>
+
+        <button type="button" class="a-cart-btn" id="a-cart-open" aria-label="Open cart">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 8h12l1 12H5L6 8Z" />
+            <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+          </svg>
+          <span>Cart</span>
+          <span class="a-cart-badge" id="a-cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Tech-First Sunlit Hero -->
+    <section class="a-hero">
+      <div class="a-container">
+        <div class="a-hero-grid">
+          <div>
+            <div class="a-brand-eyebrow">Allbirds Ultralight Lab · AeroKnit</div>
+            <h1 class="a-hero-title">Lighter Than Air. Built to Bounce Off Rain.</h1>
+            <p class="a-hero-lead">Featherweight 3D-knitted slip-on engineered with a breathable DWR shield, removable dual-density arch insole, and zero-bulk flexibility for daily transit and carry-on miles.</p>
+
+            <div class="a-metric-row">
+              <span class="a-metric-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 3v18M5 8h14M7 8l-2 6h4l-2-6ZM17 8l-2 6h4l-2-6Z" />
+                </svg>
+                360g Pair Weight
+              </span>
+              <span class="a-metric-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 3c-3 4-6 7.4-6 10.5a6 6 0 0 0 12 0C18 10.4 15 7 12 3Z" />
+                </svg>
+                DWR Water-Repellent
+              </span>
+              <span class="a-metric-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M4 15c2-6 14-6 16 0" />
+                  <path d="M4 15v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+                </svg>
+                180° Packable
+              </span>
+            </div>
+
+            <div class="a-hero-actions">
+              <a class="a-pill-primary" href="#lab">Explore 3D Lab</a>
+              <a class="a-pill-secondary" href="#buy-box">Shop — <span data-unit-price>AUD 75</span></a>
+            </div>
+            <div class="designer-note">科技极简风格把“360g 超轻 / 防泼水 / 180° 折叠”三项量化指标放在首屏最显眼处，双圆角按钮分别引导进实验室与购买区。</div>
+          </div>
+
+          <div class="a-hero-visuals">
+            <div class="a-hero-card a-hero-card--main">
+              <img src="../assets/products/hero_allbirds_sage.jpg" alt="Soft Sage AeroKnit slip-on with water droplets and removable arch insole" />
+              <span class="a-float-tag">Soft Sage · Removable Insole</span>
+            </div>
+            <div class="a-hero-card a-hero-card--travel">
+              <img src="../assets/lookbook/look_sage_travel.jpg" alt="Traveler wearing AeroKnit slip-on in sunlit transit style" />
+              <span class="a-float-tag">Carry-On Tested</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Centerpiece Full-Width Live TypeScript 3D Engineering Lab -->
+    <section class="a-section a-section--mist" id="lab">
+      <div class="a-container">
+        <div class="a-section-head">
+          <div>
+            <span class="a-section-kicker">Interactive Material Anatomy</span>
+            <h2>Live Water-Beading 3D Engineering Lab</h2>
+            <p>Drag to rotate the exploded four-layer build, watch live rain droplets bounce off the hydrophobic upper, and click any colorway swatch to sync the product selector below.</p>
+          </div>
+          <a class="a-lab-link" href="../3d-lab.html?color=sage&amp;theme=light&amp;splash=1&amp;lang=en">Launch Fullscreen Lab</a>
+        </div>
+
+        <div class="a-3d-shell">
+          <div id="allbirds-3d-mount" aria-label="Interactive 3D water-beading exploded anatomy lab"></div>
+        </div>
+        <div class="designer-note">首屏紧接全宽 3D 实验室并默认开启水珠弹跳模拟，让访客一滚动就直观看到“防泼水 + 四层缓震结构”的技术证据。</div>
+      </div>
+    </section>
+
+    <!-- Product Buy Box + Weight Comparison Spec Bar -->
+    <section class="a-section" id="buy-box">
+      <div class="a-container">
+        <div class="a-buy-grid">
+          <!-- Gallery + Visual Spec Bar -->
+          <div class="a-gallery-col">
+            <div class="a-main-photo">
+              <img id="a-main-img" src="../assets/products/a_sage.jpg" alt="AeroKnit Slip-On in Soft Sage" />
+              <span class="a-float-tag" id="a-img-tag">Soft Sage · Hydrophobic Knit</span>
+            </div>
+
+            <div class="a-thumb-row" role="group" aria-label="Product gallery thumbnails">
+              <button type="button" class="a-thumb is-active" data-img="../assets/products/a_sage.jpg" data-color="sage" data-tag="Soft Sage · Hydrophobic Knit" aria-label="Soft Sage">
+                <img src="../assets/products/a_sage.jpg" alt="Soft Sage AeroKnit" />
+              </button>
+              <button type="button" class="a-thumb" data-img="../assets/products/a_oat.jpg" data-color="oat" data-tag="Oatmeal · Hydrophobic Knit" aria-label="Oatmeal">
+                <img src="../assets/products/a_oat.jpg" alt="Oatmeal AeroKnit" />
+              </button>
+              <button type="button" class="a-thumb" data-img="../assets/products/a_slate_blue.jpg" data-color="slate" data-tag="Slate Blue · Hydrophobic Knit" aria-label="Slate Blue">
+                <img src="../assets/products/a_slate_blue.jpg" alt="Slate Blue AeroKnit" />
+              </button>
+              <button type="button" class="a-thumb" data-img="../assets/products/a_obsidian.jpg" data-color="obsidian" data-tag="Obsidian · Hydrophobic Knit" aria-label="Obsidian">
+                <img src="../assets/products/a_obsidian.jpg" alt="Obsidian AeroKnit" />
+              </button>
+              <button type="button" class="a-thumb" data-img="../assets/products/a_droplet_macro.jpg" data-color="" data-tag="Macro · DWR Droplet Test" aria-label="Water droplet macro">
+                <img src="../assets/products/a_droplet_macro.jpg" alt="Water droplets beading on knit upper" />
+              </button>
+              <button type="button" class="a-thumb" data-img="../assets/products/a_insole_macro.jpg" data-color="" data-tag="Macro · Ergonomic Arch Insole" aria-label="Insole macro">
+                <img src="../assets/products/a_insole_macro.jpg" alt="Dual-density ergonomic insole detail" />
+              </button>
+            </div>
+
+            <!-- Visual Spec Bar -->
+            <div class="a-spec-card">
+              <div class="a-spec-head">
+                <h3>Weight Comparison (Per Pair)</h3>
+                <span>47% Lighter</span>
+              </div>
+              <div class="a-bar-item">
+                <div class="a-bar-meta">
+                  <span>360g Fly-Knit Slip-On</span>
+                  <span>360g</span>
+                </div>
+                <div class="a-bar-track">
+                  <div class="a-bar-fill a-bar-fill--flyknit"></div>
+                </div>
+              </div>
+              <div class="a-bar-item">
+                <div class="a-bar-meta">
+                  <span>680g Leather Loafer</span>
+                  <span>680g</span>
+                </div>
+                <div class="a-bar-track">
+                  <div class="a-bar-fill a-bar-fill--leather"></div>
+                </div>
+              </div>
+              <div class="designer-note">对比条把“轻”变成视觉比例差距，360g 对照传统 680g 皮乐福鞋，一眼就能感知减重优势。</div>
+            </div>
+          </div>
+
+          <!-- Buy Panel -->
+          <aside class="a-buy-panel" aria-label="Product options">
+            <span class="a-section-kicker">Everyday Cloud Slip-On</span>
+            <h2 class="a-product-name">AeroKnit Weather Slip-On</h2>
+            <div class="a-price-line">
+              <span class="a-price" data-unit-price>AUD 75</span>
+              <span class="a-rating"><span class="a-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.9 (940)</span>
+            </div>
+
+            <!-- Colorway Swatches -->
+            <div class="a-group">
+              <div class="a-group-head">
+                <span>Colorway</span>
+                <span class="a-group-val" id="a-color-label">Soft Sage</span>
+              </div>
+              <div class="a-swatch-list" role="group" aria-label="Select colorway">
+                <button type="button" class="a-swatch is-active" data-color="sage" aria-pressed="true">
+                  <span class="a-swatch-dot" style="background:#a6b1a4;"></span>
+                  <span>Soft Sage</span>
+                </button>
+                <button type="button" class="a-swatch" data-color="oat" aria-pressed="false">
+                  <span class="a-swatch-dot" style="background:#d5cfc4;"></span>
+                  <span>Oatmeal</span>
+                </button>
+                <button type="button" class="a-swatch" data-color="slate" aria-pressed="false">
+                  <span class="a-swatch-dot" style="background:#6b8296;"></span>
+                  <span>Slate Blue</span>
+                </button>
+                <button type="button" class="a-swatch" data-color="obsidian" aria-pressed="false">
+                  <span class="a-swatch-dot" style="background:#454a4e;"></span>
+                  <span>Obsidian</span>
+                </button>
+              </div>
+              <div class="designer-note">四色切换同时更新实拍图库与上方 3D 实验台鞋面配色，支持双向联动点击。</div>
+            </div>
+
+            <!-- Size Selector -->
+            <div class="a-group">
+              <div class="a-group-head">
+                <span>Size (EU / CM)</span>
+                <button type="button" class="a-size-trigger" id="a-size-open">Size Guide</button>
+              </div>
+              <div class="a-size-grid" role="group" aria-label="Select size">
+                <button type="button" class="a-size-pill" data-eu="35" data-cm="22.5"><strong>EU 35</strong><small>22.5 cm</small></button>
+                <button type="button" class="a-size-pill" data-eu="36" data-cm="23.0"><strong>EU 36</strong><small>23.0 cm</small></button>
+                <button type="button" class="a-size-pill is-active" data-eu="37" data-cm="23.5"><strong>EU 37</strong><small>23.5 cm</small></button>
+                <button type="button" class="a-size-pill" data-eu="38" data-cm="24.0"><strong>EU 38</strong><small>24.0 cm</small></button>
+                <button type="button" class="a-size-pill" data-eu="39" data-cm="24.5"><strong>EU 39</strong><small>24.5 cm</small></button>
+                <button type="button" class="a-size-pill" data-eu="40" data-cm="25.5"><strong>EU 40</strong><small>25.5 cm</small></button>
+                <button type="button" class="a-size-pill" data-eu="41" data-cm="26.0"><strong>EU 41</strong><small>26.0 cm</small></button>
+                <button type="button" class="a-size-pill" data-eu="42" data-cm="26.5"><strong>EU 42</strong><small>26.5 cm</small></button>
+              </div>
+            </div>
+
+            <div class="a-actions">
+              <button type="button" class="a-add-btn" id="a-add-btn">Add to Cart — <span data-unit-price>AUD 75</span></button>
+
+              <div class="a-bundle-pill">
+                <div>
+                  <strong>Buy 2 Pairs, Save 15%</strong>
+                  <span id="a-bundle-note">Soft Sage + Slate Blue for AUD 128</span>
+                </div>
+                <button type="button" class="a-bundle-add" id="a-bundle-btn">Add Set</button>
+              </div>
+              <div class="designer-note">满两双自动 85 折提示配合免邮进度条，引导出行或换洗用户一次带走两双。</div>
+            </div>
+
+            <ul class="a-perks">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12l5 5L20 7" />
+                </svg>
+                <span>Machine washable cold · Removable insole</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M3 12h18M12 3v18" />
+                </svg>
+                <span id="a-ship-promise">Free carbon-neutral shipping over AUD 120</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M4 12a8 8 0 1 1 2.34 5.66" />
+                  <path d="M4 17v-5h5" />
+                </svg>
+                <span>30-day wear-outside trial &amp; easy exchanges</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2x2 Visual Proof Bento Grid -->
+    <section class="a-section a-section--mist" id="proof">
+      <div class="a-container">
+        <div class="a-section-head">
+          <div>
+            <span class="a-section-kicker">Everyday Lab Tests</span>
+            <h2>Built for Commutes, Flights &amp; Weather</h2>
+            <p>Real-world visual proof across rain splashes, tote folding, gentle washing, and heel comfort.</p>
+          </div>
+        </div>
+
+        <div class="a-bento-grid">
+          <article class="a-bento-card">
+            <div class="a-bento-media">
+              <span class="a-bento-chip">DWR Shield</span>
+              <img src="../assets/proof/proof_coffee_splash.jpg" alt="Water and coffee droplets repelled by knit surface" />
+            </div>
+            <div class="a-bento-body">
+              <h3>Spills Roll Right Off</h3>
+              <p>A breathable finish shields against light drizzle and accidental coffee splashes while keeping airflow open.</p>
+            </div>
+          </article>
+
+          <article class="a-bento-card">
+            <div class="a-bento-media">
+              <span class="a-bento-chip">180° Flex</span>
+              <img src="../assets/proof/proof_fold_tote.jpg" alt="Ultralight knit shoe folded neatly into a travel tote" />
+            </div>
+            <div class="a-bento-body">
+              <h3>Packs Flat in Carry-On</h3>
+              <p>At just 360g per pair, fold them beside your laptop or sweater and step out crease-free on arrival.</p>
+            </div>
+          </article>
+
+          <article class="a-bento-card">
+            <div class="a-bento-media">
+              <span class="a-bento-chip">Cold Wash</span>
+              <img src="../assets/proof/proof_machine_wash.jpg" alt="Washable knit shoes inside a gentle cold wash cycle" />
+            </div>
+            <div class="a-bento-body">
+              <h3>Refresh in One Cycle</h3>
+              <p>Pop out the insole, wash cold on delicate, air dry overnight, and keep your travel pair crisp all season.</p>
+            </div>
+          </article>
+
+          <article class="a-bento-card">
+            <div class="a-bento-media">
+              <span class="a-bento-chip">Heel Cushion</span>
+              <img src="../assets/proof/proof_heel_pillow.jpg" alt="Soft interior heel pillow padding" />
+            </div>
+            <div class="a-bento-body">
+              <h3>Sock-Free Heel Comfort</h3>
+              <p>Contoured rear pillow locks your heel gently in place so long airport walks stay blister-free.</p>
+            </div>
+          </article>
+        </div>
+        <div class="designer-note">2x2 场景实测宫格用直白的生活画面展示防泼水、折叠收纳、机洗和后跟缓冲，减少参数理解门槛。</div>
+      </div>
+    </section>
+
+    <!-- 4-Column Travel & Commute Lookbook -->
+    <section class="a-section" id="lookbook">
+      <div class="a-container">
+        <div class="a-section-head">
+          <div>
+            <span class="a-section-kicker">Travel &amp; Commute Lookbook</span>
+            <h2>Styled for Every Terminal &amp; Block</h2>
+            <p>Quick-add your preferred tone directly from our four everyday pairing edits.</p>
+          </div>
+        </div>
+
+        <div class="a-look-grid">
+          <article class="a-look-card">
+            <div class="a-look-media">
+              <img src="../assets/lookbook/look_sage_travel.jpg" alt="Soft Sage styled for minimalist travel" />
+            </div>
+            <div class="a-look-body">
+              <h3>Airport Transit</h3>
+              <p>Soft Sage · Technical Layers</p>
+              <button type="button" class="a-quick-add" data-quick-color="sage">Quick Add — <span data-unit-price>AUD 75</span></button>
+            </div>
+          </article>
+
+          <article class="a-look-card">
+            <div class="a-look-media">
+              <img src="../assets/lookbook/look_oat_linen.jpg" alt="Oatmeal styled with relaxed weekend linen" />
+            </div>
+            <div class="a-look-body">
+              <h3>Weekend Linen</h3>
+              <p>Oatmeal · Neutral Set</p>
+              <button type="button" class="a-quick-add" data-quick-color="oat">Quick Add — <span data-unit-price>AUD 75</span></button>
+            </div>
+          </article>
+
+          <article class="a-look-card">
+            <div class="a-look-media">
+              <img src="../assets/lookbook/look_navy_satin.jpg" alt="Slate Blue styled for clean city commute" />
+            </div>
+            <div class="a-look-body">
+              <h3>Studio Commute</h3>
+              <p>Slate Blue · Tailored Midi</p>
+              <button type="button" class="a-quick-add" data-quick-color="slate">Quick Add — <span data-unit-price>AUD 75</span></button>
+            </div>
+          </article>
+
+          <article class="a-look-card">
+            <div class="a-look-media">
+              <img src="../assets/lookbook/look_cherry_denim.jpg" alt="Obsidian contrast styled with crisp denim" />
+            </div>
+            <div class="a-look-body">
+              <h3>City Denim</h3>
+              <p>Obsidian · Crisp Everyday</p>
+              <button type="button" class="a-quick-add" data-quick-color="obsidian">Quick Add — <span data-unit-price>AUD 75</span></button>
+            </div>
+          </article>
+        </div>
+        <div class="designer-note">出行与通勤四列图集支持一键把对应色号加入购物袋，缩短从看到穿搭到加购的操作距离。</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="a-footer">
+    <div class="a-container a-footer-inner">
+      <div class="a-footer-brand">allbirds · AeroKnit Lab</div>
+      <div class="a-footer-links">
+        <a href="../index.html">Hub Overview</a>
+        <a href="../vivaia/index.html">VIVAIA</a>
+        <a href="../rothys/index.html">Rothy's</a>
+        <a href="../3d-lab.html?color=sage&amp;theme=light&amp;splash=1&amp;lang=en">3D Anatomy Lab</a>
+      </div>
+      <div class="a-footer-note">Ultralight Fly-Knit Showcase · Prices shown in AUD / AED / GBP / USD. Zero external font or CDN dependencies required.</div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Buy Bar -->
+  <div class="a-mobile-bar" aria-label="Quick add bar">
+    <div class="a-mobile-info">
+      <strong id="a-mobile-color">Soft Sage · EU 37</strong>
+      <span id="a-mobile-price">AUD 75 · 360g Pair</span>
+    </div>
+    <button type="button" class="a-mobile-add" id="a-mobile-add">Add to Cart</button>
+  </div>
+
+  <!-- Slide-Out Cart Drawer -->
+  <div class="a-overlay" id="a-cart-overlay"></div>
+  <aside class="a-drawer" id="a-cart-drawer" role="dialog" aria-modal="true" aria-labelledby="a-cart-title">
+    <div class="a-drawer-head">
+      <h2 id="a-cart-title">Your Cart</h2>
+      <button type="button" class="a-close-btn" id="a-cart-close" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="a-ship-box">
+      <p class="a-ship-text" id="a-ship-text">Add AUD 120 more for free carbon-neutral shipping.</p>
+      <div class="a-ship-track">
+        <div class="a-ship-fill" id="a-ship-fill"></div>
+      </div>
+    </div>
+
+    <div class="a-drawer-items" id="a-cart-items"></div>
+
+    <div class="a-drawer-foot">
+      <div class="a-upsell" id="a-upsell-bar">Buy 2 Pairs, Save 15% automatically at checkout.</div>
+      <div class="a-sum-row">
+        <span>Subtotal</span>
+        <span id="a-subtotal">AUD 0</span>
+      </div>
+      <div class="a-sum-row is-discount" id="a-discount-row" hidden>
+        <span>Bundle Savings (15%)</span>
+        <span id="a-discount-val">-AUD 0</span>
+      </div>
+      <div class="a-sum-row">
+        <span>Shipping</span>
+        <span id="a-ship-cost">Calculated next</span>
+      </div>
+      <div class="a-sum-row is-total">
+        <span>Total</span>
+        <span id="a-total">AUD 0</span>
+      </div>
+      <button type="button" class="a-checkout-btn" id="a-checkout-btn">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- CM Size Guide Modal -->
+  <div class="a-modal" id="a-size-modal" role="dialog" aria-modal="true" aria-labelledby="a-size-title">
+    <div class="a-modal-card">
+      <div class="a-modal-head">
+        <h2 id="a-size-title">Size Guide (22.5 cm – 26.5 cm)</h2>
+        <button type="button" class="a-close-btn" id="a-size-close" aria-label="Close size guide">&times;</button>
+      </div>
+      <table class="a-size-table">
+        <thead>
+          <tr>
+            <th>EU Size</th>
+            <th>Foot Length (CM)</th>
+            <th>US Women</th>
+            <th>UK</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>EU 35</td><td>22.5 cm</td><td>5</td><td>2.5</td></tr>
+          <tr><td>EU 36</td><td>23.0 cm</td><td>6</td><td>3.5</td></tr>
+          <tr><td>EU 37</td><td>23.5 cm</td><td>6.5</td><td>4</td></tr>
+          <tr><td>EU 38</td><td>24.0 cm</td><td>7.5</td><td>5</td></tr>
+          <tr><td>EU 39</td><td>24.5 cm</td><td>8</td><td>5.5</td></tr>
+          <tr><td>EU 40</td><td>25.5 cm</td><td>9</td><td>6.5</td></tr>
+          <tr><td>EU 41</td><td>26.0 cm</td><td>9.5</td><td>7</td></tr>
+          <tr><td>EU 42</td><td>26.5 cm</td><td>10.5</td><td>8</td></tr>
+        </tbody>
+      </table>
+      <p class="a-modal-note">Measure from heel to longest toe standing up. If you wear thick travel socks or sit between lengths, size up to the next EU size.</p>
+    </div>
+  </div>
+
+  <div class="a-toast" id="a-toast" role="status" aria-live="polite"></div>
+
+  <script src="../js/flyknit-3d-widget.js"></script>
+  <script>
+    (function () {
+      var CURRENCIES = {
+        AUD: { code: 'AUD', price: 75, shipThreshold: 120, shipFee: 12 },
+        AED: { code: 'AED', price: 184, shipThreshold: 299, shipFee: 25 },
+        GBP: { code: 'GBP', price: 39, shipThreshold: 65, shipFee: 6 },
+        USD: { code: 'USD', price: 50, shipThreshold: 80, shipFee: 8 }
+      };
+
+      var COLORS = {
+        sage: { id: 'sage', label: 'Soft Sage', img: '../assets/products/a_sage.jpg', widgetId: 'sage' },
+        oat: { id: 'oat', label: 'Oatmeal', img: '../assets/products/a_oat.jpg', widgetId: 'oat' },
+        slate: { id: 'slate', label: 'Slate Blue', img: '../assets/products/a_slate_blue.jpg', widgetId: 'navy' },
+        obsidian: { id: 'obsidian', label: 'Obsidian', img: '../assets/products/a_obsidian.jpg', widgetId: 'cherry' }
+      };
+
+      var WIDGET_TO_COLOR = {
+        sage: 'sage',
+        oat: 'oat',
+        navy: 'slate',
+        cherry: 'obsidian'
+      };
+
+      var state = {
+        currency: 'AUD',
+        color: 'sage',
+        sizeEu: '37',
+        sizeCm: '23.5',
+        cart: []
+      };
+
+      var controller3D = null;
+      var toastTimer = null;
+
+      function fmt(amount) {
+        return CURRENCIES[state.currency].code + ' ' + Math.round(amount);
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById('a-toast');
+        el.textContent = msg;
+        el.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('is-show');
+        }, 2200);
+      }
+
+      function updatePrices() {
+        var unit = CURRENCIES[state.currency].price;
+        var priceText = fmt(unit);
+        var nodes = document.querySelectorAll('[data-unit-price]');
+        for (var i = 0; i < nodes.length; i++) {
+          nodes[i].textContent = priceText;
+        }
+        var bundleTotal = Math.round(unit * 2 * 0.85);
+        document.getElementById('a-bundle-note').textContent =
+          'Soft Sage + Slate Blue for ' + fmt(bundleTotal);
+        document.getElementById('a-ship-promise').textContent =
+          'Free carbon-neutral shipping over ' + fmt(CURRENCIES[state.currency].shipThreshold);
+        document.getElementById('a-mobile-price').textContent =
+          priceText + ' · 360g Pair';
+        renderCart();
+      }
+
+      function selectColor(colorKey, opts) {
+        if (!COLORS[colorKey]) return;
+        opts = opts || {};
+        state.color = colorKey;
+        var info = COLORS[colorKey];
+
+        document.getElementById('a-color-label').textContent = info.label;
+        document.getElementById('a-mobile-color').textContent = info.label + ' · EU ' + state.sizeEu;
+
+        var swatches = document.querySelectorAll('.a-swatch');
+        for (var i = 0; i < swatches.length; i++) {
+          var active = swatches[i].getAttribute('data-color') === colorKey;
+          swatches[i].classList.toggle('is-active', active);
+          swatches[i].setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+
+        if (!opts.keepImage) {
+          var imgEl = document.getElementById('a-main-img');
+          imgEl.src = info.img;
+          imgEl.alt = 'AeroKnit Slip-On in ' + info.label;
+          document.getElementById('a-img-tag').textContent = info.label + ' · Hydrophobic Knit';
+
+          var thumbs = document.querySelectorAll('.a-thumb');
+          for (var j = 0; j < thumbs.length; j++) {
+            thumbs[j].classList.toggle('is-active', thumbs[j].getAttribute('data-img') === info.img);
+          }
+        }
+
+        if (!opts.fromWidget && controller3D && typeof controller3D.setColorway === 'function') {
+          controller3D.setColorway(info.widgetId);
+        }
+      }
+
+      function addToCart(colorKey, eu, cm, silent) {
+        var c = COLORS[colorKey] || COLORS[state.color];
+        var key = c.id + '|' + eu;
+        var found = null;
+        for (var i = 0; i < state.cart.length; i++) {
+          if (state.cart[i].key === key) {
+            found = state.cart[i];
+            break;
+          }
+        }
+        if (found) {
+          found.qty += 1;
+        } else {
+          state.cart.push({
+            key: key,
+            colorId: c.id,
+            colorLabel: c.label,
+            img: c.img,
+            eu: eu,
+            cm: cm,
+            qty: 1
+          });
+        }
+        renderCart();
+        if (!silent) {
+          showToast('Added ' + c.label + ' (EU ' + eu + ') to cart');
+        }
+      }
+
+      function renderCart() {
+        var listEl = document.getElementById('a-cart-items');
+        var totalQty = 0;
+        var unit = CURRENCIES[state.currency].price;
+        var threshold = CURRENCIES[state.currency].shipThreshold;
+        var shipFee = CURRENCIES[state.currency].shipFee;
+
+        for (var i = 0; i < state.cart.length; i++) {
+          totalQty += state.cart[i].qty;
+        }
+
+        document.getElementById('a-cart-count').textContent = String(totalQty);
+
+        if (state.cart.length === 0) {
+          listEl.innerHTML = '<div class="a-empty">Your cart is empty. Pick a colorway to get moving.</div>';
+        } else {
+          var html = '';
+          for (var j = 0; j < state.cart.length; j++) {
+            var item = state.cart[j];
+            html +=
+              '<div class="a-cart-item">' +
+              '<img src="' + item.img + '" alt="' + item.colorLabel + '" />' +
+              '<div>' +
+              '<h3>AeroKnit Slip-On</h3>' +
+              '<div class="a-cart-meta">' + item.colorLabel + ' · EU ' + item.eu + ' (' + item.cm + ' cm)</div>' +
+              '<div class="a-cart-row">' +
+              '<div class="a-qty-pill">' +
+              '<button type="button" class="a-qty-btn" data-qty-idx="' + j + '" data-delta="-1" aria-label="Decrease quantity">&minus;</button>' +
+              '<span class="a-qty-num">' + item.qty + '</span>' +
+              '<button type="button" class="a-qty-btn" data-qty-idx="' + j + '" data-delta="1" aria-label="Increase quantity">+</button>' +
+              '</div>' +
+              '<span class="a-line-price">' + fmt(unit * item.qty) + '</span>' +
+              '</div>' +
+              '</div>' +
+              '</div>';
+          }
+          listEl.innerHTML = html;
+        }
+
+        var subtotal = unit * totalQty;
+        var discount = totalQty >= 2 ? Math.round(subtotal * 0.15) : 0;
+        var afterDiscount = subtotal - discount;
+        var freeShip = afterDiscount >= threshold && totalQty > 0;
+        var finalShip = totalQty === 0 ? 0 : (freeShip ? 0 : shipFee);
+        var total = afterDiscount + finalShip;
+
+        document.getElementById('a-subtotal').textContent = fmt(subtotal);
+        var discountRow = document.getElementById('a-discount-row');
+        if (discount > 0) {
+          discountRow.hidden = false;
+          document.getElementById('a-discount-val').textContent = '-' + fmt(discount);
+          document.getElementById('a-upsell-bar').textContent = '15% Bundle Savings unlocked in your cart.';
+        } else {
+          discountRow.hidden = true;
+          document.getElementById('a-upsell-bar').textContent =
+            totalQty === 1
+              ? 'Add 1 more pair to unlock Buy 2 Pairs, Save 15%.'
+              : 'Buy 2 Pairs, Save 15% automatically at checkout.';
+        }
+
+        document.getElementById('a-ship-cost').textContent =
+          totalQty === 0 ? 'Calculated next' : (freeShip ? 'Free' : fmt(finalShip));
+        document.getElementById('a-total').textContent = fmt(total);
+
+        var remaining = Math.max(0, threshold - afterDiscount);
+        var pct = Math.min(100, Math.round((afterDiscount / threshold) * 100));
+        document.getElementById('a-ship-fill').style.width = pct + '%';
+        document.getElementById('a-ship-text').textContent =
+          freeShip
+            ? 'Free carbon-neutral shipping unlocked.'
+            : 'Add ' + fmt(remaining) + ' more for free carbon-neutral shipping.';
+      }
+
+      function openCart() {
+        document.getElementById('a-cart-overlay').classList.add('is-open');
+        document.getElementById('a-cart-drawer').classList.add('is-open');
+      }
+
+      function closeCart() {
+        document.getElementById('a-cart-overlay').classList.remove('is-open');
+        document.getElementById('a-cart-drawer').classList.remove('is-open');
+      }
+
+      // Currency buttons
+      var currBtns = document.querySelectorAll('.a-curr-btn');
+      for (var i = 0; i < currBtns.length; i++) {
+        currBtns[i].addEventListener('click', function () {
+          var next = this.getAttribute('data-currency');
+          if (!CURRENCIES[next]) return;
+          state.currency = next;
+          for (var k = 0; k < currBtns.length; k++) {
+            currBtns[k].classList.toggle('is-active', currBtns[k].getAttribute('data-currency') === next);
+          }
+          updatePrices();
+        });
+      }
+
+      // Designer annotation toggle
+      var annotBtn = document.getElementById('a-annot-btn');
+      annotBtn.addEventListener('click', function () {
+        var next = annotBtn.getAttribute('aria-pressed') !== 'true';
+        annotBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
+        document.body.classList.toggle('is-annotated', next);
+      });
+
+      // Swatches
+      var swatchBtns = document.querySelectorAll('.a-swatch');
+      for (var s = 0; s < swatchBtns.length; s++) {
+        swatchBtns[s].addEventListener('click', function () {
+          selectColor(this.getAttribute('data-color'));
+        });
+      }
+
+      // Thumbnails
+      var thumbBtns = document.querySelectorAll('.a-thumb');
+      for (var t = 0; t < thumbBtns.length; t++) {
+        thumbBtns[t].addEventListener('click', function () {
+          var img = this.getAttribute('data-img');
+          var color = this.getAttribute('data-color');
+          var tag = this.getAttribute('data-tag');
+          for (var k = 0; k < thumbBtns.length; k++) {
+            thumbBtns[k].classList.remove('is-active');
+          }
+          this.classList.add('is-active');
+          document.getElementById('a-main-img').src = img;
+          document.getElementById('a-img-tag').textContent = tag;
+          if (color && COLORS[color]) {
+            selectColor(color, { keepImage: true });
+          }
+        });
+      }
+
+      // Size pills
+      var sizePills = document.querySelectorAll('.a-size-pill');
+      for (var z = 0; z < sizePills.length; z++) {
+        sizePills[z].addEventListener('click', function () {
+          state.sizeEu = this.getAttribute('data-eu');
+          state.sizeCm = this.getAttribute('data-cm');
+          for (var k = 0; k < sizePills.length; k++) {
+            sizePills[k].classList.toggle('is-active', sizePills[k].getAttribute('data-eu') === state.sizeEu);
+          }
+          document.getElementById('a-mobile-color').textContent = COLORS[state.color].label + ' · EU ' + state.sizeEu;
+        });
+      }
+
+      // Add to cart handlers
+      document.getElementById('a-add-btn').addEventListener('click', function () {
+        addToCart(state.color, state.sizeEu, state.sizeCm);
+        openCart();
+      });
+      document.getElementById('a-mobile-add').addEventListener('click', function () {
+        addToCart(state.color, state.sizeEu, state.sizeCm);
+        openCart();
+      });
+      document.getElementById('a-bundle-btn').addEventListener('click', function () {
+        addToCart('sage', state.sizeEu, state.sizeCm, true);
+        addToCart('slate', state.sizeEu, state.sizeCm, true);
+        showToast('Added 2-Pair Set (15% bundle savings applied)');
+        openCart();
+      });
+
+      var quickBtns = document.querySelectorAll('.a-quick-add');
+      for (var q = 0; q < quickBtns.length; q++) {
+        quickBtns[q].addEventListener('click', function () {
+          var colorKey = this.getAttribute('data-quick-color');
+          selectColor(colorKey);
+          addToCart(colorKey, state.sizeEu, state.sizeCm);
+          openCart();
+        });
+      }
+
+      // Cart drawer events
+      document.getElementById('a-cart-open').addEventListener('click', openCart);
+      document.getElementById('a-cart-close').addEventListener('click', closeCart);
+      document.getElementById('a-cart-overlay').addEventListener('click', closeCart);
+      document.getElementById('a-cart-items').addEventListener('click', function (ev) {
+        var btn = ev.target.closest('.a-qty-btn');
+        if (!btn) return;
+        var idx = Number(btn.getAttribute('data-qty-idx'));
+        var delta = Number(btn.getAttribute('data-delta'));
+        if (!state.cart[idx]) return;
+        state.cart[idx].qty += delta;
+        if (state.cart[idx].qty <= 0) {
+          state.cart.splice(idx, 1);
+        }
+        renderCart();
+      });
+
+      document.getElementById('a-checkout-btn').addEventListener('click', function () {
+        if (state.cart.length === 0) {
+          showToast('Add a pair before checkout');
+          return;
+        }
+        showToast('Demo storefront — checkout wired in Shopify 2.0 theme');
+      });
+
+      // Size guide modal
+      var modal = document.getElementById('a-size-modal');
+      document.getElementById('a-size-open').addEventListener('click', function () {
+        modal.classList.add('is-open');
+      });
+      document.getElementById('a-size-close').addEventListener('click', function () {
+        modal.classList.remove('is-open');
+      });
+      modal.addEventListener('click', function (ev) {
+        if (ev.target === modal) modal.classList.remove('is-open');
+      });
+
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') {
+          closeCart();
+          modal.classList.remove('is-open');
+        }
+      });
+
+      // Mount full-width live 3D engineering lab with bouncing water droplets
+      var mountEl = document.getElementById('allbirds-3d-mount');
+      if (mountEl && typeof window.mountFlyKnit3D === 'function') {
+        controller3D = window.mountFlyKnit3D(mountEl, {
+          assetBaseUrl: '../assets/3d/',
+          theme: 'light',
+          compact: true,
+          initialColor: 'sage',
+          initialExplode: 0.9,
+          initialSplash: true,
+          locale: 'en',
+          onColorChange: function (widgetColorId) {
+            var mapped = WIDGET_TO_COLOR[widgetColorId];
+            if (mapped && COLORS[mapped]) {
+              selectColor(mapped, { fromWidget: true });
+            }
+          }
+        });
+      }
+
+      updatePrices();
+    })();
+  </script>
+</body>
+</html>

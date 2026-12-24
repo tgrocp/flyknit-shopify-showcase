@@ -1,0 +1,156 @@
+{
+  "sections": {
+    "hero": {
+      "type": "flyknit-hero",
+      "settings": {
+        "overlay_opacity": 40,
+        "badge_text": "NEW · WIDE-FEET APPROVED",
+        "headline": "Weightless knit. Zero heel rub.",
+        "subhead": "Splash-resistant fly-knit flats engineered with a 4mm memory heel pillow and flexible 180-degree rubber sole for all-day walking.",
+        "button_label": "Shop the collection",
+        "button_link": "#flyknit-buybox",
+        "secondary_label": "Inspect 3D anatomy",
+        "secondary_link": "#flyknit-3d",
+        "highlight_row": "92% True to Size · Machine Washable · AUD 75 Reference Price"
+      }
+    },
+    "buybox": {
+      "type": "flyknit-buybox",
+      "settings": {
+        "eyebrow": "SIGNATURE WIDE-TOE FLAT",
+        "fallback_title": "CloudKnit Round-Toe Flat",
+        "fallback_price": "AUD 75",
+        "fit_percent": 92,
+        "preview_btn_label": "Add to bag · AUD 75"
+      }
+    },
+    "anatomy_3d": {
+      "type": "flyknit-3d-exploded",
+      "settings": {
+        "eyebrow": "4-LAYER ANATOMY",
+        "heading": "Explore every breathable layer in 3D",
+        "subhead": "Drag to rotate, toggle splash droplets, and click any layer to inspect the 4mm heel pillow, arch-support insole, and flexible rubber outsole.",
+        "stage_theme": "warm",
+        "initial_color": "sage",
+        "initial_explode": 80,
+        "initial_splash": true,
+        "initial_orbit": false,
+        "locale": "en"
+      }
+    },
+    "proof_bento": {
+      "type": "flyknit-proof-bento",
+      "blocks": {
+        "proof_1": {
+          "type": "proof_card",
+          "settings": {
+            "badge": "SPLASH RESIST",
+            "metric": "H2O",
+            "title": "Coffee Splash Proof",
+            "description": "Tightly woven water-repellent knit yarns bead coffee and drizzle before they soak through."
+          }
+        },
+        "proof_2": {
+          "type": "proof_card",
+          "settings": {
+            "badge": "FLEX TEST",
+            "metric": "180°",
+            "title": "180° Fold Outsole",
+            "description": "Soft natural rubber bends effortlessly in half and springs straight back flat inside your weekender bag."
+          }
+        },
+        "proof_3": {
+          "type": "proof_card",
+          "settings": {
+            "badge": "EASY CARE",
+            "metric": "30°C",
+            "title": "Machine Washable",
+            "description": "Slip out the insoles, wash on a cold gentle cycle, and air dry overnight without losing toe shape."
+          }
+        },
+        "proof_4": {
+          "type": "proof_card",
+          "settings": {
+            "badge": "ZERO BLISTERS",
+            "metric": "4mm",
+            "title": "4mm Heel Pillow",
+            "description": "Sculpted memory-foam heel collar wraps the Achilles gently so day one feels already broken in."
+          }
+        }
+      },
+      "block_order": [
+        "proof_1",
+        "proof_2",
+        "proof_3",
+        "proof_4"
+      ],
+      "settings": {
+        "eyebrow": "DAILY WEAR PROOF",
+        "heading": "Built for commutes, coffee runs, and rain"
+      }
+    },
+    "lookbook": {
+      "type": "flyknit-lookbook",
+      "blocks": {
+        "look_1": {
+          "type": "look_card",
+          "settings": {
+            "scene_tag": "BOTANICAL WALK",
+            "swatch_color": "#56705C",
+            "color_name": "Sage Green",
+            "title": "Cropped Denim & Linen Shirt",
+            "link": "#flyknit-buybox"
+          }
+        },
+        "look_2": {
+          "type": "look_card",
+          "settings": {
+            "scene_tag": "CAFE STATEMENT",
+            "swatch_color": "#B62432",
+            "color_name": "Cherry Red",
+            "title": "Tailored Cream Suit",
+            "link": "#flyknit-buybox"
+          }
+        },
+        "look_3": {
+          "type": "look_card",
+          "settings": {
+            "scene_tag": "OFFICE TRANSIT",
+            "swatch_color": "#172742",
+            "color_name": "Editorial Navy",
+            "title": "Pleated Midi & Blazer",
+            "link": "#flyknit-buybox"
+          }
+        },
+        "look_4": {
+          "type": "look_card",
+          "settings": {
+            "scene_tag": "AIRPORT EASY",
+            "swatch_color": "#D9CEBC",
+            "color_name": "Warm Oat",
+            "title": "Knit Lounge Set & Tote",
+            "link": "#flyknit-buybox"
+          }
+        }
+      },
+      "block_order": [
+        "look_1",
+        "look_2",
+        "look_3",
+        "look_4"
+      ],
+      "settings": {
+        "eyebrow": "STYLING EDIT",
+        "heading": "Four ways to wear CloudKnit",
+        "subhead": "Shoppable street-style pairings for office, travel, and weekend brunch."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "buybox",
+    "anatomy_3d",
+    "proof_bento",
+    "lookbook"
+  ]
+}

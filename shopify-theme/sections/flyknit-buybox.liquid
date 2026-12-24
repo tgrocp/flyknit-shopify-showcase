@@ -1,0 +1,471 @@
+{% liquid
+  assign current_product = section.settings.product | default: product
+  assign selected_variant = blank
+  if current_product != blank
+    assign selected_variant = current_product.selected_or_first_available_variant
+  endif
+%}
+
+<section class="fk-section fk-buybox-section" id="flyknit-buybox" data-section-id="{{ section.id }}">
+  <div class="fk-container fk-buybox-grid">
+    <!-- Gallery column -->
+    <div class="fk-gallery">
+      <div class="fk-gallery-main" id="fk-gallery-main-{{ section.id }}">
+        {% if current_product != blank and current_product.featured_image != blank %}
+          <img
+            id="fk-main-img-{{ section.id }}"
+            src="{{ current_product.featured_image | image_url: width: 1200 }}"
+            alt="{{ current_product.featured_image.alt | default: current_product.title | escape }}"
+            width="1200"
+            height="1200"
+            class="fk-gallery-img"
+          >
+        {% elsif section.settings.fallback_image != blank %}
+          <img
+            id="fk-main-img-{{ section.id }}"
+            src="{{ section.settings.fallback_image | image_url: width: 1200 }}"
+            alt="{{ section.settings.fallback_title | escape }}"
+            width="1200"
+            height="1200"
+            class="fk-gallery-img"
+          >
+        {% else %}
+          <img
+            id="fk-main-img-{{ section.id }}"
+            src="{{ 'layer1_upper_sage.png' | asset_url }}"
+            alt="FlyKnit Soft Upper"
+            width="900"
+            height="600"
+            class="fk-gallery-img fk-gallery-img-contain"
+          >
+        {% endif %}
+        <span class="fk-gallery-chip" id="fk-color-chip-{{ section.id }}">Sage Green</span>
+      </div>
+
+      <div class="fk-gallery-thumbs" role="list">
+        <button
+          type="button"
+          class="fk-thumb is-active"
+          data-thumb-src="{{ 'layer1_upper_sage.png' | asset_url }}"
+          data-color-target="sage"
+          aria-label="Preview Sage Green"
+        >
+          <img src="{{ 'layer1_upper_sage.png' | asset_url }}" alt="Sage Green upper" width="120" height="90">
+        </button>
+        <button
+          type="button"
+          class="fk-thumb"
+          data-thumb-src="{{ 'layer1_upper_cherry.png' | asset_url }}"
+          data-color-target="cherry"
+          aria-label="Preview Cherry Red"
+        >
+          <img src="{{ 'layer1_upper_cherry.png' | asset_url }}" alt="Cherry Red upper" width="120" height="90">
+        </button>
+        <button
+          type="button"
+          class="fk-thumb"
+          data-thumb-src="{{ 'layer1_upper_navy.png' | asset_url }}"
+          data-color-target="navy"
+          aria-label="Preview Editorial Navy"
+        >
+          <img src="{{ 'layer1_upper_navy.png' | asset_url }}" alt="Editorial Navy upper" width="120" height="90">
+        </button>
+        <button
+          type="button"
+          class="fk-thumb"
+          data-thumb-src="{{ 'layer1_upper_oat.png' | asset_url }}"
+          data-color-target="oat"
+          aria-label="Preview Warm Oat"
+        >
+          <img src="{{ 'layer1_upper_oat.png' | asset_url }}" alt="Warm Oat upper" width="120" height="90">
+        </button>
+      </div>
+    </div>
+
+    <!-- Purchase controls column -->
+    <div class="fk-buybox-info">
+      <div class="fk-buybox-eyebrow">
+        <span>{{ section.settings.eyebrow | escape }}</span>
+        <span class="fk-rating-inline">&#9733; 4.9 (1,284 reviews)</span>
+      </div>
+
+      <h2 class="fk-buybox-title">
+        {% if current_product != blank %}
+          {{ current_product.title | escape }}
+        {% else %}
+          {{ section.settings.fallback_title | escape }}
+        {% endif %}
+      </h2>
+
+      <div class="fk-buybox-price-row">
+        {% if selected_variant != blank %}
+          <span class="fk-price-now">{{ selected_variant.price | money }}</span>
+          {% if selected_variant.compare_at_price > selected_variant.price %}
+            <span class="fk-price-was">{{ selected_variant.compare_at_price | money }}</span>
+          {% endif %}
+        {% else %}
+          <span class="fk-price-now">{{ section.settings.fallback_price | escape }}</span>
+          <span class="fk-price-sub">Ref: AED 184 / GBP 39 / USD 50</span>
+        {% endif %}
+      </div>
+
+      <!-- Colorway swatches -->
+      <div class="fk-field">
+        <div class="fk-field-head">
+          <span>Colorway</span>
+          <strong id="fk-selected-color-label-{{ section.id }}">Sage Green</strong>
+        </div>
+        <div class="fk-swatches" role="radiogroup" aria-label="Colorway">
+          <button
+            type="button"
+            class="fk-swatch is-active"
+            data-colorway="sage"
+            data-label="Sage Green"
+            data-img="{{ 'layer1_upper_sage.png' | asset_url }}"
+            aria-checked="true"
+            role="radio"
+            aria-label="Sage Green"
+          >
+            <span class="fk-swatch-dot" style="background:#56705C;"></span>
+          </button>
+          <button
+            type="button"
+            class="fk-swatch"
+            data-colorway="cherry"
+            data-label="Cherry Red"
+            data-img="{{ 'layer1_upper_cherry.png' | asset_url }}"
+            aria-checked="false"
+            role="radio"
+            aria-label="Cherry Red"
+          >
+            <span class="fk-swatch-dot" style="background:#B62432;"></span>
+          </button>
+          <button
+            type="button"
+            class="fk-swatch"
+            data-colorway="navy"
+            data-label="Editorial Navy"
+            data-img="{{ 'layer1_upper_navy.png' | asset_url }}"
+            aria-checked="false"
+            role="radio"
+            aria-label="Editorial Navy"
+          >
+            <span class="fk-swatch-dot" style="background:#172742;"></span>
+          </button>
+          <button
+            type="button"
+            class="fk-swatch"
+            data-colorway="oat"
+            data-label="Warm Oat"
+            data-img="{{ 'layer1_upper_oat.png' | asset_url }}"
+            aria-checked="false"
+            role="radio"
+            aria-label="Warm Oat"
+          >
+            <span class="fk-swatch-dot" style="background:#D9CEBC;"></span>
+          </button>
+        </div>
+        <p class="fk-sync-hint">Switching colorway syncs live with the 3D anatomy view below.</p>
+      </div>
+
+      <!-- Wide-Feet Fit Bar -->
+      <div class="fk-fit-box">
+        <div class="fk-fit-head">
+          <span>Wide-Feet Fit Score</span>
+          <strong>{{ section.settings.fit_percent }}% True to Size</strong>
+        </div>
+        <div class="fk-fit-track" role="img" aria-label="{{ section.settings.fit_percent }} percent true to size">
+          <div class="fk-fit-fill" style="width: {{ section.settings.fit_percent }}%;"></div>
+          <span class="fk-fit-marker" style="left: {{ section.settings.fit_percent }}%;"></span>
+        </div>
+        <div class="fk-fit-scale">
+          <span>Runs Small</span>
+          <span>True to Size</span>
+          <span>Runs Wide</span>
+        </div>
+      </div>
+
+      <!-- US / EU / CM Size Picker -->
+      <div class="fk-field">
+        <div class="fk-field-head">
+          <span>Size</span>
+          <div class="fk-unit-tabs" role="tablist" aria-label="Size system">
+            <button type="button" class="fk-unit-tab is-active" data-unit="US" role="tab" aria-selected="true">US</button>
+            <button type="button" class="fk-unit-tab" data-unit="EU" role="tab" aria-selected="false">EU</button>
+            <button type="button" class="fk-unit-tab" data-unit="CM" role="tab" aria-selected="false">CM</button>
+          </div>
+        </div>
+        <div class="fk-size-grid" id="fk-size-grid-{{ section.id }}" role="radiogroup" aria-label="Shoe size"></div>
+      </div>
+
+      <!-- Bundle Upsell Progress Bar -->
+      <div class="fk-bundle-box">
+        <div class="fk-bundle-head">
+          <span id="fk-bundle-msg-{{ section.id }}">Add 1 more pair to unlock <strong>15% off + Free Shipping</strong></span>
+          <span id="fk-bundle-badge-{{ section.id }}" class="fk-bundle-pill">1 / 2 Pairs</span>
+        </div>
+        <div class="fk-bundle-track">
+          <div class="fk-bundle-fill" id="fk-bundle-fill-{{ section.id }}" style="width: 50%;"></div>
+        </div>
+        <div class="fk-qty-row">
+          <span class="fk-qty-label">Quantity</span>
+          <div class="fk-qty-stepper">
+            <button type="button" class="fk-qty-btn" data-qty-delta="-1" aria-label="Decrease quantity">&minus;</button>
+            <span class="fk-qty-val" id="fk-qty-val-{{ section.id }}">1</span>
+            <button type="button" class="fk-qty-btn" data-qty-delta="1" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add to Cart Form -->
+      {% if current_product != blank %}
+        {% form 'product', current_product, class: 'fk-atc-form' %}
+          <input
+            type="hidden"
+            name="id"
+            value="{{ current_product.selected_or_first_available_variant.id }}"
+          >
+          <input type="hidden" name="quantity" id="fk-qty-input-{{ section.id }}" value="1">
+          <input type="hidden" name="properties[Colorway]" id="fk-prop-color-{{ section.id }}" value="Sage Green">
+          <input type="hidden" name="properties[Selected Size]" id="fk-prop-size-{{ section.id }}" value="US 7.5">
+          <button
+            type="submit"
+            name="add"
+            class="fk-btn fk-btn-primary fk-btn-block"
+            {% unless current_product.selected_or_first_available_variant.available %}disabled{% endunless %}
+          >
+            {% if current_product.selected_or_first_available_variant.available %}
+              {{ 'products.product.add_to_cart' | t | default: 'Add to bag' }}
+            {% else %}
+              {{ 'products.product.sold_out' | t | default: 'Sold out' }}
+            {% endif %}
+          </button>
+        {% endform %}
+      {% else %}
+        <form action="/cart/add" method="post" class="fk-atc-form">
+          <input type="hidden" name="quantity" id="fk-qty-input-{{ section.id }}" value="1">
+          <input type="hidden" name="properties[Colorway]" id="fk-prop-color-{{ section.id }}" value="Sage Green">
+          <input type="hidden" name="properties[Selected Size]" id="fk-prop-size-{{ section.id }}" value="US 7.5">
+          <button type="button" class="fk-btn fk-btn-primary fk-btn-block" data-demo-note="1">
+            {{ section.settings.preview_btn_label | escape }}
+          </button>
+          <p class="fk-form-hint">Assign a real product in Theme Editor to enable live checkout.</p>
+        </form>
+      {% endif %}
+
+      <ul class="fk-perks">
+        <li>Free dust bag shipping (no bulky shoebox waste)</li>
+        <li>4mm rebound heel pillow &mdash; zero break-in blisters</li>
+        <li>Easy size exchange guarantee</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var root = document.querySelector('[data-section-id="{{ section.id }}"]');
+  if (!root) return;
+
+  var SIZES = [
+    { US: '6',   EU: '36', CM: '23.0' },
+    { US: '6.5', EU: '37', CM: '23.5' },
+    { US: '7',   EU: '38', CM: '24.0' },
+    { US: '7.5', EU: '38.5', CM: '24.5' },
+    { US: '8',   EU: '39', CM: '25.0' },
+    { US: '8.5', EU: '40', CM: '25.5' },
+    { US: '9',   EU: '41', CM: '26.0' },
+    { US: '10',  EU: '42', CM: '26.5' }
+  ];
+
+  var unit = 'US';
+  var selectedIdx = 3;
+  var qty = 1;
+
+  var sizeGrid = document.getElementById('fk-size-grid-{{ section.id }}');
+  var mainImg = document.getElementById('fk-main-img-{{ section.id }}');
+  var colorChip = document.getElementById('fk-color-chip-{{ section.id }}');
+  var colorLabel = document.getElementById('fk-selected-color-label-{{ section.id }}');
+  var propColor = document.getElementById('fk-prop-color-{{ section.id }}');
+  var propSize = document.getElementById('fk-prop-size-{{ section.id }}');
+  var qtyVal = document.getElementById('fk-qty-val-{{ section.id }}');
+  var qtyInput = document.getElementById('fk-qty-input-{{ section.id }}');
+  var bundleFill = document.getElementById('fk-bundle-fill-{{ section.id }}');
+  var bundleMsg = document.getElementById('fk-bundle-msg-{{ section.id }}');
+  var bundleBadge = document.getElementById('fk-bundle-badge-{{ section.id }}');
+
+  function renderSizes() {
+    if (!sizeGrid) return;
+    sizeGrid.innerHTML = '';
+    for (var i = 0; i < SIZES.length; i++) {
+      (function (idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'fk-size-btn' + (idx === selectedIdx ? ' is-active' : '');
+        btn.setAttribute('role', 'radio');
+        btn.setAttribute('aria-checked', idx === selectedIdx ? 'true' : 'false');
+        btn.textContent = SIZES[idx][unit];
+        btn.addEventListener('click', function () {
+          selectedIdx = idx;
+          if (propSize) propSize.value = unit + ' ' + SIZES[idx][unit];
+          renderSizes();
+        });
+        sizeGrid.appendChild(btn);
+      })(i);
+    }
+    if (propSize) propSize.value = unit + ' ' + SIZES[selectedIdx][unit];
+  }
+
+  function applyColorway(colorwayId, emitEvent) {
+    var swatches = root.querySelectorAll('.fk-swatch');
+    var matchedBtn = null;
+    for (var i = 0; i < swatches.length; i++) {
+      var isMatch = swatches[i].getAttribute('data-colorway') === colorwayId;
+      swatches[i].classList.toggle('is-active', isMatch);
+      swatches[i].setAttribute('aria-checked', isMatch ? 'true' : 'false');
+      if (isMatch) matchedBtn = swatches[i];
+    }
+    if (matchedBtn) {
+      var label = matchedBtn.getAttribute('data-label') || colorwayId;
+      var imgUrl = matchedBtn.getAttribute('data-img');
+      if (colorLabel) colorLabel.textContent = label;
+      if (colorChip) colorChip.textContent = label;
+      if (propColor) propColor.value = label;
+      if (mainImg && imgUrl) {
+        mainImg.src = imgUrl;
+        mainImg.classList.add('fk-gallery-img-contain');
+      }
+      var thumbs = root.querySelectorAll('.fk-thumb');
+      for (var t = 0; t < thumbs.length; t++) {
+        thumbs[t].classList.toggle('is-active', thumbs[t].getAttribute('data-color-target') === colorwayId);
+      }
+    }
+    if (emitEvent) {
+      window.dispatchEvent(new CustomEvent('flyknit:colorchange', {
+        detail: { colorway: colorwayId, source: 'buybox' }
+      }));
+    }
+  }
+
+  function updateBundle() {
+    if (qtyVal) qtyVal.textContent = String(qty);
+    if (qtyInput) qtyInput.value = String(qty);
+    var pct = qty >= 2 ? 100 : 50;
+    if (bundleFill) bundleFill.style.width = pct + '%';
+    if (bundleBadge) bundleBadge.textContent = (qty >= 2 ? qty : 1) + ' / 2 Pairs';
+    if (bundleMsg) {
+      bundleMsg.innerHTML = qty >= 2
+        ? 'Unlocked: <strong>15% off + Free Shipping</strong> applied at checkout'
+        : 'Add 1 more pair to unlock <strong>15% off + Free Shipping</strong>';
+    }
+  }
+
+  var swatchBtns = root.querySelectorAll('.fk-swatch');
+  for (var s = 0; s < swatchBtns.length; s++) {
+    swatchBtns[s].addEventListener('click', function () {
+      applyColorway(this.getAttribute('data-colorway'), true);
+    });
+  }
+
+  var thumbBtns = root.querySelectorAll('.fk-thumb');
+  for (var th = 0; th < thumbBtns.length; th++) {
+    thumbBtns[th].addEventListener('click', function () {
+      var targetColor = this.getAttribute('data-color-target');
+      if (targetColor) {
+        applyColorway(targetColor, true);
+      }
+    });
+  }
+
+  var unitTabs = root.querySelectorAll('.fk-unit-tab');
+  for (var u = 0; u < unitTabs.length; u++) {
+    unitTabs[u].addEventListener('click', function () {
+      unit = this.getAttribute('data-unit') || 'US';
+      for (var k = 0; k < unitTabs.length; k++) {
+        var active = unitTabs[k] === this;
+        unitTabs[k].classList.toggle('is-active', active);
+        unitTabs[k].setAttribute('aria-selected', active ? 'true' : 'false');
+      }
+      renderSizes();
+    });
+  }
+
+  var qtyBtns = root.querySelectorAll('.fk-qty-btn');
+  for (var q = 0; q < qtyBtns.length; q++) {
+    qtyBtns[q].addEventListener('click', function () {
+      var delta = parseInt(this.getAttribute('data-qty-delta') || '0', 10);
+      qty = Math.max(1, Math.min(6, qty + delta));
+      updateBundle();
+    });
+  }
+
+  window.addEventListener('flyknit:colorchange', function (ev) {
+    if (!ev || !ev.detail || ev.detail.source === 'buybox') return;
+    if (ev.detail.colorway) {
+      applyColorway(ev.detail.colorway, false);
+    }
+  });
+
+  renderSizes();
+  updateBundle();
+})();
+</script>
+
+{% schema %}
+{
+  "name": "FlyKnit Buy Box",
+  "tag": "section",
+  "class": "fk-section-buybox",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Linked product (optional for preview)"
+    },
+    {
+      "type": "image_picker",
+      "id": "fallback_image",
+      "label": "Fallback gallery image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow label",
+      "default": "SIGNATURE WIDE-TOE FLAT"
+    },
+    {
+      "type": "text",
+      "id": "fallback_title",
+      "label": "Fallback product title",
+      "default": "CloudKnit Round-Toe Flat"
+    },
+    {
+      "type": "text",
+      "id": "fallback_price",
+      "label": "Fallback price label",
+      "default": "AUD 75"
+    },
+    {
+      "type": "range",
+      "id": "fit_percent",
+      "label": "True-to-size fit percentage",
+      "min": 50,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 92
+    },
+    {
+      "type": "text",
+      "id": "preview_btn_label",
+      "label": "Preview button label (when no product linked)",
+      "default": "Add to bag · AUD 75"
+    }
+  ],
+  "presets": [
+    {
+      "name": "FlyKnit Buy Box"
+    }
+  ]
+}
+{% endschema %}

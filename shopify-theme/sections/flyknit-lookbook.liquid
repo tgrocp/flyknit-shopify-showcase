@@ -1,0 +1,163 @@
+<section class="fk-section fk-lookbook-section" id="flyknit-lookbook">
+  <div class="fk-container">
+    <div class="fk-section-header fk-section-header-row">
+      <div>
+        {% if section.settings.eyebrow != blank %}
+          <p class="fk-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {% endif %}
+        <h2 class="fk-section-title">{{ section.settings.heading | escape }}</h2>
+      </div>
+      {% if section.settings.subhead != blank %}
+        <p class="fk-section-subhead">{{ section.settings.subhead | escape }}</p>
+      {% endif %}
+    </div>
+
+    <div class="fk-lookbook-grid">
+      {% for block in section.blocks %}
+        <a
+          class="fk-look-card"
+          href="{{ block.settings.link | default: '#flyknit-buybox' }}"
+          {{ block.shopify_attributes }}
+        >
+          <div class="fk-look-media">
+            {% if block.settings.image != blank %}
+              <img
+                src="{{ block.settings.image | image_url: width: 720 }}"
+                alt="{{ block.settings.image.alt | default: block.settings.title | escape }}"
+                width="720"
+                height="900"
+                loading="lazy"
+              >
+            {% else %}
+              <div class="fk-look-placeholder" style="background: linear-gradient(155deg, {{ block.settings.swatch_color | default: '#56705C' }}22, {{ block.settings.swatch_color | default: '#56705C' }}55);">
+                <span class="fk-look-tag">{{ block.settings.scene_tag | escape }}</span>
+              </div>
+            {% endif %}
+          </div>
+          <div class="fk-look-body">
+            <div class="fk-look-meta">
+              <span class="fk-look-dot" style="background: {{ block.settings.swatch_color | default: '#56705C' }};"></span>
+              <span class="fk-look-color">{{ block.settings.color_name | escape }}</span>
+            </div>
+            <h3>{{ block.settings.title | escape }}</h3>
+            <span class="fk-look-link">Shop this look &rarr;</span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FlyKnit Lookbook",
+  "tag": "section",
+  "class": "fk-section-lookbook",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow label",
+      "default": "STYLING EDIT"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section heading",
+      "default": "Four ways to wear CloudKnit"
+    },
+    {
+      "type": "text",
+      "id": "subhead",
+      "label": "Section note",
+      "default": "Shoppable street-style pairings for office, travel, and weekend brunch."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "look_card",
+      "name": "Lookbook Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Lookbook photo"
+        },
+        {
+          "type": "text",
+          "id": "scene_tag",
+          "label": "Fallback scene tag",
+          "default": "WEEKEND"
+        },
+        {
+          "type": "color",
+          "id": "swatch_color",
+          "label": "Color dot",
+          "default": "#56705C"
+        },
+        {
+          "type": "text",
+          "id": "color_name",
+          "label": "Colorway name",
+          "default": "Sage Green"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Look title",
+          "default": "Linen Wide-Leg & Trench"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Product link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FlyKnit Lookbook",
+      "blocks": [
+        {
+          "type": "look_card",
+          "settings": {
+            "scene_tag": "BOTANICAL WALK",
+            "swatch_color": "#56705C",
+            "color_name": "Sage Green",
+            "title": "Cropped Denim & Linen Shirt"
+          }
+        },
+        {
+          "type": "look_card",
+          "settings": {
+            "scene_tag": "CAFE STATEMENT",
+            "swatch_color": "#B62432",
+            "color_name": "Cherry Red",
+            "title": "Tailored Cream Suit"
+          }
+        },
+        {
+          "type": "look_card",
+          "settings": {
+            "scene_tag": "OFFICE TRANSIT",
+            "swatch_color": "#172742",
+            "color_name": "Editorial Navy",
+            "title": "Pleated Midi & Blazer"
+          }
+        },
+        {
+          "type": "look_card",
+          "settings": {
+            "scene_tag": "AIRPORT EASY",
+            "swatch_color": "#D9CEBC",
+            "color_name": "Warm Oat",
+            "title": "Knit Lounge Set & Tote"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

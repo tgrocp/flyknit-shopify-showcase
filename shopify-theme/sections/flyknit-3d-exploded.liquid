@@ -1,0 +1,170 @@
+<section class="fk-section fk-3d-section" id="flyknit-3d" data-section-id="{{ section.id }}">
+  <div class="fk-container">
+    <div class="fk-section-header">
+      {% if section.settings.eyebrow != blank %}
+        <p class="fk-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {% endif %}
+      <h2 class="fk-section-title">{{ section.settings.heading | escape }}</h2>
+      {% if section.settings.subhead != blank %}
+        <p class="fk-section-subhead">{{ section.settings.subhead | escape }}</p>
+      {% endif %}
+    </div>
+
+    <div
+      id="fk-3d-mount-{{ section.id }}"
+      class="fk-3d-mount"
+      aria-label="Interactive 3D exploded shoe anatomy viewer"
+    ></div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var mountEl = document.getElementById('fk-3d-mount-{{ section.id }}');
+  if (!mountEl) return;
+
+  var assetUrls = {
+    layer1_upper_sage: {{ 'layer1_upper_sage.png' | asset_url | json }},
+    layer1_upper_cherry: {{ 'layer1_upper_cherry.png' | asset_url | json }},
+    layer1_upper_navy: {{ 'layer1_upper_navy.png' | asset_url | json }},
+    layer1_upper_oat: {{ 'layer1_upper_oat.png' | asset_url | json }},
+    layer2_heel_pillow: {{ 'layer2_heel_pillow.png' | asset_url | json }},
+    layer3_insole: {{ 'layer3_insole.png' | asset_url | json }},
+    layer4_outsole: {{ 'layer4_outsole.png' | asset_url | json }}
+  };
+
+  var sageUrl = assetUrls.layer1_upper_sage || '';
+  var sageClean = sageUrl.split('?')[0];
+  var assetBaseUrl = sageClean.slice(0, Math.max(0, sageClean.lastIndexOf('/') + 1));
+  var controller = null;
+  var tries = 0;
+
+  function boot() {
+    if (typeof window.mountFlyKnit3D !== 'function') {
+      tries += 1;
+      if (tries < 60) {
+        window.setTimeout(boot, 80);
+      }
+      return;
+    }
+
+    controller = window.mountFlyKnit3D(mountEl, {
+      assetBaseUrl: assetBaseUrl,
+      assetUrls: assetUrls,
+      theme: {{ section.settings.stage_theme | default: settings.widget_3d_theme | default: 'warm' | json }},
+      initialColor: {{ section.settings.initial_color | default: 'sage' | json }},
+      initialExplode: {{ section.settings.initial_explode | divided_by: 100.0 }},
+      initialSplash: {{ section.settings.initial_splash | json }},
+      initialOrbit: {{ section.settings.initial_orbit | json }},
+      compact: true,
+      locale: {{ section.settings.locale | default: 'en' | json }},
+      onColorChange: function (colorwayId) {
+        window.dispatchEvent(new CustomEvent('flyknit:colorchange', {
+          detail: { colorway: colorwayId, source: '3d' }
+        }));
+      }
+    });
+  }
+
+  window.addEventListener('flyknit:colorchange', function (ev) {
+    if (!ev || !ev.detail || ev.detail.source === '3d') return;
+    if (controller && typeof controller.setColorway === 'function' && ev.detail.colorway) {
+      controller.setColorway(ev.detail.colorway);
+    }
+  });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "FlyKnit 3D Exploded View",
+  "tag": "section",
+  "class": "fk-section-3d",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow label",
+      "default": "4-LAYER ANATOMY"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section heading",
+      "default": "Explore every breathable layer in 3D"
+    },
+    {
+      "type": "textarea",
+      "id": "subhead",
+      "label": "Section description",
+      "default": "Drag to rotate, toggle splash droplets, and click any layer to inspect the 4mm heel pillow, arch-support insole, and flexible rubber outsole."
+    },
+    {
+      "type": "select",
+      "id": "stage_theme",
+      "label": "3D stage theme",
+      "options": [
+        { "value": "warm", "label": "Warm Sandstone" },
+        { "value": "light", "label": "Clean Light" },
+        { "value": "dark", "label": "Obsidian Studio" }
+      ],
+      "default": "warm"
+    },
+    {
+      "type": "select",
+      "id": "initial_color",
+      "label": "Initial colorway",
+      "options": [
+        { "value": "sage", "label": "Sage Green" },
+        { "value": "cherry", "label": "Cherry Red" },
+        { "value": "navy", "label": "Editorial Navy" },
+        { "value": "oat", "label": "Warm Oat" }
+      ],
+      "default": "sage"
+    },
+    {
+      "type": "range",
+      "id": "initial_explode",
+      "label": "Initial explode separation",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 80
+    },
+    {
+      "type": "checkbox",
+      "id": "initial_splash",
+      "label": "Enable water-droplet splash demo on load",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "initial_orbit",
+      "label": "Auto gentle orbit on load",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "locale",
+      "label": "Default widget language",
+      "options": [
+        { "value": "en", "label": "English" },
+        { "value": "zh", "label": "Chinese (中文)" }
+      ],
+      "default": "en"
+    }
+  ],
+  "presets": [
+    {
+      "name": "FlyKnit 3D Exploded View"
+    }
+  ]
+}
+{% endschema %}

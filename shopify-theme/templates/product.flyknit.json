@@ -1,0 +1,141 @@
+{
+  "sections": {
+    "buybox": {
+      "type": "flyknit-buybox",
+      "settings": {
+        "eyebrow": "SIGNATURE WIDE-TOE FLAT",
+        "fallback_title": "CloudKnit Round-Toe Flat",
+        "fallback_price": "AUD 75",
+        "fit_percent": 92,
+        "preview_btn_label": "Add to bag · AUD 75"
+      }
+    },
+    "anatomy_3d": {
+      "type": "flyknit-3d-exploded",
+      "settings": {
+        "eyebrow": "INSIDE THE SHOE",
+        "heading": "See why your heels never blister",
+        "subhead": "Switch colors above or right inside the stage to preview every knit layer before you check out.",
+        "stage_theme": "warm",
+        "initial_color": "sage",
+        "initial_explode": 85,
+        "initial_splash": true,
+        "initial_orbit": false,
+        "locale": "en"
+      }
+    },
+    "proof_bento": {
+      "type": "flyknit-proof-bento",
+      "blocks": {
+        "proof_1": {
+          "type": "proof_card",
+          "settings": {
+            "badge": "SPLASH RESIST",
+            "metric": "H2O",
+            "title": "Coffee Splash Proof",
+            "description": "Water-repellent knit yarns bead coffee and light rain droplets for effortless wipe-clean care."
+          }
+        },
+        "proof_2": {
+          "type": "proof_card",
+          "settings": {
+            "badge": "FLEX TEST",
+            "metric": "180°",
+            "title": "180° Fold Outsole",
+            "description": "Flexible natural rubber folds flat for carry-on packing without creasing the heel counter."
+          }
+        },
+        "proof_3": {
+          "type": "proof_card",
+          "settings": {
+            "badge": "EASY CARE",
+            "metric": "30°C",
+            "title": "Machine Washable",
+            "description": "Remove insoles, toss in a cold gentle cycle, and air dry overnight looking crisp."
+          }
+        },
+        "proof_4": {
+          "type": "proof_card",
+          "settings": {
+            "badge": "ZERO BLISTERS",
+            "metric": "4mm",
+            "title": "4mm Heel Pillow",
+            "description": "Cushioned memory foam hugs the back of your foot from the very first commute."
+          }
+        }
+      },
+      "block_order": [
+        "proof_1",
+        "proof_2",
+        "proof_3",
+        "proof_4"
+      ],
+      "settings": {
+        "eyebrow": "EVERYDAY TESTS",
+        "heading": "Comfort you can prove at home"
+      }
+    },
+    "lookbook": {
+      "type": "flyknit-lookbook",
+      "blocks": {
+        "look_1": {
+          "type": "look_card",
+          "settings": {
+            "scene_tag": "BOTANICAL WALK",
+            "swatch_color": "#56705C",
+            "color_name": "Sage Green",
+            "title": "Cropped Denim & Linen Shirt",
+            "link": "#flyknit-buybox"
+          }
+        },
+        "look_2": {
+          "type": "look_card",
+          "settings": {
+            "scene_tag": "CAFE STATEMENT",
+            "swatch_color": "#B62432",
+            "color_name": "Cherry Red",
+            "title": "Tailored Cream Suit",
+            "link": "#flyknit-buybox"
+          }
+        },
+        "look_3": {
+          "type": "look_card",
+          "settings": {
+            "scene_tag": "OFFICE TRANSIT",
+            "swatch_color": "#172742",
+            "color_name": "Editorial Navy",
+            "title": "Pleated Midi & Blazer",
+            "link": "#flyknit-buybox"
+          }
+        },
+        "look_4": {
+          "type": "look_card",
+          "settings": {
+            "scene_tag": "AIRPORT EASY",
+            "swatch_color": "#D9CEBC",
+            "color_name": "Warm Oat",
+            "title": "Knit Lounge Set & Tote",
+            "link": "#flyknit-buybox"
+          }
+        }
+      },
+      "block_order": [
+        "look_1",
+        "look_2",
+        "look_3",
+        "look_4"
+      ],
+      "settings": {
+        "eyebrow": "PAIR IT WITH",
+        "heading": "Complete the look",
+        "subhead": "Tap any shade to jump straight back to the selector."
+      }
+    }
+  },
+  "order": [
+    "buybox",
+    "anatomy_3d",
+    "proof_bento",
+    "lookbook"
+  ]
+}
