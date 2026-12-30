@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop All 3D-Knit Shoes — SOLA KNIT</title>
+  <link rel="stylesheet" href="./css/sola-site.css" />
+</head>
+<body>
+  <div id="sk-header-mount"></div>
+
+  <main>
+    <section class="sk-section sk-section-linen" style="padding:38px 0;">
+      <div class="sk-container">
+        <span class="sk-kicker">Direct Knit Atelier · 12 Colorway Capsule</span>
+        <h1 class="sk-h1" style="font-size:clamp(30px,3.8vw,44px);margin:8px 0 10px;">The Complete 3D-Knit Collection</h1>
+        <p class="sk-lead">Three signature silhouettes across twelve curated knit shades. Mix and match any 2 pairs for an automatic 15% bundle discount plus free express air shipping.</p>
+      </div>
+    </section>
+
+    <section class="sk-section" style="padding-top:32px;">
+      <div class="sk-container">
+        <!-- Filter & Sort Bar -->
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--line);">
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="sk-filter-pills" id="filter-silhouette">
+              <button type="button" class="sk-pill-tab is-active" data-sil="all">All Silhouettes (12)</button>
+              <button type="button" class="sk-pill-tab" data-sil="mary-jane">Mary Jane (4)</button>
+              <button type="button" class="sk-pill-tab" data-sil="pointed-flat">Pointed Flat (4)</button>
+              <button type="button" class="sk-pill-tab" data-sil="travel-slipon">Travel Slip-On (4)</button>
+            </div>
+            <div class="sk-filter-pills" id="filter-color">
+              <button type="button" class="sk-pill-tab is-active" data-col="all">All Colors</button>
+              <button type="button" class="sk-pill-tab" data-col="cherry">Cherry &amp; Dark Accent</button>
+              <button type="button" class="sk-pill-tab" data-col="oat">Oatmeal &amp; Neutrals</button>
+              <button type="button" class="sk-pill-tab" data-col="navy">Navy &amp; Slate</button>
+              <button type="button" class="sk-pill-tab" data-col="sage">Sage &amp; Forest</button>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span id="shop-count-label" style="font-size:13px;color:var(--muted);font-weight:700;">12 styles</span>
+            <select id="shop-sort" class="sk-select" style="width:auto;" aria-label="Sort products">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="weight-asc">Lightest Weight First</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sk-prod-grid" id="shop-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="sk-footer-mount"></div>
+
+  <script src="./js/sola-catalog.js"></script>
+  <script src="./js/sola-store.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      window.SolaStore.initPage({ activeNav: 'shop' });
+
+      var params = new URLSearchParams(window.location.search);
+      var state = {
+        sil: params.get('silhouette') || 'all',
+        col: params.get('color') || 'all',
+        sort: 'featured',
+        presetSize: params.get('size') || 'EU 38'
+      };
+
+      function buildFlattenedCards() {
+        var list = [];
+        for (var i = 0; i < window.SOLA_PRODUCTS.length; i++) {
+          var prod = window.SOLA_PRODUCTS[i];
+          for (var c = 0; c < prod.colors.length; c++) {
+            var col = prod.colors[c];
+            list.push({ prod: prod, col: col, order: i * 10 + c });
+          }
+        }
+        return list;
+      }
+
+      function renderCatalog() {
+        var all = buildFlattenedCards();
+        var filtered = [];
+        for (var i = 0; i < all.length; i++) {
+          var entry = all[i];
+          if (state.sil !== 'all' && entry.prod.silhouette !== state.sil) continue;
+          if (state.col !== 'all' && entry.col.family !== state.col) continue;
+          filtered.push(entry);
+        }
+
+        if (state.sort === 'price-asc') {
+          filtered.sort(function (a, b) {
+            return window.SolaStore.getUnitPrice(a.prod) - window.SolaStore.getUnitPrice(b.prod);
+          });
+        } else if (state.sort === 'weight-asc') {
+          filtered.sort(function (a, b) {
+            return a.prod.weightGrams - b.prod.weightGrams;
+          });
+        }
+
+        var countLbl = document.getElementById('shop-count-label');
+        if (countLbl) countLbl.textContent = filtered.length + ' styles';
+
+        var grid = document.getElementById('shop-grid');
+        if (!grid) return;
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:48px 16px;background:var(--ivory);border:1px solid var(--line);border-radius:16px;">No colorways match those filters. <button type="button" class="sk-btn sk-btn-outline sk-btn-sm" id="shop-reset-btn" style="margin-left:10px;">Reset Filters</button></div>';
+          var rb = document.getElementById('shop-reset-btn');
+          if (rb) {
+            rb.addEventListener('click', function () {
+              state.sil = 'all';
+              state.col = 'all';
+              syncTabs();
+              renderCatalog();
+            });
+          }
+          return;
+        }
+
+        var html = '';
+        for (var k = 0; k < filtered.length; k++) {
+          var item = filtered[k];
+          var prod = item.prod;
+          var col = item.col;
+          var sizeOpts = '';
+          for (var s = 0; s < window.SOLA_SIZES.length; s++) {
+            var sz = window.SOLA_SIZES[s];
+            sizeOpts += '<option value="' + sz.eu + '"' + (sz.eu === state.presetSize ? ' selected' : '') + '>' + sz.eu + '</option>';
+          }
+          html +=
+            '<article class="sk-prod-card">' +
+              '<a href="./product.html?handle=' + prod.handle + '&color=' + col.id + '" class="sk-prod-media">' +
+                '<img src="' + col.mainImg + '" alt="' + prod.title + ' - ' + col.name + '" loading="lazy" />' +
+                '<span class="sk-prod-tag">' + prod.silhouetteLabel + ' · ' + prod.weightGrams + 'g</span>' +
+              '</a>' +
+              '<div class="sk-prod-body">' +
+                '<div class="sk-prod-top">' +
+                  '<div>' +
+                    '<h2 class="sk-prod-title" style="font-size:17.5px;"><a href="./product.html?handle=' + prod.handle + '&color=' + col.id + '">' + prod.shortName + '</a></h2>' +
+                    '<p class="sk-prod-sub" style="display:flex;align-items:center;gap:6px;margin-top:4px;">' +
+                      '<span style="width:12px;height:12px;border-radius:999px;background:' + col.hex + ';display:inline-block;border:1px solid rgba(0,0,0,0.18);"></span>' +
+                      '<strong>' + col.name + '</strong>' +
+                    '</p>' +
+                  '</div>' +
+                  '<div class="sk-price-block">' +
+                    '<span class="sk-price-now">' + window.SolaStore.formatMoney(window.SolaStore.getUnitPrice(prod)) + '</span>' +
+                    '<span class="sk-price-was">' + window.SolaStore.formatMoney(window.SolaStore.getComparePrice(prod)) + '</span>' +
+                  '</div>' +
+                '</div>' +
+                '<div style="font-size:12px;color:var(--forest);font-weight:600;">&#9733; ' + prod.rating + ' (' + prod.reviewCount + ') · Cold Washable</div>' +
+                '<div class="sk-quick-row">' +
+                  '<select class="sk-quick-size" id="cat-sz-' + k + '" aria-label="Select EU size">' + sizeOpts + '</select>' +
+                  '<button type="button" class="sk-btn sk-btn-primary sk-btn-sm sk-quick-add" data-cat-add="' + k + '">Add to Bag</button>' +
+                '</div>' +
+              '</div>' +
+            '</article>';
+        }
+        grid.innerHTML = html;
+
+        var btns = grid.querySelectorAll('[data-cat-add]');
+        for (var b = 0; b < btns.length; b++) {
+          btns[b].addEventListener('click', function () {
+            var idx = Number(this.getAttribute('data-cat-add'));
+            var chosen = filtered[idx];
+            var sel = document.getElementById('cat-sz-' + idx);
+            window.SolaStore.addItem({
+              handle: chosen.prod.handle,
+              colorId: chosen.col.id,
+              sizeEu: sel ? sel.value : 'EU 38',
+              width: 'Medium',
+              qty: 1
+            }, true);
+          });
+        }
+      }
+
+      function syncTabs() {
+        var silBtns = document.querySelectorAll('[data-sil]');
+        for (var i = 0; i < silBtns.length; i++) {
+          silBtns[i].classList.toggle('is-active', silBtns[i].getAttribute('data-sil') === state.sil);
+        }
+        var colBtns = document.querySelectorAll('[data-col]');
+        for (var j = 0; j < colBtns.length; j++) {
+          colBtns[j].classList.toggle('is-active', colBtns[j].getAttribute('data-col') === state.col);
+        }
+      }
+
+      var silBtns = document.querySelectorAll('[data-sil]');
+      for (var i = 0; i < silBtns.length; i++) {
+        silBtns[i].addEventListener('click', function () {
+          state.sil = this.getAttribute('data-sil');
+          syncTabs();
+          renderCatalog();
+        });
+      }
+      var colBtns = document.querySelectorAll('[data-col]');
+      for (var j = 0; j < colBtns.length; j++) {
+        colBtns[j].addEventListener('click', function () {
+          state.col = this.getAttribute('data-col');
+          syncTabs();
+          renderCatalog();
+        });
+      }
+      var sortEl = document.getElementById('shop-sort');
+      if (sortEl) {
+        sortEl.addEventListener('change', function () {
+          state.sort = this.value;
+          renderCatalog();
+        });
+      }
+
+      window.SolaStore.subscribe(renderCatalog);
+      syncTabs();
+      renderCatalog();
+    })();
+  </script>
+</body>
+</html>

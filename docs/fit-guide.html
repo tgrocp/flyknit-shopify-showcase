@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Size &amp; Wide-Foot Fit Guide — SOLA KNIT</title>
+  <link rel="stylesheet" href="./css/sola-site.css" />
+</head>
+<body>
+  <div id="sk-header-mount"></div>
+
+  <main>
+    <section class="sk-section sk-section-linen" style="padding:40px 0;">
+      <div class="sk-container">
+        <span class="sk-kicker">92% True-to-Size Fit Engine</span>
+        <h1 class="sk-h1" style="font-size:clamp(30px,3.8vw,46px);margin:8px 0 10px;">Find Your Exact Size &amp; Width in 10 Seconds</h1>
+        <p class="sk-lead">Enter your standing foot length in centimeters and select your forefoot shape — our fit recommender accounts for bunion clearance, high insteps, and 3D-knit stretch.</p>
+      </div>
+    </section>
+
+    <section class="sk-section">
+      <div class="sk-container sk-two-col">
+        <!-- Interactive Calculator -->
+        <div style="background:var(--ivory);border:1px solid var(--line);border-radius:var(--radius-xl);padding:26px;box-shadow:var(--shadow-card);">
+          <h2 style="font-family:var(--serif);font-size:24px;margin:0 0 18px;">1. Enter Your Foot Measurements</h2>
+
+          <div style="margin-bottom:20px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <label for="fit-cm-range" class="sk-label" style="margin:0;">Standing Foot Length (Heel to Longest Toe)</label>
+              <strong id="fit-cm-val" style="font-size:18px;color:var(--cherry);">24.0 cm</strong>
+            </div>
+            <input id="fit-cm-range" type="range" min="22.0" max="26.5" step="0.1" value="24.0" style="width:100%;accent-color:var(--cherry);cursor:pointer;" />
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:4px;">
+              <span>22.0 cm (EU 35)</span><span>24.0 cm (EU 38)</span><span>26.5 cm (EU 41)</span>
+            </div>
+          </div>
+
+          <div style="margin-bottom:20px;">
+            <span class="sk-label">2. Forefoot Width &amp; Comfort Profile</span>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;" id="fit-shape-grid">
+              <button type="button" class="sk-opt-btn" data-shape="narrow">Narrow / Low Instep</button>
+              <button type="button" class="sk-opt-btn is-active" data-shape="standard">Standard Width</button>
+              <button type="button" class="sk-opt-btn" data-shape="wide">Wide Forefoot</button>
+              <button type="button" class="sk-opt-btn" data-shape="bunion">Sensitive Bunion / High Instep</button>
+            </div>
+          </div>
+
+          <div style="background:var(--linen);border-radius:12px;padding:14px;font-size:12.5px;color:var(--muted);">
+            <strong>How to measure accurately:</strong> Stand barefoot with your heel lightly touching a wall on a blank sheet of paper. Mark your longest toe with a pencil and measure straight from wall edge to mark in centimeters. Measure late afternoon when feet are naturally slightly fuller.
+          </div>
+        </div>
+
+        <!-- Recommendation Card -->
+        <div style="background:var(--ink-dark);color:var(--oat);border-radius:var(--radius-xl);padding:28px;box-shadow:var(--shadow-float);">
+          <span class="sk-pill-badge is-gold" style="color:#F5D799;border-color:rgba(200,155,84,0.45);background:rgba(200,155,84,0.16);">Your Personalized SOLA Fit</span>
+          <div style="display:flex;align-items:baseline;gap:14px;margin:16px 0 6px;flex-wrap:wrap;">
+            <div id="rec-eu" style="font-family:var(--serif);font-size:48px;font-weight:700;line-height:1;">EU 38</div>
+            <div id="rec-us" style="font-size:18px;color:#E2D7C7;font-weight:700;">US 7.5 · UK 5</div>
+          </div>
+          <div id="rec-width" style="font-size:14.5px;font-weight:700;color:#8ED1A6;margin-bottom:14px;">Recommended Width: Medium (Standard B)</div>
+          <p id="rec-note" style="font-size:14px;color:#D6CDC0;line-height:1.6;margin:0 0 22px;"></p>
+
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <a id="rec-shop-aria" href="./product.html?handle=aria-mary-jane&size=EU%2038&width=Medium" class="sk-btn sk-btn-primary sk-btn-full">Shop Aria Mary Jane in EU 38 &rarr;</a>
+            <a id="rec-shop-all" href="./shop.html?size=EU%2038" class="sk-btn sk-btn-outline sk-btn-full">Browse All 12 Colorways in EU 38</a>
+          </div>
+          <div style="margin-top:16px;font-size:12px;color:#A69D90;text-align:center;">Still between sizes? Enjoy free 30-day size exchanges worldwide.</div>
+        </div>
+      </div>
+
+      <!-- Full Conversion Chart -->
+      <div class="sk-container" style="margin-top:44px;">
+        <h2 class="sk-h2" style="font-size:26px;margin-bottom:14px;">Complete International Size Conversion Table</h2>
+        <div style="overflow-x:auto;">
+          <table class="sk-table" id="full-size-table"></table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="sk-footer-mount"></div>
+
+  <script src="./js/sola-catalog.js"></script>
+  <script src="./js/sola-store.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      window.SolaStore.initPage({ activeNav: 'fit' });
+
+      var shape = 'standard';
+      var cmInput = document.getElementById('fit-cm-range');
+
+      function computeFit() {
+        var cm = Number(cmInput.value);
+        document.getElementById('fit-cm-val').textContent = cm.toFixed(1) + ' cm';
+
+        var idx = 0;
+        for (var i = 0; i < window.SOLA_SIZES.length; i++) {
+          var row = window.SOLA_SIZES[i];
+          if (cm >= row.minCm && cm <= row.maxCm) {
+            idx = i;
+            break;
+          }
+          if (cm > row.maxCm) idx = i;
+        }
+
+        // For sensitive bunions or upper boundary wide feet, bump half size if near upper edge
+        var recWidth = 'Medium';
+        var note = 'Your measurement sits cleanly inside our true-to-size standard zone. All three silhouettes (Aria, Margot, Aero) will fit securely without heel slippage.';
+        var bestHandle = 'aria-mary-jane';
+
+        if (shape === 'narrow') {
+          recWidth = 'Medium';
+          note = 'For narrower heels and lower insteps, our Aria Mary Jane instep strap or Aero sock-knit collar locks the midfoot securely with zero heel lift.';
+          bestHandle = 'aria-mary-jane';
+        } else if (shape === 'wide') {
+          recWidth = 'Wide';
+          if (cm >= window.SOLA_SIZES[idx].maxCm - 0.1 && idx < window.SOLA_SIZES.length - 1) idx += 1;
+          note = 'Select our Wide (W) forefoot profile. The Aria Square-Toe Mary Jane and Aero Cloud Slip-On give generous lateral knit stretch from step one.';
+          bestHandle = 'aria-mary-jane';
+        } else if (shape === 'bunion') {
+          recWidth = 'Wide';
+          if (cm >= window.SOLA_SIZES[idx].maxCm - 0.2 && idx < window.SOLA_SIZES.length - 1) idx += 1;
+          note = 'We strongly recommend our Wide (W) profile in the Aria Square-Toe Mary Jane — its seamless elastic 3D-knit vamp adapts gently over bunions with zero hard interior seams.';
+          bestHandle = 'aria-mary-jane';
+        }
+
+        var chosen = window.SOLA_SIZES[idx];
+        document.getElementById('rec-eu').textContent = chosen.eu;
+        document.getElementById('rec-us').textContent = chosen.us + ' · ' + chosen.uk + ' · AU ' + chosen.us.replace('US ', '');
+        document.getElementById('rec-width').textContent = 'Recommended Width: ' + (recWidth === 'Wide' ? 'Wide · Bunion-Friendly (W)' : 'Medium (Standard B)');
+        document.getElementById('rec-note').textContent = note;
+
+        var encSz = encodeURIComponent(chosen.eu);
+        var encW = encodeURIComponent(recWidth);
+        var ariaLnk = document.getElementById('rec-shop-aria');
+        var allLnk = document.getElementById('rec-shop-all');
+        ariaLnk.href = './product.html?handle=' + bestHandle + '&size=' + encSz + '&width=' + encW;
+        ariaLnk.textContent = 'Shop Aria Mary Jane in ' + chosen.eu + ' (' + recWidth + ') →';
+        allLnk.href = './shop.html?size=' + encSz;
+        allLnk.textContent = 'Browse All 12 Colorways in ' + chosen.eu;
+      }
+
+      var sBtns = document.querySelectorAll('[data-shape]');
+      for (var i = 0; i < sBtns.length; i++) {
+        sBtns[i].addEventListener('click', function () {
+          shape = this.getAttribute('data-shape');
+          for (var j = 0; j < sBtns.length; j++) {
+            sBtns[j].classList.toggle('is-active', sBtns[j] === this);
+          }
+          computeFit();
+        });
+      }
+      cmInput.addEventListener('input', computeFit);
+
+      var tHtml = '<thead><tr><th>EU Size</th><th>US / AU Women</th><th>UK Women</th><th>Foot Length (cm)</th><th>Recommended Range</th></tr></thead><tbody>';
+      for (var r = 0; r < window.SOLA_SIZES.length; r++) {
+        var sz = window.SOLA_SIZES[r];
+        tHtml += '<tr><td><strong>' + sz.eu + '</strong></td><td>' + sz.us + '</td><td>' + sz.uk + '</td><td>' + sz.cm + '</td><td>' + sz.minCm.toFixed(1) + ' - ' + sz.maxCm.toFixed(1) + ' cm</td></tr>';
+      }
+      tHtml += '</tbody>';
+      document.getElementById('full-size-table').innerHTML = tHtml;
+
+      computeFit();
+    })();
+  </script>
+</body>
+</html>

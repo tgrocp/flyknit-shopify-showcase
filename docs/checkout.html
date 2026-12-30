@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Express Checkout — SOLA KNIT</title>
+  <link rel="stylesheet" href="./css/sola-site.css" />
+</head>
+<body>
+  <div id="sk-header-mount"></div>
+
+  <main>
+    <section class="sk-section" style="padding:36px 0 64px;">
+      <div class="sk-container">
+        <span class="sk-kicker">Direct Express Air Checkout</span>
+        <h1 class="sk-h1" style="font-size:clamp(28px,3.4vw,40px);margin:6px 0 24px;">Complete Your Order</h1>
+
+        <div id="ck-empty" style="display:none;text-align:center;background:var(--ivory);border:1px solid var(--line);border-radius:var(--radius-xl);padding:52px 24px;">
+          <h2 style="font-family:var(--serif);margin:0 0 10px;">Your shopping bag is currently empty</h2>
+          <p style="color:var(--muted);max-width:460px;margin:0 auto 22px;">Pick your first pair — or mix &amp; match any 2 pairs to unlock an automatic 15% bundle discount and free express air shipping.</p>
+          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+            <a href="./shop.html" class="sk-btn sk-btn-primary">Shop All 12 Colorways</a>
+            <button type="button" id="ck-load-sample" class="sk-btn sk-btn-outline">Load Sample 2-Pair Bundle to Test Checkout</button>
+          </div>
+        </div>
+
+        <div id="ck-layout" class="sk-two-col is-wide-left">
+          <!-- Left: Shipping & Express Form -->
+          <form id="ck-form" style="background:var(--ivory);border:1px solid var(--line);border-radius:var(--radius-xl);padding:26px;display:flex;flex-direction:column;gap:16px;box-shadow:var(--shadow-card);">
+            <h2 style="font-family:var(--serif);font-size:22px;margin:0;">1. Contact &amp; Air Delivery Address</h2>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div>
+                <label class="sk-label" for="ck-name">Full Name</label>
+                <input class="sk-input" id="ck-name" type="text" required placeholder="Claire Miller" />
+              </div>
+              <div>
+                <label class="sk-label" for="ck-email">Email for Air Tracking</label>
+                <input class="sk-input" id="ck-email" type="email" required placeholder="claire@example.com" />
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div>
+                <label class="sk-label" for="ck-country">Shipping Country / Region</label>
+                <select class="sk-select" id="ck-country">
+                  <option value="AU" data-eta="5-8 business days (Express Air Direct)">Australia</option>
+                  <option value="AE" data-eta="5-8 business days (Express Air Direct)">United Arab Emirates</option>
+                  <option value="GB" data-eta="6-9 business days (Express Air Direct)">United Kingdom</option>
+                  <option value="US" data-eta="6-10 business days (Express Air Direct)">United States</option>
+                  <option value="CA" data-eta="6-10 business days (Express Air Direct)">Canada</option>
+                  <option value="SG" data-eta="4-7 business days (Express Air Direct)">Singapore</option>
+                </select>
+              </div>
+              <div>
+                <label class="sk-label" for="ck-city">City &amp; Postal Code</label>
+                <input class="sk-input" id="ck-city" type="text" required placeholder="Sydney NSW 2010" />
+              </div>
+            </div>
+
+            <div>
+              <label class="sk-label" for="ck-addr">Street Address</label>
+              <input class="sk-input" id="ck-addr" type="text" required placeholder="42 Crown Street, Apt 5B" />
+            </div>
+
+            <div style="background:var(--forest-soft);border:1px solid rgba(45,90,61,0.25);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--forest);font-weight:700;">
+              Estimated Direct Air Transit: <span id="ck-eta-text">5-8 business days (Express Air Direct)</span>
+            </div>
+
+            <h2 style="font-family:var(--serif);font-size:22px;margin:8px 0 0;">2. Payment Method (Interactive Storefront Preview)</h2>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;" id="ck-pay-methods">
+              <button type="button" class="sk-opt-btn is-active" data-pay="Shopify Express / Apple Pay">Apple Pay / Shop Pay</button>
+              <button type="button" class="sk-opt-btn" data-pay="Visa / Mastercard">Credit / Debit Card</button>
+            </div>
+            <div style="font-size:12px;color:var(--muted);">
+              Note: Live storefront preview mode. Set <code>window.SOLA_SHOPIFY_DOMAIN</code> in this file once your Shopify store domain is live to forward carts directly to Shopify Checkout.
+            </div>
+
+            <button type="submit" id="ck-submit-btn" class="sk-btn sk-btn-primary sk-btn-full" style="padding:15px 24px;font-size:15px;">
+              Complete Express Order
+            </button>
+          </form>
+
+          <!-- Right: Order Summary -->
+          <aside style="background:var(--ivory);border:1px solid var(--line);border-radius:var(--radius-xl);padding:24px;box-shadow:var(--shadow-card);display:flex;flex-direction:column;gap:14px;">
+            <h2 style="font-family:var(--serif);font-size:22px;margin:0;">Order Summary</h2>
+            <div id="ck-items" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+            <div style="display:flex;gap:8px;padding-top:8px;border-top:1px solid var(--line);">
+              <input class="sk-input" id="ck-promo-input" type="text" placeholder="Promo code (try SOLA10)" style="padding:9px 12px;font-size:13px;" />
+              <button type="button" id="ck-promo-btn" class="sk-btn sk-btn-dark sk-btn-sm">Apply</button>
+            </div>
+            <div id="ck-promo-msg" style="font-size:12px;color:var(--forest);font-weight:700;display:none;"></div>
+
+            <div id="ck-totals" style="display:flex;flex-direction:column;gap:8px;padding-top:10px;border-top:1px solid var(--line);"></div>
+          </aside>
+        </div>
+
+        <!-- Confirmation Panel -->
+        <div id="ck-confirmed" style="display:none;max-width:680px;margin:0 auto;background:var(--ivory);border:2px solid var(--forest);border-radius:var(--radius-xl);padding:34px;text-align:center;box-shadow:var(--shadow-card);">
+          <span class="sk-pill-badge is-forest" style="font-size:12px;margin-bottom:12px;">Order Confirmed</span>
+          <h2 style="font-family:var(--serif);font-size:32px;margin:6px 0 8px;">Thank You for Stepping Into SOLA KNIT</h2>
+          <p style="font-size:14.5px;color:var(--muted);margin:0 0 18px;">Reference <strong id="ck-order-id" style="color:var(--charcoal);">#SK-2026-0000</strong> has been recorded in preview mode. Dispatch window: 24-48 hours via tracked express air.</p>
+          <div id="ck-confirm-summary" style="text-align:left;background:var(--oat);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px;margin-bottom:22px;"></div>
+          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+            <a href="./index.html" class="sk-btn sk-btn-primary">Return to Homepage</a>
+            <a href="./shop.html" class="sk-btn sk-btn-outline">Continue Shopping</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="sk-footer-mount"></div>
+
+  <script src="./js/sola-catalog.js"></script>
+  <script src="./js/sola-store.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      window.SolaStore.initPage({ activeNav: 'checkout' });
+
+      // Optional live Shopify store handoff domain, e.g. 'your-store.myshopify.com'
+      window.SOLA_SHOPIFY_DOMAIN = window.SOLA_SHOPIFY_DOMAIN || '';
+
+      var appliedPromo = '';
+      var activePay = 'Shopify Express / Apple Pay';
+
+      function renderCheckout() {
+        var st = window.SolaStore.getState();
+        var emptyEl = document.getElementById('ck-empty');
+        var layEl = document.getElementById('ck-layout');
+        var confEl = document.getElementById('ck-confirmed');
+
+        if (confEl.style.display === 'block') return;
+
+        if (!st.cart || st.cart.length === 0) {
+          emptyEl.style.display = 'block';
+          layEl.style.display = 'none';
+          return;
+        }
+        emptyEl.style.display = 'none';
+        layEl.style.display = 'grid';
+
+        var itemsHtml = '';
+        for (var i = 0; i < st.cart.length; i++) {
+          var it = st.cart[i];
+          var prod = window.getSolaProduct(it.handle);
+          var col = window.getSolaColor(prod, it.colorId);
+          var line = window.SolaStore.getUnitPrice(prod) * it.qty;
+          itemsHtml +=
+            '<div style="display:flex;align-items:center;gap:12px;">' +
+              '<img src="' + col.mainImg + '" alt="' + prod.shortName + '" style="width:62px;height:62px;border-radius:10px;object-fit:cover;border:1px solid var(--line);" />' +
+              '<div style="flex:1;">' +
+                '<div style="font-weight:800;font-size:13.5px;">' + prod.shortName + ' &times; ' + it.qty + '</div>' +
+                '<div style="font-size:12px;color:var(--muted);">' + col.name + ' · ' + it.sizeEu + ' · ' + it.width + '</div>' +
+              '</div>' +
+              '<strong style="font-size:13.5px;white-space:nowrap;">' + window.SolaStore.formatMoney(line) + '</strong>' +
+            '</div>';
+        }
+        document.getElementById('ck-items').innerHTML = itemsHtml;
+
+        var totals = window.SolaStore.computeTotals(appliedPromo);
+        var shipStr = totals.shipping === 0 ? 'FREE' : window.SolaStore.formatMoney(totals.shipping);
+        var totHtml =
+          '<div class="sk-sum-line"><span>Subtotal (' + totals.totalPairs + ' pair' + (totals.totalPairs === 1 ? '' : 's') + ')</span><strong>' + window.SolaStore.formatMoney(totals.subtotal) + '</strong></div>' +
+          (totals.bundleDiscount > 0 ? '<div class="sk-sum-line is-discount"><span>2-Pair Bundle Savings (15%)</span><span>-' + window.SolaStore.formatMoney(totals.bundleDiscount) + '</span></div>' : '') +
+          (totals.promoDiscount > 0 ? '<div class="sk-sum-line is-discount"><span>Promo Code (' + totals.promoCode + ' · 10%)</span><span>-' + window.SolaStore.formatMoney(totals.promoDiscount) + '</span></div>' : '') +
+          '<div class="sk-sum-line"><span>Express Air Shipping</span><strong>' + shipStr + '</strong></div>' +
+          '<div class="sk-sum-line is-total"><span>Total Due</span><span>' + window.SolaStore.formatMoney(totals.grandTotal) + '</span></div>';
+        document.getElementById('ck-totals').innerHTML = totHtml;
+        document.getElementById('ck-submit-btn').textContent = 'Complete Express Order — ' + window.SolaStore.formatMoney(totals.grandTotal);
+      }
+
+      document.getElementById('ck-country').addEventListener('change', function () {
+        var opt = this.options[this.selectedIndex];
+        document.getElementById('ck-eta-text').textContent = opt.getAttribute('data-eta') || '5-9 business days';
+      });
+
+      var pBtns = document.querySelectorAll('[data-pay]');
+      for (var p = 0; p < pBtns.length; p++) {
+        pBtns[p].addEventListener('click', function () {
+          activePay = this.getAttribute('data-pay');
+          for (var q = 0; q < pBtns.length; q++) {
+            pBtns[q].classList.toggle('is-active', pBtns[q] === this);
+          }
+        });
+      }
+
+      document.getElementById('ck-promo-btn').addEventListener('click', function () {
+        var val = String(document.getElementById('ck-promo-input').value || '').trim().toUpperCase();
+        var msg = document.getElementById('ck-promo-msg');
+        if (val === 'SOLA10' || val === 'WELCOME10') {
+          appliedPromo = val;
+          msg.style.display = 'block';
+          msg.style.color = 'var(--forest)';
+          msg.textContent = 'Applied ' + val + ' — extra 10% welcome savings added!';
+        } else {
+          appliedPromo = '';
+          msg.style.display = 'block';
+          msg.style.color = 'var(--cherry)';
+          msg.textContent = 'Code not recognized. Try SOLA10 for 10% welcome savings.';
+        }
+        renderCheckout();
+      });
+
+      document.getElementById('ck-load-sample').addEventListener('click', function () {
+        window.SolaStore.addItem({ handle: 'aria-mary-jane', colorId: 'cherry', sizeEu: 'EU 38', width: 'Medium', qty: 1 }, false);
+        window.SolaStore.addItem({ handle: 'aero-travel-slipon', colorId: 'sage', sizeEu: 'EU 38', width: 'Medium', qty: 1 }, false);
+        renderCheckout();
+      });
+
+      document.getElementById('ck-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var totals = window.SolaStore.computeTotals(appliedPromo);
+        if (window.SOLA_SHOPIFY_DOMAIN) {
+          window.location.href = 'https://' + window.SOLA_SHOPIFY_DOMAIN + '/cart';
+          return;
+        }
+        var orderNum = '#SK-2026-' + String(Math.floor(1000 + Math.random() * 9000));
+        var name = document.getElementById('ck-name').value;
+        var countrySel = document.getElementById('ck-country');
+        var countryName = countrySel.options[countrySel.selectedIndex].text;
+        var city = document.getElementById('ck-city').value;
+
+        document.getElementById('ck-order-id').textContent = orderNum;
+        document.getElementById('ck-confirm-summary').innerHTML =
+          '<div><strong>Recipient:</strong> ' + name + '</div>' +
+          '<div><strong>Destination:</strong> ' + city + ', ' + countryName + '</div>' +
+          '<div><strong>Payment Method:</strong> ' + activePay + '</div>' +
+          '<div><strong>Pairs Ordered:</strong> ' + totals.totalPairs + '</div>' +
+          '<div><strong>Total Paid:</strong> ' + window.SolaStore.formatMoney(totals.grandTotal) + '</div>';
+
+        document.getElementById('ck-layout').style.display = 'none';
+        document.getElementById('ck-empty').style.display = 'none';
+        document.getElementById('ck-confirmed').style.display = 'block';
+        window.SolaStore.clearCart();
+        window.SolaStore.showToast('Order ' + orderNum + ' confirmed!');
+      });
+
+      window.SolaStore.subscribe(renderCheckout);
+      renderCheckout();
+    })();
+  </script>
+</body>
+</html>

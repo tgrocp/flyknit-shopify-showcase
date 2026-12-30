@@ -1,1414 +1,489 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>黄埠飞织鞋 · Shopify 独立站高质感交互总览</title>
+  <title>SOLA KNIT — Featherweight 3D-Knit Flats &amp; Travel Shoes</title>
+  <meta name="description" content="Walk 10,000 steps with zero blisters. Breathable hydrophobic 3D-knit Mary Janes, architectural pointed flats, and 360g travel slip-ons. Cold machine washable." />
+  <link rel="stylesheet" href="./css/sola-site.css" />
   <link rel="stylesheet" href="./css/flyknit-3d-widget.css" />
-  <style>
-    :root {
-      --ink-dark: #141210;
-      --ink-charcoal: #1C1917;
-      --ink-muted: #5C554C;
-      --ink-light-muted: #B8AFA3;
-      --oatmeal: #FAF7F2;
-      --linen: #F1EBE1;
-      --card-ivory: #FFFDF9;
-      --line-warm: #E3DACB;
-      --line-dark: rgba(250, 247, 242, 0.14);
-      --cherry: #B62432;
-      --forest: #2D5A3D;
-      --navy: #1E3148;
-      --gold: #C89B54;
-      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Songti SC", "STSong", serif;
-      --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --shadow-soft: 0 18px 45px rgba(20, 18, 16, 0.08);
-      --shadow-card: 0 8px 28px rgba(20, 18, 16, 0.06);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      background: var(--oatmeal);
-      color: var(--ink-charcoal);
-      font-family: var(--sans);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    .container {
-      width: min(1320px, calc(100% - 40px));
-      margin: 0 auto;
-    }
-
-    /* Dark Gallery Header & Hero */
-    .hub-header {
-      background: radial-gradient(circle at 78% 18%, rgba(200, 155, 84, 0.16) 0%, rgba(20, 18, 16, 0) 44%),
-                  radial-gradient(circle at 12% 85%, rgba(182, 36, 50, 0.14) 0%, rgba(20, 18, 16, 0) 42%),
-                  var(--ink-dark);
-      color: var(--oatmeal);
-      border-bottom: 1px solid var(--line-dark);
-    }
-
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 18px 0;
-      border-bottom: 1px solid var(--line-dark);
-      flex-wrap: wrap;
-    }
-
-    .brand-mark {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-    }
-
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, var(--gold), var(--cherry));
-      display: inline-block;
-      box-shadow: 0 0 0 4px rgba(200, 155, 84, 0.18);
-    }
-
-    .quick-nav {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .nav-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(250, 247, 242, 0.22);
-      background: rgba(255, 255, 255, 0.04);
-      color: #F5EFE6;
-      transition: background 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
-      white-space: nowrap;
-    }
-
-    .nav-pill:hover {
-      background: rgba(250, 247, 242, 0.14);
-      border-color: var(--gold);
-      transform: translateY(-1px);
-    }
-
-    .nav-pill.is-accent {
-      background: var(--gold);
-      border-color: var(--gold);
-      color: var(--ink-dark);
-      font-weight: 700;
-    }
-
-    .nav-pill.is-accent:hover {
-      background: #D8AD67;
-    }
-
-    .nav-pill.is-gh {
-      border-style: dashed;
-      color: #DDD4C7;
-    }
-
-    .hero-body {
-      padding: 58px 0 54px;
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
-      gap: 36px;
-      align-items: end;
-    }
-
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--gold);
-      background: rgba(200, 155, 84, 0.14);
-      border: 1px solid rgba(200, 155, 84, 0.32);
-      padding: 6px 13px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-    }
-
-    .hero-title {
-      font-family: var(--serif);
-      font-size: clamp(32px, 4.4vw, 52px);
-      line-height: 1.15;
-      letter-spacing: -0.01em;
-      margin: 0 0 18px;
-      font-weight: 700;
-      color: #FFFBF5;
-    }
-
-    .hero-sub {
-      margin: 0;
-      max-width: 660px;
-      font-size: 16px;
-      line-height: 1.72;
-      color: #D9CFC2;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 26px;
-    }
-
-    .btn-primary,
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease;
-    }
-
-    .btn-primary {
-      background: var(--oatmeal);
-      color: var(--ink-dark);
-      border: 1px solid var(--oatmeal);
-    }
-
-    .btn-primary:hover {
-      background: #FFFFFF;
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      background: transparent;
-      color: var(--oatmeal);
-      border: 1px solid rgba(250, 247, 242, 0.32);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--gold);
-      background: rgba(200, 155, 84, 0.12);
-    }
-
-    .hero-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .stat-tile {
-      border: 1px solid var(--line-dark);
-      background: rgba(255, 255, 255, 0.04);
-      border-radius: var(--radius-md);
-      padding: 16px 18px;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
-
-    .stat-num {
-      font-family: var(--serif);
-      font-size: 28px;
-      font-weight: 700;
-      color: #FFFBF5;
-      line-height: 1.1;
-    }
-
-    .stat-label {
-      margin-top: 5px;
-      font-size: 12px;
-      color: var(--ink-light-muted);
-    }
-
-    /* Section Commons */
-    .section {
-      padding: 72px 0;
-    }
-
-    .section-dark {
-      background: #121110;
-      color: var(--oatmeal);
-      border-top: 1px solid var(--line-dark);
-      border-bottom: 1px solid var(--line-dark);
-    }
-
-    .section-linen {
-      background: var(--linen);
-      border-top: 1px solid var(--line-warm);
-      border-bottom: 1px solid var(--line-warm);
-    }
-
-    .section-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 34px;
-    }
-
-    .sec-kicker {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      color: var(--cherry);
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .section-dark .sec-kicker {
-      color: var(--gold);
-    }
-
-    .sec-title {
-      font-family: var(--serif);
-      font-size: clamp(26px, 3vw, 36px);
-      margin: 0;
-      line-height: 1.2;
-      color: var(--ink-charcoal);
-    }
-
-    .section-dark .sec-title {
-      color: #FFFBF5;
-    }
-
-    .sec-desc {
-      margin: 8px 0 0;
-      max-width: 660px;
-      font-size: 14.5px;
-      color: var(--ink-muted);
-    }
-
-    .section-dark .sec-desc {
-      color: var(--ink-light-muted);
-    }
-
-    /* 3-Style Storefront Card Grid */
-    .style-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
-    }
-
-    .style-card {
-      background: var(--card-ivory);
-      border: 1px solid var(--line-warm);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow-card);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-    }
-
-    .style-card:hover {
-      transform: translateY(-5px);
-      box-shadow: var(--shadow-soft);
-      border-color: #CBBBA4;
-    }
-
-    .style-media {
-      position: relative;
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      background: #E8E0D4;
-    }
-
-    .style-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.55s ease;
-    }
-
-    .style-card:hover .style-media img {
-      transform: scale(1.045);
-    }
-
-    .style-media.pos-shoes img {
-      object-position: 50% 82%;
-    }
-
-    .style-tag {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: #FFFFFF;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
-
-    .style-tag.tag-cherry { background: rgba(182, 36, 50, 0.92); }
-    .style-tag.tag-navy { background: rgba(30, 49, 72, 0.92); }
-    .style-tag.tag-sage { background: rgba(45, 90, 61, 0.92); }
-
-    .style-body {
-      padding: 22px 22px 24px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .style-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .style-name {
-      font-family: var(--serif);
-      font-size: 22px;
-      font-weight: 700;
-      margin: 0;
-      color: var(--ink-charcoal);
-    }
-
-    .palette-dots {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-
-    .p-dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(28, 25, 23, 0.16);
-      display: inline-block;
-    }
-
-    .style-positioning {
-      font-size: 14px;
-      color: var(--ink-muted);
-      margin: 0 0 14px;
-      line-height: 1.65;
-    }
-
-    .style-points {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 22px;
-      display: grid;
-      gap: 6px;
-      font-size: 12.8px;
-      color: #463F37;
-    }
-
-    .style-points li {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .style-points li::before {
-      content: "";
-      width: 5px;
-      height: 5px;
-      border-radius: 999px;
-      background: #A99882;
-      flex-shrink: 0;
-    }
-
-    .enter-btn {
-      margin-top: auto;
-      display: inline-flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      padding: 12px 18px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 700;
-      background: var(--ink-charcoal);
-      color: var(--oatmeal);
-      transition: background 0.18s ease, transform 0.15s ease;
-    }
-
-    .enter-btn:hover {
-      background: var(--cherry);
-      transform: translateY(-1px);
-    }
-
-    .style-card.card-navy .enter-btn:hover { background: var(--navy); }
-    .style-card.card-sage .enter-btn:hover { background: var(--forest); }
-
-    /* Live 3D Section */
-    .lab-entry-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 700;
-      padding: 10px 18px;
-      border-radius: 999px;
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      background: rgba(200, 155, 84, 0.10);
-      transition: background 0.18s ease, color 0.18s ease;
-    }
-
-    .lab-entry-link:hover {
-      background: var(--gold);
-      color: var(--ink-dark);
-    }
-
-    .widget-shell {
-      border-radius: 18px;
-      padding: 14px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--line-dark);
-    }
-
-    .widget-fallback {
-      padding: 40px 20px;
-      text-align: center;
-      color: var(--ink-light-muted);
-      font-size: 14px;
-    }
-
-    /* Concept Gallery */
-    .concept-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .concept-card {
-      background: var(--card-ivory);
-      border: 1px solid var(--line-warm);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      padding: 0;
-      text-align: left;
-      font-family: inherit;
-      cursor: pointer;
-      box-shadow: 0 4px 16px rgba(20, 18, 16, 0.04);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .concept-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-card);
-      border-color: #BFA98D;
-    }
-
-    .concept-thumb {
-      position: relative;
-      aspect-ratio: 16 / 9;
-      background: #E6DDD0;
-      overflow: hidden;
-    }
-
-    .concept-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.45s ease;
-    }
-
-    .concept-card:hover .concept-thumb img {
-      transform: scale(1.04);
-    }
-
-    .concept-zoom-badge {
-      position: absolute;
-      right: 10px;
-      bottom: 10px;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(20, 18, 16, 0.78);
-      color: #FFFBF5;
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-    }
-
-    .concept-meta {
-      padding: 13px 15px 15px;
-    }
-
-    .concept-index {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--cherry);
-      letter-spacing: 0.05em;
-    }
-
-    .concept-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--ink-charcoal);
-      margin-top: 3px;
-    }
-
-    .concept-note {
-      font-size: 12px;
-      color: var(--ink-muted);
-      margin-top: 3px;
-    }
-
-    /* Rules & Handoff */
-    .rules-handoff-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.7fr);
-      gap: 24px;
-      align-items: stretch;
-    }
-
-    .rules-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .rule-card {
-      background: var(--card-ivory);
-      border: 1px solid var(--line-warm);
-      border-radius: var(--radius-md);
-      padding: 20px 20px 22px;
-    }
-
-    .rule-num {
-      font-family: var(--serif);
-      font-size: 26px;
-      font-weight: 700;
-      color: var(--cherry);
-      line-height: 1;
-      margin-bottom: 10px;
-    }
-
-    .rule-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--ink-charcoal);
-      margin: 0 0 6px;
-    }
-
-    .rule-text {
-      font-size: 13px;
-      color: var(--ink-muted);
-      margin: 0;
-      line-height: 1.65;
-    }
-
-    .handoff-card {
-      background: linear-gradient(160deg, #1E1A16 0%, #141210 100%);
-      color: var(--oatmeal);
-      border: 1px solid #352E26;
-      border-radius: var(--radius-lg);
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .handoff-kicker {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.09em;
-      color: var(--gold);
-    }
-
-    .handoff-title {
-      font-family: var(--serif);
-      font-size: 24px;
-      margin: 6px 0 10px;
-      line-height: 1.25;
-      color: #FFFBF5;
-    }
-
-    .handoff-desc {
-      font-size: 13.5px;
-      color: #D1C7B9;
-      margin: 0;
-      line-height: 1.65;
-    }
-
-    .handoff-steps {
-      margin: 14px 0 0;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 8px;
-      font-size: 12.8px;
-      color: #E8E0D4;
-    }
-
-    .handoff-steps li {
-      padding: 8px 11px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(250, 247, 242, 0.10);
-    }
-
-    .handoff-steps code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12px;
-      color: var(--gold);
-    }
-
-    .handoff-actions {
-      display: grid;
-      gap: 10px;
-    }
-
-    .handoff-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 700;
-      background: var(--gold);
-      color: var(--ink-dark);
-      transition: background 0.18s ease, transform 0.14s ease;
-    }
-
-    .handoff-btn:hover {
-      background: #D8AD67;
-      transform: translateY(-1px);
-    }
-
-    .handoff-btn.is-outline {
-      background: transparent;
-      color: var(--oatmeal);
-      border: 1px solid rgba(250, 247, 242, 0.25);
-    }
-
-    .handoff-btn.is-outline:hover {
-      border-color: var(--gold);
-      background: rgba(200, 155, 84, 0.12);
-    }
-
-    /* Footer */
-    .hub-footer {
-      border-top: 1px solid var(--line-warm);
-      background: #F6F1E9;
-      padding: 26px 0;
-      font-size: 12.5px;
-      color: var(--ink-muted);
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .footer-links a {
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .footer-links a:hover {
-      color: var(--cherry);
-    }
-
-    /* Lightbox Modal */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 900;
-      background: rgba(12, 10, 9, 0.90);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .lightbox.is-open {
-      display: flex;
-    }
-
-    .lightbox-panel {
-      width: min(1160px, 100%);
-      max-height: 92vh;
-      background: #1B1815;
-      border: 1px solid rgba(250, 247, 242, 0.16);
-      border-radius: 18px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
-    }
-
-    .lightbox-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 13px 18px;
-      border-bottom: 1px solid rgba(250, 247, 242, 0.12);
-      color: var(--oatmeal);
-    }
-
-    .lightbox-caption {
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .lightbox-sub {
-      font-size: 12px;
-      color: var(--ink-light-muted);
-      margin-left: 8px;
-      font-weight: 400;
-    }
-
-    .lightbox-close {
-      appearance: none;
-      border: 1px solid rgba(250, 247, 242, 0.24);
-      background: rgba(255, 255, 255, 0.08);
-      color: #FFFFFF;
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
-      font-size: 18px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .lightbox-close:hover {
-      background: var(--cherry);
-      border-color: var(--cherry);
-    }
-
-    .lightbox-stage {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #0F0D0C;
-      padding: 12px;
-      min-height: 280px;
-      overflow: auto;
-    }
-
-    .lightbox-stage img {
-      max-height: 70vh;
-      width: auto;
-      max-width: 100%;
-      border-radius: 8px;
-    }
-
-    .lightbox-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 11px 18px;
-      border-top: 1px solid rgba(250, 247, 242, 0.12);
-      color: var(--ink-light-muted);
-      font-size: 12.5px;
-    }
-
-    .lb-nav-btns {
-      display: flex;
-      gap: 8px;
-    }
-
-    .lb-btn {
-      appearance: none;
-      border: 1px solid rgba(250, 247, 242, 0.24);
-      background: rgba(255, 255, 255, 0.06);
-      color: #FFFBF5;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    .lb-btn:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
-    /* Responsive */
-    @media (max-width: 1080px) {
-      .hero-body {
-        grid-template-columns: 1fr;
-        gap: 28px;
-        padding: 44px 0 42px;
-      }
-      .style-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-      .concept-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-      .rules-handoff-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 720px) {
-      .container {
-        width: calc(100% - 28px);
-      }
-      .top-bar {
-        padding: 14px 0;
-      }
-      .quick-nav {
-        width: 100%;
-        overflow-x: auto;
-        flex-wrap: nowrap;
-        padding-bottom: 4px;
-      }
-      .hero-body {
-        padding: 32px 0 34px;
-      }
-      .hero-stats {
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-      }
-      .section {
-        padding: 48px 0;
-      }
-      .style-grid,
-      .concept-grid,
-      .rules-grid {
-        grid-template-columns: 1fr;
-      }
-      .handoff-card {
-        padding: 20px;
-      }
-      .lightbox-sub {
-        display: none;
-      }
-    }
-  </style>
 </head>
 <body>
-  <!-- Dark Charcoal Gallery Header & Hero -->
-  <header class="hub-header">
-    <div class="container">
-      <nav class="top-bar" aria-label="站点导航">
-        <a class="brand-mark" href="./index.html">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <span>HUANGBU FLYKNIT · 独立站视觉总览</span>
-        </a>
-        <div class="quick-nav">
-          <a class="nav-pill is-accent" href="./vivaia/index.html">VIVAIA 阳光街头</a>
-          <a class="nav-pill" href="./rothys/index.html">Rothy's 摩登杂志</a>
-          <a class="nav-pill" href="./allbirds/index.html">Allbirds 轻量化科技</a>
-          <a class="nav-pill" href="./3d-lab.html">3D 解剖实验室</a>
-          <a class="nav-pill is-gh" href="https://github.com/tgrocp/flyknit-shopify-showcase" target="_blank" rel="noopener noreferrer">GitHub 源码仓 ↗</a>
-        </div>
-      </nav>
-
-      <div class="hero-body">
-        <div>
-          <span class="hero-eyebrow">第一期轻量化交付包 · 零 Blender 建模</span>
-          <h1 class="hero-title">黄埠飞织鞋 · Shopify 独立站高质感交互总览</h1>
-          <p class="hero-sub">
-            这套第一期简洁方案把真实感 Nano Banana 时尚大片与纯前端 TypeScript 四层 3D 爆炸解剖引擎结合在一起，无需复杂建模软件，打开浏览器就能切换配色、拆解鞋底结构、试用购买与购物袋交互，方便设计团队快速评审并直接对接 Shopify 2.0 主题。
-          </p>
-          <div class="hero-actions">
-            <a class="btn-primary" href="#storefronts">查看三套实机风格站</a>
-            <a class="btn-secondary" href="#live-3d">体验 3D 解剖引擎 ↓</a>
-          </div>
-        </div>
-
-        <div class="hero-stats" aria-label="交付资产概览">
-          <div class="stat-tile">
-            <div class="stat-num">3 套</div>
-            <div class="stat-label">完整风格独立站（暖街 / 杂志 / 科技）</div>
-          </div>
-          <div class="stat-tile">
-            <div class="stat-num">41 张</div>
-            <div class="stat-label">压缩优化实拍级图片与透明分层图</div>
-          </div>
-          <div class="stat-tile">
-            <div class="stat-num">4 层</div>
-            <div class="stat-label">可旋转 / 可拆解 / 荷叶泼水 3D 引擎</div>
-          </div>
-          <div class="stat-tile">
-            <div class="stat-num">4 币种</div>
-            <div class="stat-label">AUD / AED / GBP / USD 实时切换</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </header>
+  <div id="sk-header-mount"></div>
 
   <main>
-    <!-- 3-Style Interactive Storefront Grid -->
-    <section class="section" id="storefronts">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="sec-kicker">Storefront Directions</div>
-            <h2 class="sec-title">三套风格方向 · 点击进入实机交互页</h2>
-            <p class="sec-desc">每一套都保留完整的配色联动、尺码表弹窗、可展开购物袋、2x2 视觉实证宫格、4 列穿搭图册以及内嵌 3D 解剖模块，方便团队直观对比不同客群的视觉气场。</p>
+    <!-- Full-Impact Editorial Hero -->
+    <section class="sk-hero">
+      <div class="sk-container sk-hero-grid">
+        <div>
+          <span class="sk-pill-badge">New · Cherry Red &amp; Sunlit Knit Drop</span>
+          <h1 class="sk-h1">Walk 10,000 Steps.<br /><em>Zero Blisters.</em></h1>
+          <p class="sk-lead">
+            Featherweight 3D-knitted footwear engineered directly in our knit atelier. Hydrophobic yarn beads off coffee and sudden rain, a plush 4mm heel pillow cushions every stride, and every pair washes clean on a cold gentle cycle.
+          </p>
+          <div class="sk-hero-cta">
+            <a href="./shop.html" class="sk-btn sk-btn-primary">Shop Best Sellers · <span id="hero-price-btn">AUD 75</span></a>
+            <a href="#anatomy-sec" class="sk-btn sk-btn-outline">Explore 3D Knit Tech &darr;</a>
+          </div>
+          <div class="sk-hero-points">
+            <span>&#10003; 92% True to Size</span>
+            <span>&#10003; Wide-Foot &amp; Bunion Friendly</span>
+            <span>&#10003; 360g Ultralight &amp; Packable</span>
+            <span>&#10003; Cold Machine Washable</span>
           </div>
         </div>
 
-        <div class="style-grid">
-          <!-- Card 1: VIVAIA -->
-          <article class="style-card card-cherry">
-            <div class="style-media pos-shoes">
-              <img src="./assets/lookbook/look_cherry_denim.jpg" alt="VIVAIA 阳光街头樱桃红飞织玛丽珍鞋街拍" loading="eager" />
-              <span class="style-tag tag-cherry">方向 01 · 暖色调街头感</span>
+        <div class="sk-hero-visuals">
+          <a href="./product.html?handle=aria-mary-jane&color=cherry" class="sk-hero-portrait" aria-label="Shop The Aria in Cherry Red">
+            <img src="./assets/lookbook/look_cherry_denim.jpg" alt="Cherry Red 3D-knit Mary Jane flats walking on sunlit cobblestones" loading="eager" />
+            <div class="sk-float-caption">
+              <span>Cherry Red · Aria</span>
+              <span style="color:var(--cherry);">Shop &rarr;</span>
             </div>
-            <div class="style-body">
-              <div class="style-top-row">
-                <h3 class="style-name">VIVAIA 阳光街头</h3>
-                <div class="palette-dots" aria-label="配色方案">
-                  <span class="p-dot" style="background:#FAF7F2;" title="燕麦米 #FAF7F2"></span>
-                  <span class="p-dot" style="background:#B62432;" title="樱桃红 #B62432"></span>
-                  <span class="p-dot" style="background:#2D5A3D;" title="森林绿 #2D5A3D"></span>
-                  <span class="p-dot" style="background:#1C1917;" title="炭黑 #1C1917"></span>
-                </div>
+          </a>
+
+          <div class="sk-hero-stack">
+            <a href="./product.html?handle=aria-mary-jane&color=oat" class="sk-hero-studio" aria-label="Shop The Aria in Oatmeal Cream">
+              <img src="./assets/products/hero_vivaia_oatmeal.jpg" alt="Oatmeal Cream square-toe 3D-knit Mary Jane flats on sandstone plinth" loading="eager" />
+              <div class="sk-float-caption">
+                <span>Sunlit Knit Edition · 4 Colorways</span>
+                <span style="color:var(--forest);">EU 35 - 41</span>
               </div>
-              <p class="style-positioning">以温暖燕麦底色搭配高饱和樱桃红街拍视觉，主打“走一万步不磨脚”的松弛通勤与周末出行氛围，内置中文“设计师标注模式”开关。</p>
-              <ul class="style-points">
-                <li>非对称全幅大片首屏，强化第一眼辨识度</li>
-                <li>色板点击同时切换商品实拍图与 3D 鞋面颜色</li>
-                <li>两双立减 15% 组合加购与滑动购物袋</li>
-              </ul>
-              <a class="enter-btn" href="./vivaia/index.html">
-                <span>进入实机交互页</span>
-                <span aria-hidden="true">→</span>
-              </a>
+            </a>
+
+            <div class="sk-hero-mini-card">
+              <div>
+                <div style="font-size:10.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);">Mix &amp; Match Bundle Offer</div>
+                <div class="sk-mini-title">Any 2 Pairs &middot; Save 15% + Free Express Air</div>
+                <div class="sk-mini-sub">Direct air delivery to AU, UAE, UK, EU &amp; US in 5-9 business days</div>
+              </div>
+              <div class="sk-mini-price" id="hero-bundle-price">AUD 128</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Metrics Bar -->
+    <section class="sk-metrics-bar" aria-label="Key Footwear Metrics">
+      <div class="sk-container sk-metrics-grid">
+        <div class="sk-metric-item">
+          <div class="sk-metric-num">360g</div>
+          <div>
+            <div class="sk-metric-lbl">Featherweight Pair</div>
+            <div class="sk-metric-sub">Half the weight of leather flats</div>
+          </div>
+        </div>
+        <div class="sk-metric-item">
+          <div class="sk-metric-num">4mm</div>
+          <div>
+            <div class="sk-metric-lbl">Cloud Heel Pillow</div>
+            <div class="sk-metric-sub">Zero day-one heel rubbing</div>
+          </div>
+        </div>
+        <div class="sk-metric-item">
+          <div class="sk-metric-num">92%</div>
+          <div>
+            <div class="sk-metric-lbl">True-to-Size Fit</div>
+            <div class="sk-metric-sub">Adaptive bunion-friendly stretch</div>
+          </div>
+        </div>
+        <div class="sk-metric-item">
+          <div class="sk-metric-num">30d</div>
+          <div>
+            <div class="sk-metric-lbl">Blister-Free Trial</div>
+            <div class="sk-metric-sub">Easy size exchange &amp; returns</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Signature Silhouettes -->
+    <section class="sk-section" id="collection">
+      <div class="sk-container">
+        <div class="sk-sec-head">
+          <div>
+            <div class="sk-kicker">Signature 3-Silhouette Rotation</div>
+            <h2 class="sk-h2">Three Icons. Twelve Effortless Colorways.</h2>
+            <p class="sk-lead">We focus exclusively on three perfected 3D-knit shapes so every stitch, insole curve, and outsole bond is obsessive. Preview any shade and quick-add right below.</p>
+          </div>
+          <a href="./shop.html" class="sk-btn sk-btn-outline">View All 12 Colorways &rarr;</a>
+        </div>
+
+        <div class="sk-prod-grid" id="home-silhouettes"></div>
+      </div>
+    </section>
+
+    <!-- Live TypeScript 3D Exploded Anatomy Section -->
+    <section class="sk-section sk-section-linen" id="anatomy-sec">
+      <div class="sk-container">
+        <div class="sk-sec-head">
+          <div>
+            <div class="sk-kicker">Interactive 4-Layer Knit Engineering</div>
+            <h2 class="sk-h2">Drag, Explode &amp; Test Live Water Repellency</h2>
+            <p class="sk-lead">Inspect every layer before it ships. Click any layer to spotlight its craft, drag sideways to orbit in 3D, or toggle the hydrophobic rain-droplet bounce simulator.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="./craft.html" class="sk-btn sk-btn-dark sk-btn-sm">Full Material &amp; Wash Guide</a>
+            <a href="./3d-lab.html" class="sk-btn sk-btn-outline sk-btn-sm">Fullscreen 3D Lab &nearr;</a>
+          </div>
+        </div>
+
+        <div class="sk-3d-frame">
+          <div class="sk-3d-bar">
+            <div style="font-size:13px;font-weight:700;color:var(--muted);">
+              Active 3D Shade: <strong id="home-3d-color-label" style="color:var(--charcoal);">Cherry Red</strong> &middot; Synced with our Aria &amp; Aero lineup
+            </div>
+            <a id="home-3d-shop-link" href="./product.html?handle=aria-mary-jane&color=cherry" class="sk-btn sk-btn-primary sk-btn-sm">Shop This Shade &rarr;</a>
+          </div>
+          <div id="home-3d-mount"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2x2 Real-World Proof Bento -->
+    <section class="sk-section">
+      <div class="sk-container">
+        <div class="sk-sec-head">
+          <div>
+            <div class="sk-kicker">Real-World Durability Proof</div>
+            <h2 class="sk-h2">Built for Spills, Carry-Ons &amp; Cold Wash Cycles</h2>
+            <p class="sk-lead">No delicate suede babysitting. Every SOLA KNIT pair passes 70C heat-bond testing, cold machine wash cycles, and 180-degree packability tests.</p>
+          </div>
+          <a href="./craft.html#wash-care" class="sk-btn sk-btn-outline sk-btn-sm">Read 3-Step Wash Guide &rarr;</a>
+        </div>
+
+        <div class="sk-proof-grid">
+          <article class="sk-proof-card">
+            <img src="./assets/proof/proof_coffee_splash.jpg" alt="Iced coffee splashing and beading off hydrophobic knit upper" loading="lazy" />
+            <div class="sk-proof-overlay">
+              <div class="sk-proof-tag">01 · Hydrophobic Yarn Shield</div>
+              <h3 class="sk-proof-title">Spills Bead &amp; Roll Right Off</h3>
+              <p class="sk-proof-desc">Morning latte splashes and sudden sidewalk drizzle slide away without soaking your socks.</p>
             </div>
           </article>
 
-          <!-- Card 2: Rothy's -->
-          <article class="style-card card-navy">
-            <div class="style-media">
-              <img src="./assets/products/hero_rothys_navy.jpg" alt="Rothy's 摩登杂志深海军蓝方头飞织单鞋" loading="eager" />
-              <span class="style-tag tag-navy">方向 02 · 极简杂志感</span>
-            </div>
-            <div class="style-body">
-              <div class="style-top-row">
-                <h3 class="style-name">Rothy's 摩登杂志</h3>
-                <div class="palette-dots" aria-label="配色方案">
-                  <span class="p-dot" style="background:#FFFFFF;" title="纯白 #FFFFFF"></span>
-                  <span class="p-dot" style="background:#1E3148;" title="海军蓝 #1E3148"></span>
-                  <span class="p-dot" style="background:#5A1F2B;" title="酒红 #5A1F2B"></span>
-                  <span class="p-dot" style="background:#2B2D30;" title="曜炭 #2B2D30"></span>
-                </div>
-              </div>
-              <p class="style-positioning">大片留白、衬线大标题与清晰网格构成都市摩登画册气质，突出环保再生纱线质感、可机洗耐用性以及职场全天候利落穿搭。</p>
-              <ul class="style-points">
-                <li>安静克制的画册式排版，降低廉价促销感</li>
-                <li>放大展示飞织肌理微距与鞋型线条细节</li>
-                <li>适配都市白领、商务差旅与轻奢日用场景</li>
-              </ul>
-              <a class="enter-btn" href="./rothys/index.html">
-                <span>进入实机交互页</span>
-                <span aria-hidden="true">→</span>
-              </a>
+          <article class="sk-proof-card">
+            <img src="./assets/proof/proof_fold_tote.jpg" alt="Flexible knit flat folded 180 degrees inside a caramel leather tote" loading="lazy" />
+            <div class="sk-proof-overlay">
+              <div class="sk-proof-tag">02 · 180° Packable Flex Sole</div>
+              <h3 class="sk-proof-title">Folds Flat Into Any Tote</h3>
+              <p class="sk-proof-desc">Zero rigid shank means zero creasing. Slip them into your carry-on and rebound instantly.</p>
             </div>
           </article>
 
-          <!-- Card 3: Allbirds -->
-          <article class="style-card card-sage">
-            <div class="style-media">
-              <img src="./assets/products/hero_allbirds_sage.jpg" alt="Allbirds 轻量化科技鼠尾草绿防泼水飞织鞋与鞋垫" loading="eager" />
-              <span class="style-tag tag-sage">方向 03 · 轻量化科技感</span>
+          <article class="sk-proof-card">
+            <img src="./assets/proof/proof_machine_wash.jpg" alt="Fly-knit flats inside honeycomb mesh laundry bag ready for cold machine wash" loading="lazy" />
+            <div class="sk-proof-overlay">
+              <div class="sk-proof-tag">03 · Cold Gentle Machine Wash</div>
+              <h3 class="sk-proof-title">Wash Fresh, Air-Dry Overnight</h3>
+              <p class="sk-proof-desc">Pop out the arch insole, place in a mesh laundry bag on cold gentle cycle, and wear fresh tomorrow.</p>
             </div>
-            <div class="style-body">
-              <div class="style-top-row">
-                <h3 class="style-name">Allbirds 轻量化科技</h3>
-                <div class="palette-dots" aria-label="配色方案">
-                  <span class="p-dot" style="background:#F3F5F4;" title="雾白 #F3F5F4"></span>
-                  <span class="p-dot" style="background:#6E8577;" title="鼠尾草绿 #6E8577"></span>
-                  <span class="p-dot" style="background:#586F85;" title="岩蓝 #586F85"></span>
-                  <span class="p-dot" style="background:#212A2F;" title="深岩灰 #212A2F"></span>
-                </div>
-              </div>
-              <p class="style-positioning">用浅灰绿实验风与直观材质对比呈现透气、防泼水与回弹缓震性能，让海外买家一眼看懂“轻量飞织”到底好穿在哪里。</p>
-              <ul class="style-points">
-                <li>荷叶效应水珠微距与分层解剖视觉互为印证</li>
-                <li>清爽参数卡片表达重量、透气与折弯性能</li>
-                <li>适合注重功能、舒适与户外轻旅行的人群</li>
-              </ul>
-              <a class="enter-btn" href="./allbirds/index.html">
-                <span>进入实机交互页</span>
-                <span aria-hidden="true">→</span>
-              </a>
+          </article>
+
+          <article class="sk-proof-card">
+            <img src="./assets/proof/proof_heel_pillow.jpg" alt="Close-up pressing plush 4mm integrated foam heel pillow" loading="lazy" />
+            <div class="sk-proof-overlay">
+              <div class="sk-proof-tag">04 · 4mm Cloud Heel Pillow</div>
+              <h3 class="sk-proof-title">Leave Band-Aids at Home</h3>
+              <p class="sk-proof-desc">Built-in rebounding foam cushion hugs the Achilles gently so day-one walks feel broken in.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Embedded Live TypeScript 3D Exploded Anatomy Preview -->
-    <section class="section section-dark" id="live-3d">
-      <div class="container">
-        <div class="section-head">
+    <!-- 4-Column Shoppable Street Lookbook -->
+    <section class="sk-section sk-section-ivory">
+      <div class="sk-container">
+        <div class="sk-sec-head">
           <div>
-            <div class="sec-kicker">Interactive TypeScript 3D Engine</div>
-            <h2 class="sec-title">实时内嵌 · 四层飞织鞋 3D 爆炸解剖引擎</h2>
-            <p class="sec-desc">直接用 4 张透明分层 PNG 与 TypeScript 物理/透视计算实时驱动。拖动可 360° 微偏转观察，拉动滑块拆解鞋面、后跟枕、足弓垫与软底，点击“荷叶泼水”预览防泼水粒子效果。内嵌紧凑模式不拦截页面滚动。</p>
+            <div class="sk-kicker">4 Ways to Style SOLA KNIT</div>
+            <h2 class="sk-h2">From Cobblestone Coffee Runs to Boarding Gates</h2>
+            <p class="sk-lead">Lead with a statement Cherry Red pop or build a capsule wardrobe with Oatmeal, Midnight Navy, and Soft Sage.</p>
           </div>
-          <a class="lab-entry-link" href="./3d-lab.html">打开全屏 3D 解剖实验室 ↗</a>
         </div>
 
-        <div class="widget-shell">
-          <div id="hub-3d-mount">
-            <div class="widget-fallback">正在加载 3D 解剖组件…</div>
-          </div>
-        </div>
+        <div class="sk-look-grid" id="home-lookbook"></div>
       </div>
     </section>
 
-    <!-- Nano Banana Visual Proposal Gallery -->
-    <section class="section section-linen" id="concepts">
-      <div class="container">
-        <div class="section-head">
+    <!-- Verified Reviews -->
+    <section class="sk-section" id="reviews">
+      <div class="sk-container">
+        <div class="sk-sec-head">
           <div>
-            <div class="sec-kicker">Nano Banana Visual Proposals</div>
-            <h2 class="sec-title">6 张高保真视觉提案稿 · 点击查看大图</h2>
-            <p class="sec-desc">以下是设计评审前生成的整版视觉提案，涵盖三套桌面端方向、三屏手机端布局、四大功能实证拼版与四列穿搭图册。点击任意卡片即可在灯箱中无损查看细节，支持键盘左右方向键与 Esc 关闭。</p>
+            <div class="sk-kicker">4.9 / 5.0 Across 3,350+ Verified Pairs</div>
+            <h2 class="sk-h2">Tested on Real Commutes &amp; Wide Feet</h2>
+          </div>
+          <div class="sk-filter-pills" id="home-review-filters">
+            <button type="button" class="sk-pill-tab is-active" data-rev-filter="all">All Reviews</button>
+            <button type="button" class="sk-pill-tab" data-rev-filter="wide">Wide Feet &amp; Bunions</button>
+            <button type="button" class="sk-pill-tab" data-rev-filter="travel">Airport &amp; Travel</button>
+            <button type="button" class="sk-pill-tab" data-rev-filter="wash">Machine Wash</button>
           </div>
         </div>
 
-        <div class="concept-grid" id="concept-grid">
-          <button type="button" class="concept-card" data-index="0" aria-label="放大查看提案稿 01 VIVAIA 阳光街头视觉版">
-            <div class="concept-thumb">
-              <img src="./assets/concepts/concept_01_vivaia_street.jpg" alt="视觉提案 01：VIVAIA 阳光街头风格整版稿" loading="lazy" />
-              <span class="concept-zoom-badge">点击放大</span>
-            </div>
-            <div class="concept-meta">
-              <div class="concept-index">CONCEPT 01</div>
-              <div class="concept-title">VIVAIA 阳光街头主视觉</div>
-              <div class="concept-note">燕麦暖底 + 樱桃红街拍视觉锚点与轻盈卡片节奏</div>
-            </div>
-          </button>
-
-          <button type="button" class="concept-card" data-index="1" aria-label="放大查看提案稿 02 Rothy's 摩登杂志详情页">
-            <div class="concept-thumb">
-              <img src="./assets/concepts/concept_02_rothys_pdp.jpg" alt="视觉提案 02：Rothy's 摩登杂志商品详情页" loading="lazy" />
-              <span class="concept-zoom-badge">点击放大</span>
-            </div>
-            <div class="concept-meta">
-              <div class="concept-index">CONCEPT 02</div>
-              <div class="concept-title">Rothy's 摩登杂志商品页</div>
-              <div class="concept-note">留白画册感排版，强化织面纹理与专业信任感</div>
-            </div>
-          </button>
-
-          <button type="button" class="concept-card" data-index="2" aria-label="放大查看提案稿 03 Allbirds 轻量化 3D 解剖">
-            <div class="concept-thumb">
-              <img src="./assets/concepts/concept_03_allbirds_3d.jpg" alt="视觉提案 03：Allbirds 轻量化 3D 解剖结构展示" loading="lazy" />
-              <span class="concept-zoom-badge">点击放大</span>
-            </div>
-            <div class="concept-meta">
-              <div class="concept-index">CONCEPT 03</div>
-              <div class="concept-title">Allbirds 轻量化 3D 解剖</div>
-              <div class="concept-note">科技清爽配色与鞋身四层材料拆解说明</div>
-            </div>
-          </button>
-
-          <button type="button" class="concept-card" data-index="3" aria-label="放大查看提案稿 04 手机端三屏交互流">
-            <div class="concept-thumb">
-              <img src="./assets/concepts/concept_04_mobile_3screen.jpg" alt="视觉提案 04：手机端三屏核心浏览与下单流" loading="lazy" />
-              <span class="concept-zoom-badge">点击放大</span>
-            </div>
-            <div class="concept-meta">
-              <div class="concept-index">CONCEPT 04</div>
-              <div class="concept-title">手机端三屏浏览与加购</div>
-              <div class="concept-note">围绕 390px 窄屏设计的底部吸底购买条与尺码选择</div>
-            </div>
-          </button>
-
-          <button type="button" class="concept-card" data-index="4" aria-label="放大查看提案稿 05 四大实证卖点拼版">
-            <div class="concept-thumb">
-              <img src="./assets/concepts/concept_05_proof_moodboard.jpg" alt="视觉提案 05：防泼水、可折叠、可机洗与后跟枕实证拼版" loading="lazy" />
-              <span class="concept-zoom-badge">点击放大</span>
-            </div>
-            <div class="concept-meta">
-              <div class="concept-index">CONCEPT 05</div>
-              <div class="concept-title">四大功能实证拼版图</div>
-              <div class="concept-note">咖啡泼溅、折叠进包、整双机洗与后跟缓冲枕</div>
-            </div>
-          </button>
-
-          <button type="button" class="concept-card" data-index="5" aria-label="放大查看提案稿 06 四列穿搭图册">
-            <div class="concept-thumb">
-              <img src="./assets/concepts/concept_06_lookbook_4col.jpg" alt="视觉提案 06：四列不同场合穿搭图册" loading="lazy" />
-              <span class="concept-zoom-badge">点击放大</span>
-            </div>
-            <div class="concept-meta">
-              <div class="concept-index">CONCEPT 06</div>
-              <div class="concept-title">四列可加购穿搭图册</div>
-              <div class="concept-note">牛仔、亚麻、缎面裙与旅行针织裤四组实穿示范</div>
-            </div>
-          </button>
-        </div>
+        <div class="sk-review-grid" id="home-reviews-grid"></div>
       </div>
     </section>
 
-    <!-- Anti-Monotony Design Rules & Shopify 2.0 Theme Handoff -->
-    <section class="section" id="handoff">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="sec-kicker">Design Discipline &amp; Theme Handoff</div>
-            <h2 class="sec-title">拒绝模板感 · 四条视觉升级原则与主题对接</h2>
-          </div>
+    <!-- Final Direct-Atelier Guarantee CTA -->
+    <section class="sk-section sk-section-linen" style="padding:52px 0;">
+      <div class="sk-container" style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
+        <div style="max-width:640px;">
+          <div class="sk-kicker">Unsure About Size or Wide-Foot Fit?</div>
+          <h2 class="sk-h2" style="margin-bottom:8px;">Find Your Exact Size in 10 Seconds</h2>
+          <p class="sk-lead">Use our interactive centimeter &amp; width recommender or reach our atelier fit specialists — backed by free size exchanges within 30 days.</p>
         </div>
-
-        <div class="rules-handoff-grid">
-          <div class="rules-grid">
-            <article class="rule-card">
-              <div class="rule-num">01</div>
-              <h3 class="rule-title">用节奏打破千篇一律的白底格子</h3>
-              <p class="rule-text">深炭色画廊区、暖燕麦内容区与亚麻色画册区交替出现，配合非对称双图首屏与 2x2 实证格，避免整页像传统表格一样单调。</p>
-            </article>
-
-            <article class="rule-card">
-              <div class="rule-num">02</div>
-              <h3 class="rule-title">一秒看懂的实物实证替代空泛形容词</h3>
-              <p class="rule-text">不堆砌“透气舒适”等口号，而是直接放咖啡泼水、整双对折装包、洗衣机水洗和后跟加厚枕微距照片，让材质可信度一眼落地。</p>
-            </article>
-
-            <article class="rule-card">
-              <div class="rule-num">03</div>
-              <h3 class="rule-title">色板与 3D 结构双向联动</h3>
-              <p class="rule-text">买家点选任一颜色圆点，页面主图、当前加购颜色与内嵌 3D 爆炸鞋面同时切换；反之在 3D 区换色也会同步回主购买区。</p>
-            </article>
-
-            <article class="rule-card">
-              <div class="rule-num">04</div>
-              <h3 class="rule-title">零外部依赖字体与轻量 Progressive 图片</h3>
-              <p class="rule-text">全站不强依赖境外字体服务，使用优雅的系统衬线与黑体组合，所有图片经渐进式压缩与透明通道裁切，国内外网络均能秒开。</p>
-            </article>
-          </div>
-
-          <aside class="handoff-card" aria-label="Shopify 2.0 主题交付说明">
-            <div>
-              <div class="handoff-kicker">SHOPIFY 2.0 THEME HANDOFF</div>
-              <h3 class="handoff-title">可直接对接的模块化主题源码</h3>
-              <p class="handoff-desc">仓库内的 <code>shopify-theme/</code> 目录已按 Shopify Online Store 2.0 规范整理了分区模板、样式与 3D 解剖组件代码，设计团队评审定稿后即可进入后台配置阶段。</p>
-              <ul class="handoff-steps">
-                <li>1. 进入 GitHub 仓库下载 <code>shopify-theme/</code> 源码目录</li>
-                <li>2. 本地打包或使用仓库内构建输出 <code>dist/</code> 主题压缩包</li>
-                <li>3. 在 Shopify 后台「Online Store → Themes」上传并替换品牌文案与价格</li>
-              </ul>
-            </div>
-
-            <div class="handoff-actions">
-              <a class="handoff-btn" href="https://github.com/tgrocp/flyknit-shopify-showcase/tree/main/shopify-theme" target="_blank" rel="noopener noreferrer">打开 shopify-theme 源码目录 ↗</a>
-              <a class="handoff-btn is-outline" href="./3d-lab.html">全屏体验 3D 解剖实验室</a>
-            </div>
-          </aside>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="./fit-guide.html" class="sk-btn sk-btn-dark">Open Size Recommender</a>
+          <a href="./shop.html" class="sk-btn sk-btn-primary">Build Your 2-Pair Bundle</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="hub-footer">
-    <div class="container footer-inner">
-      <div>黄埠飞织鞋 · 第一期独立站视觉与 3D 交互演示总览（价格统一显示为 AUD / AED / GBP / USD）</div>
-      <div class="footer-links">
-        <a href="./vivaia/index.html">VIVAIA</a>
-        <a href="./rothys/index.html">Rothy's</a>
-        <a href="./allbirds/index.html">Allbirds</a>
-        <a href="./3d-lab.html">3D 实验室</a>
-        <a href="https://github.com/tgrocp/flyknit-shopify-showcase" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
-    </div>
-  </footer>
+  <div id="sk-footer-mount"></div>
 
-  <!-- Full-size Lightbox Modal -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" aria-hidden="true">
-    <div class="lightbox-panel">
-      <div class="lightbox-head">
-        <div>
-          <span class="lightbox-caption" id="lb-title">提案大图</span>
-          <span class="lightbox-sub" id="lb-sub"></span>
-        </div>
-        <button type="button" class="lightbox-close" id="lb-close" aria-label="关闭大图预览">×</button>
-      </div>
-      <div class="lightbox-stage">
-        <img id="lb-img" src="./assets/concepts/concept_01_vivaia_street.jpg" alt="" />
-      </div>
-      <div class="lightbox-foot">
-        <span id="lb-counter">1 / 6</span>
-        <div class="lb-nav-btns">
-          <button type="button" class="lb-btn" id="lb-prev">← 上一张</button>
-          <button type="button" class="lb-btn" id="lb-next">下一张 →</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
+  <script src="./js/sola-catalog.js"></script>
+  <script src="./js/sola-store.js"></script>
   <script src="./js/flyknit-3d-widget.js"></script>
   <script>
     (function () {
       'use strict';
+      window.SolaStore.initPage({ activeNav: 'home' });
 
-      // Mount live compact 3D widget on Hub
-      var mountEl = document.getElementById('hub-3d-mount');
-      if (mountEl && typeof window.mountFlyKnit3D === 'function') {
-        mountEl.innerHTML = '';
-        window.mountFlyKnit3D(mountEl, {
-          assetBaseUrl: './assets/3d/',
-          theme: 'dark',
-          compact: true,
-          initialColor: 'sage',
-          initialExplode: 0.85,
-          locale: 'zh'
-        });
+      var cardSelectedColor = {};
+      for (var p = 0; p < window.SOLA_PRODUCTS.length; p++) {
+        cardSelectedColor[window.SOLA_PRODUCTS[p].handle] = window.SOLA_PRODUCTS[p].defaultColor;
       }
 
-      // Nano Banana concept lightbox gallery
-      var concepts = [
+      var activeRevFilter = 'all';
+
+      function renderHeroPrices() {
+        var aria = window.getSolaProduct('aria-mary-jane');
+        var unit = window.SolaStore.getUnitPrice(aria);
+        var bundle = Math.round(unit * 2 * 0.85);
+        var b1 = document.getElementById('hero-price-btn');
+        var b2 = document.getElementById('hero-bundle-price');
+        if (b1) b1.textContent = window.SolaStore.formatMoney(unit);
+        if (b2) b2.textContent = window.SolaStore.formatMoney(bundle);
+      }
+
+      function renderSilhouettes() {
+        var grid = document.getElementById('home-silhouettes');
+        if (!grid) return;
+        var html = '';
+        for (var i = 0; i < window.SOLA_PRODUCTS.length; i++) {
+          var prod = window.SOLA_PRODUCTS[i];
+          var curColorId = cardSelectedColor[prod.handle] || prod.defaultColor;
+          var col = window.getSolaColor(prod, curColorId);
+          var swatches = '';
+          for (var c = 0; c < prod.colors.length; c++) {
+            var sw = prod.colors[c];
+            swatches +=
+              '<button type="button" class="sk-swatch-dot' + (sw.id === col.id ? ' is-active' : '') + '" ' +
+              'data-card-handle="' + prod.handle + '" data-card-color="' + sw.id + '" title="' + sw.name + '" aria-label="' + sw.name + '">' +
+                '<span style="background:' + sw.hex + ';"></span>' +
+              '</button>';
+          }
+          var sizeOpts = '';
+          for (var s = 0; s < window.SOLA_SIZES.length; s++) {
+            var sz = window.SOLA_SIZES[s];
+            sizeOpts += '<option value="' + sz.eu + '"' + (sz.eu === 'EU 38' ? ' selected' : '') + '>' + sz.eu + ' (' + sz.us + ')</option>';
+          }
+
+          html +=
+            '<article class="sk-prod-card">' +
+              '<a href="./product.html?handle=' + prod.handle + '&color=' + col.id + '" class="sk-prod-media">' +
+                '<img src="' + col.mainImg + '" alt="' + prod.title + ' in ' + col.name + '" loading="lazy" />' +
+                '<span class="sk-prod-tag">' + prod.badge + '</span>' +
+              '</a>' +
+              '<div class="sk-prod-body">' +
+                '<div class="sk-prod-top">' +
+                  '<div>' +
+                    '<h3 class="sk-prod-title"><a href="./product.html?handle=' + prod.handle + '&color=' + col.id + '">' + prod.title + '</a></h3>' +
+                    '<p class="sk-prod-sub">' + prod.subtitle + '</p>' +
+                  '</div>' +
+                  '<div class="sk-price-block">' +
+                    '<span class="sk-price-now">' + window.SolaStore.formatMoney(window.SolaStore.getUnitPrice(prod)) + '</span>' +
+                    '<span class="sk-price-was">' + window.SolaStore.formatMoney(window.SolaStore.getComparePrice(prod)) + '</span>' +
+                  '</div>' +
+                '</div>' +
+                '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+                  '<div class="sk-swatch-list">' + swatches + '</div>' +
+                  '<span class="sk-swatch-name">' + col.name + '</span>' +
+                '</div>' +
+                '<div class="sk-quick-row">' +
+                  '<select class="sk-quick-size" id="home-size-' + prod.handle + '" aria-label="Select size">' + sizeOpts + '</select>' +
+                  '<button type="button" class="sk-btn sk-btn-dark sk-btn-sm sk-quick-add" data-quick-add="' + prod.handle + '">Quick Add</button>' +
+                '</div>' +
+              '</div>' +
+            '</article>';
+        }
+        grid.innerHTML = html;
+
+        var swBtns = grid.querySelectorAll('[data-card-handle]');
+        for (var j = 0; j < swBtns.length; j++) {
+          swBtns[j].addEventListener('click', function () {
+            cardSelectedColor[this.getAttribute('data-card-handle')] = this.getAttribute('data-card-color');
+            renderSilhouettes();
+          });
+        }
+        var addBtns = grid.querySelectorAll('[data-quick-add]');
+        for (var k = 0; k < addBtns.length; k++) {
+          addBtns[k].addEventListener('click', function () {
+            var h = this.getAttribute('data-quick-add');
+            var szSel = document.getElementById('home-size-' + h);
+            window.SolaStore.addItem({
+              handle: h,
+              colorId: cardSelectedColor[h],
+              sizeEu: szSel ? szSel.value : 'EU 38',
+              width: 'Medium',
+              qty: 1
+            }, true);
+          });
+        }
+      }
+
+      var lookItems = [
         {
-          src: './assets/concepts/concept_01_vivaia_street.jpg',
-          title: 'CONCEPT 01 · VIVAIA 阳光街头主视觉',
-          sub: '燕麦暖底与樱桃红街拍锚点'
+          img: './assets/lookbook/look_cherry_denim.jpg',
+          title: 'Cherry Red + Cropped Denim',
+          sub: 'The Aria Mary Jane · Effortless Weekend Pop',
+          handle: 'aria-mary-jane',
+          colorId: 'cherry'
         },
         {
-          src: './assets/concepts/concept_02_rothys_pdp.jpg',
-          title: "CONCEPT 02 · Rothy's 摩登杂志商品页",
-          sub: '留白画册感与织面纹理'
+          img: './assets/lookbook/look_oat_linen.jpg',
+          title: 'Oatmeal Cream + Ivory Linen',
+          sub: 'The Aria Mary Jane · Sunlit Resort Minimal',
+          handle: 'aria-mary-jane',
+          colorId: 'oat'
         },
         {
-          src: './assets/concepts/concept_03_allbirds_3d.jpg',
-          title: 'CONCEPT 03 · Allbirds 轻量化 3D 解剖',
-          sub: '科技感四层鞋体结构拆解'
+          img: './assets/lookbook/look_navy_satin.jpg',
+          title: 'Midnight Navy + Champagne Satin',
+          sub: 'The Margot Pointed Flat · Desk to Dinner',
+          handle: 'margot-pointed-flat',
+          colorId: 'navy'
         },
         {
-          src: './assets/concepts/concept_04_mobile_3screen.jpg',
-          title: 'CONCEPT 04 · 手机端三屏浏览与加购',
-          sub: '390px 窄屏与吸底购买栏'
-        },
-        {
-          src: './assets/concepts/concept_05_proof_moodboard.jpg',
-          title: 'CONCEPT 05 · 四大功能实证拼版图',
-          sub: '防泼水 / 可折叠 / 可机洗 / 后跟枕'
-        },
-        {
-          src: './assets/concepts/concept_06_lookbook_4col.jpg',
-          title: 'CONCEPT 06 · 四列可加购穿搭图册',
-          sub: '牛仔 / 亚麻 / 缎面裙 / 旅行穿搭'
+          img: './assets/lookbook/look_sage_travel.jpg',
+          title: 'Soft Sage + Carry-On Miles',
+          sub: 'The Aero 360g Slip-On · Terminal Ready',
+          handle: 'aero-travel-slipon',
+          colorId: 'sage'
         }
       ];
 
-      var lightbox = document.getElementById('lightbox');
-      var lbImg = document.getElementById('lb-img');
-      var lbTitle = document.getElementById('lb-title');
-      var lbSub = document.getElementById('lb-sub');
-      var lbCounter = document.getElementById('lb-counter');
-      var lbClose = document.getElementById('lb-close');
-      var lbPrev = document.getElementById('lb-prev');
-      var lbNext = document.getElementById('lb-next');
-      var currentIdx = 0;
-
-      function renderSlide(idx) {
-        currentIdx = (idx + concepts.length) % concepts.length;
-        var item = concepts[currentIdx];
-        lbImg.src = item.src;
-        lbImg.alt = item.title;
-        lbTitle.textContent = item.title;
-        lbSub.textContent = item.sub;
-        lbCounter.textContent = (currentIdx + 1) + ' / ' + concepts.length;
-      }
-
-      function openLightbox(idx) {
-        renderSlide(idx);
-        lightbox.classList.add('is-open');
-        lightbox.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-      }
-
-      function closeLightbox() {
-        lightbox.classList.remove('is-open');
-        lightbox.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-      }
-
-      var cards = document.querySelectorAll('.concept-card');
-      for (var i = 0; i < cards.length; i++) {
-        (function (card) {
-          card.addEventListener('click', function () {
-            var idx = parseInt(card.getAttribute('data-index'), 10) || 0;
-            openLightbox(idx);
-          });
-        })(cards[i]);
-      }
-
-      lbClose.addEventListener('click', closeLightbox);
-      lbPrev.addEventListener('click', function () { renderSlide(currentIdx - 1); });
-      lbNext.addEventListener('click', function () { renderSlide(currentIdx + 1); });
-      lightbox.addEventListener('click', function (ev) {
-        if (ev.target === lightbox) {
-          closeLightbox();
+      function renderLookbook() {
+        var grid = document.getElementById('home-lookbook');
+        if (!grid) return;
+        var html = '';
+        for (var i = 0; i < lookItems.length; i++) {
+          var lk = lookItems[i];
+          var prod = window.getSolaProduct(lk.handle);
+          html +=
+            '<article class="sk-look-card">' +
+              '<a href="./product.html?handle=' + lk.handle + '&color=' + lk.colorId + '" class="sk-look-media">' +
+                '<img src="' + lk.img + '" alt="' + lk.title + '" loading="lazy" />' +
+              '</a>' +
+              '<div class="sk-look-body">' +
+                '<h3 class="sk-look-title">' + lk.title + '</h3>' +
+                '<p class="sk-look-sub">' + lk.sub + '</p>' +
+                '<button type="button" class="sk-btn sk-btn-outline sk-btn-sm sk-btn-full" style="margin-top:auto;" data-look-add="' + i + '">Add Look · ' + window.SolaStore.formatMoney(window.SolaStore.getUnitPrice(prod)) + '</button>' +
+              '</div>' +
+            '</article>';
         }
-      });
-      window.addEventListener('keydown', function (ev) {
-        if (!lightbox.classList.contains('is-open')) return;
-        if (ev.key === 'Escape') closeLightbox();
-        if (ev.key === 'ArrowLeft') renderSlide(currentIdx - 1);
-        if (ev.key === 'ArrowRight') renderSlide(currentIdx + 1);
-      });
+        grid.innerHTML = html;
+        var btns = grid.querySelectorAll('[data-look-add]');
+        for (var b = 0; b < btns.length; b++) {
+          btns[b].addEventListener('click', function () {
+            var item = lookItems[Number(this.getAttribute('data-look-add'))];
+            window.SolaStore.addItem({
+              handle: item.handle,
+              colorId: item.colorId,
+              sizeEu: 'EU 38',
+              width: 'Medium',
+              qty: 1
+            }, true);
+          });
+        }
+      }
+
+      function renderReviews() {
+        var grid = document.getElementById('home-reviews-grid');
+        if (!grid) return;
+        var html = '';
+        for (var i = 0; i < window.SOLA_REVIEWS.length; i++) {
+          var rv = window.SOLA_REVIEWS[i];
+          if (activeRevFilter !== 'all' && rv.tag !== activeRevFilter) continue;
+          html +=
+            '<article class="sk-review-card">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+                '<span class="sk-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>' +
+                '<span class="sk-pill-badge is-forest" style="font-size:10.5px;padding:3px 9px;">' + rv.tagLabel + '</span>' +
+              '</div>' +
+              '<h3 class="sk-review-title">' + rv.title + '</h3>' +
+              '<p class="sk-review-body">' + rv.body + '</p>' +
+              '<div class="sk-review-meta">' +
+                '<strong>' + rv.author + '</strong>' +
+                '<span>' + rv.verified + '</span>' +
+              '</div>' +
+            '</article>';
+        }
+        grid.innerHTML = html;
+      }
+
+      var revTabs = document.querySelectorAll('[data-rev-filter]');
+      for (var t = 0; t < revTabs.length; t++) {
+        revTabs[t].addEventListener('click', function () {
+          activeRevFilter = this.getAttribute('data-rev-filter');
+          for (var j = 0; j < revTabs.length; j++) {
+            revTabs[j].classList.toggle('is-active', revTabs[j] === this);
+          }
+          renderReviews();
+        });
+      }
+
+      var colorMapMeta = {
+        cherry: { label: 'Cherry Red', href: './product.html?handle=aria-mary-jane&color=cherry' },
+        oat: { label: 'Oatmeal Cream', href: './product.html?handle=aria-mary-jane&color=oat' },
+        navy: { label: 'Midnight Navy', href: './product.html?handle=margot-pointed-flat&color=navy' },
+        sage: { label: 'Soft Sage', href: './product.html?handle=aero-travel-slipon&color=sage' }
+      };
+
+      var mountEl = document.getElementById('home-3d-mount');
+      if (mountEl && typeof window.mountFlyKnit3D === 'function') {
+        window.mountFlyKnit3D(mountEl, {
+          assetBaseUrl: './assets/3d/',
+          theme: 'warm',
+          compact: true,
+          initialColor: 'cherry',
+          initialExplode: 0.85,
+          initialSplash: false,
+          locale: 'en',
+          onColorChange: function (cwId) {
+            var meta = colorMapMeta[cwId] || colorMapMeta.cherry;
+            var lbl = document.getElementById('home-3d-color-label');
+            var lnk = document.getElementById('home-3d-shop-link');
+            if (lbl) lbl.textContent = meta.label;
+            if (lnk) lnk.setAttribute('href', meta.href);
+          }
+        });
+      }
+
+      function renderAllDynamic() {
+        renderHeroPrices();
+        renderSilhouettes();
+        renderLookbook();
+        renderReviews();
+      }
+
+      window.SolaStore.subscribe(renderAllDynamic);
+      renderAllDynamic();
     })();
   </script>
 </body>

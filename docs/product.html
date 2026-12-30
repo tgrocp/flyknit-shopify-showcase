@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Detail — SOLA KNIT</title>
+  <link rel="stylesheet" href="./css/sola-site.css" />
+  <link rel="stylesheet" href="./css/flyknit-3d-widget.css" />
+</head>
+<body class="has-mobile-sticky">
+  <div id="sk-header-mount"></div>
+
+  <main>
+    <div class="sk-container">
+      <!-- Breadcrumb & Silhouette Switcher -->
+      <div class="sk-breadcrumb">
+        <div>
+          <a href="./index.html">Home</a> / <a href="./shop.html">Shop All</a> / <strong id="pdp-crumb-title" style="color:var(--charcoal);">Aria Mary Jane</strong>
+        </div>
+        <div class="sk-filter-pills" id="pdp-sil-switch">
+          <a href="./product.html?handle=aria-mary-jane" class="sk-pill-tab" data-pdp-handle="aria-mary-jane">Aria Mary Jane</a>
+          <a href="./product.html?handle=margot-pointed-flat" class="sk-pill-tab" data-pdp-handle="margot-pointed-flat">Margot Pointed Flat</a>
+          <a href="./product.html?handle=aero-travel-slipon" class="sk-pill-tab" data-pdp-handle="aero-travel-slipon">Aero 360g Slip-On</a>
+        </div>
+      </div>
+
+      <!-- Main Buy Box & Gallery -->
+      <section class="sk-pdp-grid">
+        <div>
+          <div class="sk-gallery-main" id="pdp-main-wrap">
+            <img id="pdp-main-img" src="./assets/products/v_burgundy_pair.jpg" alt="SOLA KNIT product image" />
+            <span class="sk-prod-tag" id="pdp-img-badge">Best Seller · Bunion-Friendly</span>
+          </div>
+          <div class="sk-thumb-row" id="pdp-thumbs"></div>
+        </div>
+
+        <div class="sk-buybox">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+              <span style="font-size:13px;font-weight:700;"><span class="sk-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span id="pdp-rating-txt">4.9 (1,284 reviews)</span></span>
+              <span class="sk-pill-badge is-forest" style="font-size:11px;">In Stock · Air Dispatch 24-48h</span>
+            </div>
+            <h1 id="pdp-title" style="font-family:var(--serif);font-size:clamp(26px,2.8vw,34px);line-height:1.15;margin:0 0 6px;">The Aria Square-Toe Knit Mary Jane</h1>
+            <p id="pdp-sub" style="margin:0;font-size:13.5px;color:var(--muted);"></p>
+          </div>
+
+          <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;">
+            <strong id="pdp-price" style="font-size:26px;font-weight:800;">AUD 75</strong>
+            <span id="pdp-compare" style="font-size:15px;color:var(--muted-light);text-decoration:line-through;">AUD 98</span>
+            <span class="sk-pill-badge" style="font-size:11px;">Buy 2 Pairs, Save 15% + Free Air Shipping</span>
+          </div>
+
+          <!-- Colorway Swatches -->
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;">
+              <strong>Colorway: <span id="pdp-color-name" style="color:var(--cherry);">Cherry Red</span></strong>
+              <span style="color:var(--muted);">Synced with 3D Anatomy below</span>
+            </div>
+            <div class="sk-swatch-list" id="pdp-swatches"></div>
+          </div>
+
+          <!-- Fit Bar -->
+          <div class="sk-fit-bar">
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--forest);">
+              <span id="pdp-fit-note">92% True to Size · Bunion-Friendly Stretch Knit</span>
+              <span>Verified Fit</span>
+            </div>
+            <div class="sk-fit-track"><div class="sk-fit-fill"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);">
+              <span>Runs Small</span><span>True to Size</span><span>Wide-Foot Friendly</span>
+            </div>
+          </div>
+
+          <!-- Width Selector -->
+          <div>
+            <div style="font-size:13px;font-weight:700;margin-bottom:8px;">Forefoot Width Profile</div>
+            <div class="sk-width-row" id="pdp-width-row">
+              <button type="button" class="sk-opt-btn is-active" data-width="Medium">Medium (Standard B)</button>
+              <button type="button" class="sk-opt-btn" data-width="Wide">Wide · Bunion-Friendly (W)</button>
+            </div>
+          </div>
+
+          <!-- Size Selector -->
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:8px;">
+              <strong>Select Size: <span id="pdp-size-readout">EU 38 (US 7.5 · 24.0 cm)</span></strong>
+              <button type="button" id="pdp-open-size-modal" style="background:none;border:none;color:var(--cherry);font-weight:700;font-size:12.5px;cursor:pointer;text-decoration:underline;">Size Chart &amp; Calculator</button>
+            </div>
+            <div class="sk-size-grid" id="pdp-size-grid"></div>
+          </div>
+
+          <!-- Primary Add to Bag -->
+          <button type="button" id="pdp-add-btn" class="sk-btn sk-btn-primary sk-btn-full" style="padding:15px 24px;font-size:15px;">
+            Add to Bag — AUD 75
+          </button>
+
+          <!-- Mix & Match 2-Pair Bundle Builder -->
+          <div class="sk-bundle-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:14px;color:var(--cherry);">Mix &amp; Match 2-Pair Bundle · Save 15% + Free Shipping</strong>
+              <strong id="pdp-bundle-price" style="font-size:14px;color:var(--charcoal);">AUD 128 for 2 Pairs</strong>
+            </div>
+            <div style="font-size:12px;color:var(--muted);">Pair your chosen shoe above with any second silhouette &amp; shade below:</div>
+            <div class="sk-bundle-controls">
+              <select id="bundle-prod-sel" class="sk-select" aria-label="Choose second shoe"></select>
+              <select id="bundle-color-sel" class="sk-select" aria-label="Choose second color"></select>
+            </div>
+            <button type="button" id="pdp-bundle-add-btn" class="sk-btn sk-btn-dark sk-btn-sm sk-btn-full">Add Both Pairs &amp; Save 15%</button>
+          </div>
+
+          <!-- Details Accordions -->
+          <div class="sk-accordion">
+            <details open>
+              <summary>Materials &amp; 4-Layer Construction</summary>
+              <p id="pdp-desc"></p>
+              <ul id="pdp-features" style="margin:8px 0 0 18px;padding:0;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:5px;"></ul>
+            </details>
+            <details>
+              <summary>Cold Machine Wash Care</summary>
+              <p>Remove the dual-density memory arch insole, place shoes inside a mesh laundry bag, wash on cold gentle cycle with mild detergent, and air-dry away from direct heaters. Outsoles are bonded with 70C heat-tested adhesive for lasting durability.</p>
+            </details>
+            <details>
+              <summary>Direct Express Air Shipping &amp; 30-Day Guarantee</summary>
+              <p>Ships direct from our knit atelier within 24-48 hours. Estimated transit: Australia 5-8 business days, UAE 5-8 business days, UK &amp; Europe 6-9 business days, US &amp; Canada 6-10 business days. Backed by our 30-day blister-free wear trial and free size exchange.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Embedded Live 3D Exploded Anatomy (2-Way Synced!) -->
+    <section class="sk-section sk-section-linen" id="pdp-3d-sec">
+      <div class="sk-container">
+        <div class="sk-sec-head">
+          <div>
+            <div class="sk-kicker">Inside Every Pair · Live 3D Exploded View</div>
+            <h2 class="sk-h2">See Why Your Heels &amp; Arches Never Ache</h2>
+            <p class="sk-lead">Switching shades above updates this 3D anatomy live — and clicking any colorway inside the 3D panel syncs right back to your Buy Box.</p>
+          </div>
+          <a href="./3d-lab.html" class="sk-btn sk-btn-outline sk-btn-sm">Open Fullscreen 3D Lab &nearr;</a>
+        </div>
+        <div class="sk-3d-frame">
+          <div id="pdp-3d-mount"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete Your Rotation Cross-Sell -->
+    <section class="sk-section">
+      <div class="sk-container">
+        <div class="sk-sec-head">
+          <div>
+            <div class="sk-kicker">Complete Your 2-Pair Rotation</div>
+            <h2 class="sk-h2">Pair With Another Featherweight Silhouette</h2>
+          </div>
+        </div>
+        <div class="sk-prod-grid" id="pdp-cross-sell"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Sticky Bottom Buy Bar -->
+  <div class="sk-mobile-sticky is-enabled" id="pdp-mobile-sticky">
+    <div>
+      <strong id="mob-price" style="font-size:16px;display:block;">AUD 75</strong>
+      <span id="mob-sub" style="font-size:11.5px;color:var(--muted);">Cherry Red · EU 38</span>
+    </div>
+    <button type="button" id="mob-add-btn" class="sk-btn sk-btn-primary sk-btn-sm">Add to Bag</button>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="sk-modal-backdrop" id="pdp-zoom-modal">
+    <div class="sk-modal" style="width:min(840px,100%);padding:14px;background:var(--ink-dark);">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">
+        <button type="button" id="pdp-zoom-close" class="sk-btn sk-btn-outline sk-btn-sm">Close &times;</button>
+      </div>
+      <img id="pdp-zoom-img" src="./assets/products/v_burgundy_pair.jpg" alt="Zoomed product detail" style="width:100%;max-height:76vh;object-fit:contain;border-radius:12px;" />
+    </div>
+  </div>
+
+  <!-- Size Guide Modal -->
+  <div class="sk-modal-backdrop" id="pdp-size-modal">
+    <div class="sk-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h2 style="font-family:var(--serif);margin:0;font-size:24px;">Foot-Length Size Chart (EU / US / CM)</h2>
+        <button type="button" id="pdp-size-close" style="background:none;border:none;font-size:24px;cursor:pointer;">&times;</button>
+      </div>
+      <p style="font-size:13.5px;color:var(--muted);margin-top:0;">Measure heel to longest toe while standing against a wall. Between sizes or prefer extra toe room? Select <strong>Wide</strong> width or use our <a href="./fit-guide.html" style="color:var(--cherry);text-decoration:underline;font-weight:700;">Interactive Fit Calculator</a>.</p>
+      <table class="sk-table" id="pdp-size-table"></table>
+    </div>
+  </div>
+
+  <div id="sk-footer-mount"></div>
+
+  <script src="./js/sola-catalog.js"></script>
+  <script src="./js/sola-store.js"></script>
+  <script src="./js/flyknit-3d-widget.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var params = new URLSearchParams(window.location.search);
+      var handle = params.get('handle') || 'aria-mary-jane';
+      var product = window.getSolaProduct(handle);
+      var navMap = { 'aria-mary-jane': 'aria', 'margot-pointed-flat': 'margot', 'aero-travel-slipon': 'aero' };
+      window.SolaStore.initPage({ activeNav: navMap[product.handle] || 'shop' });
+
+      var initColorParam = params.get('color') || product.defaultColor;
+      var activeColor = window.getSolaColor(product, initColorParam);
+      var activeGalleryIdx = 0;
+      var activeWidth = params.get('width') === 'Wide' ? 'Wide' : 'Medium';
+      var activeSizeEu = params.get('size') || 'EU 38';
+      var widget3D = null;
+
+      // Highlight active silhouette pill
+      var silLinks = document.querySelectorAll('[data-pdp-handle]');
+      for (var sl = 0; sl < silLinks.length; sl++) {
+        silLinks[sl].classList.toggle('is-active', silLinks[sl].getAttribute('data-pdp-handle') === product.handle);
+      }
+
+      document.title = product.title + ' — SOLA KNIT';
+      document.getElementById('pdp-crumb-title').textContent = product.shortName;
+      document.getElementById('pdp-img-badge').textContent = product.badge;
+      document.getElementById('pdp-rating-txt').textContent = product.rating + ' (' + product.reviewCount + ' reviews)';
+      document.getElementById('pdp-title').textContent = product.title;
+      document.getElementById('pdp-sub').textContent = product.subtitle;
+      document.getElementById('pdp-fit-note').textContent = product.fitNote;
+      document.getElementById('pdp-desc').textContent = product.description;
+
+      var featHtml = '';
+      for (var f = 0; f < product.features.length; f++) {
+        featHtml += '<li>' + product.features[f] + '</li>';
+      }
+      document.getElementById('pdp-features').innerHTML = featHtml;
+
+      function renderGallery() {
+        var g = activeColor.gallery;
+        if (activeGalleryIdx >= g.length) activeGalleryIdx = 0;
+        var cur = g[activeGalleryIdx];
+        var mainWrap = document.getElementById('pdp-main-wrap');
+        var mainImg = document.getElementById('pdp-main-img');
+        mainWrap.classList.toggle('is-portrait', !!cur.portrait);
+        mainImg.src = cur.src;
+        mainImg.alt = cur.alt;
+        document.getElementById('pdp-zoom-img').src = cur.src;
+
+        var thumbsHtml = '';
+        for (var i = 0; i < g.length; i++) {
+          thumbsHtml +=
+            '<button type="button" class="sk-thumb-btn' + (i === activeGalleryIdx ? ' is-active' : '') + (g[i].portrait ? ' is-portrait' : '') + '" data-gidx="' + i + '">' +
+              '<img src="' + g[i].src + '" alt="' + g[i].alt + '" />' +
+            '</button>';
+        }
+        var tRow = document.getElementById('pdp-thumbs');
+        tRow.innerHTML = thumbsHtml;
+        var tBtns = tRow.querySelectorAll('[data-gidx]');
+        for (var b = 0; b < tBtns.length; b++) {
+          tBtns[b].addEventListener('click', function () {
+            activeGalleryIdx = Number(this.getAttribute('data-gidx'));
+            renderGallery();
+          });
+        }
+      }
+
+      function renderSwatches() {
+        document.getElementById('pdp-color-name').textContent = activeColor.name;
+        var html = '';
+        for (var i = 0; i < product.colors.length; i++) {
+          var c = product.colors[i];
+          html +=
+            '<button type="button" class="sk-swatch-dot' + (c.id === activeColor.id ? ' is-active' : '') + '" data-pdp-col="' + c.id + '" title="' + c.name + '" style="width:32px;height:32px;">' +
+              '<span style="background:' + c.hex + ';"></span>' +
+            '</button>';
+        }
+        var swEl = document.getElementById('pdp-swatches');
+        swEl.innerHTML = html;
+        var btns = swEl.querySelectorAll('[data-pdp-col]');
+        for (var j = 0; j < btns.length; j++) {
+          btns[j].addEventListener('click', function () {
+            var nextId = this.getAttribute('data-pdp-col');
+            activeColor = window.getSolaColor(product, nextId);
+            activeGalleryIdx = 0;
+            renderSwatches();
+            renderGallery();
+            renderPricesAndSummary();
+            if (widget3D && typeof widget3D.setColorway === 'function') {
+              widget3D.setColorway(activeColor.threeDColor);
+            }
+          });
+        }
+      }
+
+      function renderSizes() {
+        var grid = document.getElementById('pdp-size-grid');
+        var html = '';
+        var chosenObj = window.SOLA_SIZES[3];
+        for (var i = 0; i < window.SOLA_SIZES.length; i++) {
+          var sz = window.SOLA_SIZES[i];
+          if (sz.eu === activeSizeEu) chosenObj = sz;
+          html +=
+            '<button type="button" class="sk-size-btn' + (sz.eu === activeSizeEu ? ' is-active' : '') + '" data-sz="' + sz.eu + '">' +
+              '<strong>' + sz.eu + '</strong>' +
+              '<span>' + sz.us + ' · ' + sz.cm + '</span>' +
+            '</button>';
+        }
+        grid.innerHTML = html;
+        document.getElementById('pdp-size-readout').textContent = chosenObj.eu + ' (' + chosenObj.us + ' · ' + chosenObj.cm + ')';
+        var btns = grid.querySelectorAll('[data-sz]');
+        for (var j = 0; j < btns.length; j++) {
+          btns[j].addEventListener('click', function () {
+            activeSizeEu = this.getAttribute('data-sz');
+            renderSizes();
+            renderPricesAndSummary();
+          });
+        }
+      }
+
+      function populateBundleSelectors() {
+        var pSel = document.getElementById('bundle-prod-sel');
+        var cSel = document.getElementById('bundle-color-sel');
+        var pHtml = '';
+        var defaultSecond = product.handle === 'aria-mary-jane' ? 'aero-travel-slipon' : 'aria-mary-jane';
+        for (var i = 0; i < window.SOLA_PRODUCTS.length; i++) {
+          var p = window.SOLA_PRODUCTS[i];
+          pHtml += '<option value="' + p.handle + '"' + (p.handle === defaultSecond ? ' selected' : '') + '>2nd Pair: ' + p.shortName + '</option>';
+        }
+        pSel.innerHTML = pHtml;
+
+        function syncBundleColors() {
+          var p2 = window.getSolaProduct(pSel.value);
+          var cHtml = '';
+          for (var k = 0; k < p2.colors.length; k++) {
+            cHtml += '<option value="' + p2.colors[k].id + '">' + p2.colors[k].name + '</option>';
+          }
+          cSel.innerHTML = cHtml;
+          renderPricesAndSummary();
+        }
+        pSel.addEventListener('change', syncBundleColors);
+        syncBundleColors();
+      }
+
+      function renderPricesAndSummary() {
+        var unit = window.SolaStore.getUnitPrice(product);
+        var comp = window.SolaStore.getComparePrice(product);
+        document.getElementById('pdp-price').textContent = window.SolaStore.formatMoney(unit);
+        document.getElementById('pdp-compare').textContent = window.SolaStore.formatMoney(comp);
+        document.getElementById('pdp-add-btn').textContent = 'Add to Bag — ' + window.SolaStore.formatMoney(unit);
+        document.getElementById('mob-price').textContent = window.SolaStore.formatMoney(unit);
+        document.getElementById('mob-sub').textContent = activeColor.name + ' · ' + activeSizeEu + ' · ' + activeWidth;
+
+        var pSel = document.getElementById('bundle-prod-sel');
+        var p2 = pSel && pSel.value ? window.getSolaProduct(pSel.value) : product;
+        var bTotal = Math.round((unit + window.SolaStore.getUnitPrice(p2)) * 0.85);
+        document.getElementById('pdp-bundle-price').textContent = window.SolaStore.formatMoney(bTotal) + ' for 2 Pairs';
+      }
+
+      function renderCrossSell() {
+        var grid = document.getElementById('pdp-cross-sell');
+        var html = '';
+        for (var i = 0; i < window.SOLA_PRODUCTS.length; i++) {
+          var p = window.SOLA_PRODUCTS[i];
+          var c = window.getSolaColor(p, p.defaultColor);
+          html +=
+            '<article class="sk-prod-card">' +
+              '<a href="./product.html?handle=' + p.handle + '&color=' + c.id + '" class="sk-prod-media">' +
+                '<img src="' + c.mainImg + '" alt="' + p.title + '" loading="lazy" />' +
+                '<span class="sk-prod-tag">' + (p.handle === product.handle ? 'Currently Viewing' : p.badge) + '</span>' +
+              '</a>' +
+              '<div class="sk-prod-body">' +
+                '<div class="sk-prod-top">' +
+                  '<h3 class="sk-prod-title" style="font-size:17px;"><a href="./product.html?handle=' + p.handle + '&color=' + c.id + '">' + p.shortName + '</a></h3>' +
+                  '<strong class="sk-price-now">' + window.SolaStore.formatMoney(window.SolaStore.getUnitPrice(p)) + '</strong>' +
+                '</div>' +
+                '<p class="sk-prod-sub">' + p.subtitle + '</p>' +
+                '<a href="./product.html?handle=' + p.handle + '&color=' + c.id + '" class="sk-btn sk-btn-outline sk-btn-sm sk-btn-full" style="margin-top:auto;">View Details &rarr;</a>' +
+              '</div>' +
+            '</article>';
+        }
+        grid.innerHTML = html;
+      }
+
+      // Width selector
+      var wBtns = document.querySelectorAll('[data-width]');
+      for (var w = 0; w < wBtns.length; w++) {
+        wBtns[w].classList.toggle('is-active', wBtns[w].getAttribute('data-width') === activeWidth);
+        wBtns[w].addEventListener('click', function () {
+          activeWidth = this.getAttribute('data-width');
+          for (var x = 0; x < wBtns.length; x++) {
+            wBtns[x].classList.toggle('is-active', wBtns[x] === this);
+          }
+          renderPricesAndSummary();
+        });
+      }
+
+      // Add to Bag actions
+      function addCurrent() {
+        window.SolaStore.addItem({
+          handle: product.handle,
+          colorId: activeColor.id,
+          sizeEu: activeSizeEu,
+          width: activeWidth,
+          qty: 1
+        }, true);
+      }
+      document.getElementById('pdp-add-btn').addEventListener('click', addCurrent);
+      document.getElementById('mob-add-btn').addEventListener('click', addCurrent);
+
+      document.getElementById('pdp-bundle-add-btn').addEventListener('click', function () {
+        var h2 = document.getElementById('bundle-prod-sel').value;
+        var c2 = document.getElementById('bundle-color-sel').value;
+        window.SolaStore.addItem({ handle: product.handle, colorId: activeColor.id, sizeEu: activeSizeEu, width: activeWidth, qty: 1 }, false);
+        window.SolaStore.addItem({ handle: h2, colorId: c2, sizeEu: activeSizeEu, width: activeWidth, qty: 1 }, true);
+      });
+
+      // Modals
+      var zModal = document.getElementById('pdp-zoom-modal');
+      document.getElementById('pdp-main-wrap').addEventListener('click', function () { zModal.classList.add('is-open'); });
+      document.getElementById('pdp-zoom-close').addEventListener('click', function () { zModal.classList.remove('is-open'); });
+      zModal.addEventListener('click', function (e) { if (e.target === zModal) zModal.classList.remove('is-open'); });
+
+      var sTableHtml = '<thead><tr><th>EU</th><th>US Women</th><th>UK</th><th>Foot Length</th></tr></thead><tbody>';
+      for (var st = 0; st < window.SOLA_SIZES.length; st++) {
+        var row = window.SOLA_SIZES[st];
+        sTableHtml += '<tr><td><strong>' + row.eu + '</strong></td><td>' + row.us + '</td><td>' + row.uk + '</td><td>' + row.cm + '</td></tr>';
+      }
+      sTableHtml += '</tbody>';
+      document.getElementById('pdp-size-table').innerHTML = sTableHtml;
+
+      var sModal = document.getElementById('pdp-size-modal');
+      document.getElementById('pdp-open-size-modal').addEventListener('click', function () { sModal.classList.add('is-open'); });
+      document.getElementById('pdp-size-close').addEventListener('click', function () { sModal.classList.remove('is-open'); });
+      sModal.addEventListener('click', function (e) { if (e.target === sModal) sModal.classList.remove('is-open'); });
+
+      // Mount 2-way synced 3D Exploded Anatomy
+      var mountEl = document.getElementById('pdp-3d-mount');
+      if (mountEl && typeof window.mountFlyKnit3D === 'function') {
+        widget3D = window.mountFlyKnit3D(mountEl, {
+          assetBaseUrl: './assets/3d/',
+          theme: 'warm',
+          compact: true,
+          initialColor: activeColor.threeDColor,
+          initialExplode: 0.85,
+          initialSplash: product.handle === 'aero-travel-slipon',
+          locale: 'en',
+          onColorChange: function (cwId) {
+            for (var i = 0; i < product.colors.length; i++) {
+              if (product.colors[i].threeDColor === cwId) {
+                activeColor = product.colors[i];
+                activeGalleryIdx = 0;
+                renderSwatches();
+                renderGallery();
+                renderPricesAndSummary();
+                break;
+              }
+            }
+          }
+        });
+      }
+
+      populateBundleSelectors();
+      renderSwatches();
+      renderGallery();
+      renderSizes();
+      renderPricesAndSummary();
+      renderCrossSell();
+      window.SolaStore.subscribe(function () {
+        renderPricesAndSummary();
+        renderCrossSell();
+      });
+    })();
+  </script>
+</body>
+</html>
